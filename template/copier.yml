@@ -1,0 +1,15 @@
+_subdirectory: src
+_templates_suffix: .jinja
+_answers_file: .copier-answers.yml
+_message_after_copy: |
+  Rendered {{ subject_name }}. Next: cd {{ _copier_conf.dst_path }} && git init -b main && just setup
+subject_name:
+  type: str
+  help: Human name of the subject (product/company)
+subject_slug:
+  type: str
+  default: "{{ subject_name | lower | replace(' ', '-') }}"
+kit_path:
+  type: str
+  help: Path from the rendered repo to teardown-kit
+  default: ../../teardown-kit

@@ -1,0 +1,7 @@
+TASK: data_sources_merge
+You are merging candidate DATA SOURCES for a teardown of <<SUBJECT>>. Input: indexed candidates (idx | name | origin | kind | geography | claims). Output JSON only: an array, no prose, no fences.
+
+Merge candidates that are the same real-world source (entity name variants: CoStar / CoStar Group / CoStar market data; HM Land Registry / Land Registry / England and Wales land register / HM Land Registry price paid data; DLD / Dubai Land Department / Dubai transaction record; RERA / RERA rent index; Argus / Argus Enterprise; Rightmove / Rightmove London average yield) into one group. Do NOT merge different publishers, and do not merge different generic client classes (rent rolls, executed leases, underwriting models, mandates, data rooms stay separate) unless they are the same thing worded differently (rent roll / rent rolls / client rent roll). Do not merge an inferred "(unnamed)" class into a named source. Do not merge a vague aggregate ("10,000+ sources", "proprietary datasets") into anything.
+
+Each element: {"name": canonical normalised name, "origin": how it is ACQUIRED (public_record | licensed | client_supplied | derived | proprietary | unknown; named registries and statistics bodies are public_record, named third-party data providers licensed, even if the vendor calls the data proprietary), "vendor_tag": the vendor's own acquisition word or null, "kind": one of <<KINDS>>, "aliases": other names, "members": [idx, ...]}.
+Every idx must appear in exactly one group.

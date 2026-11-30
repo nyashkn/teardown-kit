@@ -1,0 +1,18 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+tk := "uv run teardown-kit"
+
+default:
+    @just --list --unsorted
+
+setup:
+    uv sync
+
+providers:
+    {{ tk }} providers
+
+# example: just stage extract claude_agent corpus-docs evidence/claims source_file
+stage name provider indir outdir shard="":
+    {{ tk }} run {{ '{{name}}' }} --provider {{ '{{provider}}' }} --in {{ '{{indir}}' }} --out {{ '{{outdir}}' }} {{ '{{ if shard != "" { "--shard-by " + shard } else { "" } }}' }}
+
+verify dir model:
+    {{ tk }} verify {{ '{{dir}}' }} --model {{ '{{model}}' }}

@@ -1,0 +1,10 @@
+# Conventions: {{ subject_name }} teardown
+
+Same rules as the kit ([ADR 0005](../../teardown-kit/docs/adr/0005-evidence-method-and-data-lineage.md)):
+
+1. Vendor self-description is grade `B`, never `A`. Third-party sources are separate documents (`origin: third_party`).
+2. A blocked retrieval is an artifact, not an absence: write a gap record (URL, status, bytes, first 500 bytes, gap label).
+3. Every claim has `source_url`, `source_file` and a verbatim `quote`; every artifact number cites a claim id.
+4. Extraction has no category field. Derive the axis from `open_code` values only. Classify, then run the MECE gate.
+5. Data inputs are hypotheses (grade `C`) until a document states them.
+6. Do not invent limits; log friction in `docs/friction-log.md`.

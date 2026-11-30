@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.import_linter_cache/
+.DS_Store
+.env
+
+# private: snippets of personal/client artifacts, never publish
+docs/html-artifact-*

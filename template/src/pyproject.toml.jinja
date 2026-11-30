@@ -1,0 +1,8 @@
+[project]
+name = "{{ subject_slug }}-teardown"
+version = "0.0.1"
+requires-python = ">=3.12"
+dependencies = ["teardown-kit"]
+
+[tool.uv.sources]
+teardown-kit = { path = "{{ kit_path }}", editable = true }
