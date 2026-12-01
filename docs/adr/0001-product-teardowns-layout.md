@@ -1,4 +1,4 @@
-# 0001. Layout: one kit, one repo per teardown
+# 0001. Layout: one kit, one repo holding all teardowns
 
 - Status: accepted
 - Date: 2026-11-30
@@ -9,7 +9,7 @@ An earlier private credit-decisioning teardown worked, but its harvest, evidence
 ## Decision
 `dev_work/product-teardowns/` is a plain folder holding:
 - `teardown-kit/`: git repo, installable uv package: contracts, stage runner, provider registry, checks, CLI, and a copier `template/`.
-- `teardowns/<subject>/`: one git repo each, rendered from the template, depending on the kit as an editable path dependency. Corpus is gitignored.
+- `teardowns/`: ONE private git repo with one folder per subject (`teardowns/<subject>/`), each rendered from the template and an independent uv project depending on the kit (git source; local path override for kit development). Corpus is gitignored. A new product is a new folder, not a new repo. (Amended 2026-12-01: first version had one repo per teardown.)
 
 That teardown stays where it is; it is the reference implementation the kit was extracted from, not a migration target.
 
