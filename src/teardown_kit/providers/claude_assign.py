@@ -85,7 +85,12 @@ def claude_assign(recs: list[Claim], params: dict) -> list[Assignment]:
                 for i in todo
             )
             reply = cli.call(
-                binary, model, head.replace("<<CLAIMS>>", lines), timeout, retries
+                binary,
+                model,
+                head.replace("<<CLAIMS>>", lines),
+                timeout,
+                retries,
+                provider="claude_assign",
             )
             got |= {
                 i: v for i, v in _parse(reply, len(chunk), ids).items() if i in todo

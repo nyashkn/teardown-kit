@@ -25,6 +25,7 @@ from pathlib import Path
 
 import yaml
 
+from teardown_kit import usage
 from teardown_kit.contracts import Claim, DataSource, LineageEdge
 from teardown_kit.registry import register
 from teardown_kit.runner import read_records
@@ -105,12 +106,15 @@ def _call(binary: str, model: str, prompt: str, timeout: int, retries: int) -> s
                 )
         except subprocess.TimeoutExpired:
             err = f"timeout after {timeout}s"
+            usage.record("claude_derive_data", model, failed=1, seconds=timeout)
             continue
         try:
             env = json.loads(r.stdout)
         except ValueError:
             err = f"exit {r.returncode}, not JSON: {(r.stderr or r.stdout)[:300]}"
+            usage.record("claude_derive_data", model, failed=1)
             continue
+        usage.record_claude("claude_derive_data", model, env, failed=bool(r.returncode))
         if (
             not r.returncode
             and not env.get("is_error")

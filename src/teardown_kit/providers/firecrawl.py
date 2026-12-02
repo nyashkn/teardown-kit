@@ -16,6 +16,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
+from teardown_kit import usage
 from teardown_kit.contracts import Seed, SourceDoc
 from teardown_kit.registry import register
 from teardown_kit.subject import seed_id
@@ -33,8 +34,16 @@ def _run(
     """Run the CLI; on 'Rate limit exceeded' wait the advertised retry-after and try again (limit learned
     2026-11-30: ~10 scrapes/min on the current plan, see docs/friction-log.md)."""
     for attempt in range(retries + 1):
+        t0 = time.monotonic()
         r = subprocess.run(
             args, check=False, capture_output=True, text=True, timeout=timeout
+        )
+        # credits are not reported by the CLI: calls by subcommand (scrape, map) are the unit
+        usage.record(
+            "firecrawl",
+            args[1] if len(args) > 1 else "",
+            failed=int(bool(r.returncode)),
+            seconds=time.monotonic() - t0,
         )
         out = (r.stderr or "") + (r.stdout or "")
         if not r.returncode or "rate limit" not in out.lower() or attempt == retries:

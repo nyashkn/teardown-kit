@@ -5,12 +5,14 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from pydantic import BaseModel
 
+from teardown_kit import usage
 from teardown_kit.contracts import Manifest
 from teardown_kit.registry import Provider, get
 
@@ -100,12 +102,21 @@ def run_stage(
         groups[str(getattr(r, shard_by)) if shard_by else "all"].append(r)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    usage.reset()
+    t0 = time.monotonic()
     with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
         futs = [
             ex.submit(_run_shard, p, s, rs, out_dir, params, force)
             for s, rs in sorted(groups.items())
         ]
-        return [f.result() for f in futs]
+        done = [f.result() for f in futs]
+    if (
+        totals := usage.drain()
+    ):  # skipped shards make no calls, so a pure resume adds nothing
+        usage.append_run(
+            out_dir, stage, f"{p.name}@{p.version}", time.monotonic() - t0, totals
+        )
+    return done
 
 
 def verify(directory: Path, model: type[BaseModel]) -> int:
