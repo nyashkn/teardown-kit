@@ -1,18 +1,63 @@
+{% raw %}# Teardown of the subject named in subject.yml. Same shape as the kit: `just` lists recipes, each stage runs alone.
+# Install just once per machine: `uv tool install rust-just` (or prefix: `uv run just ...`).
 set shell := ["bash", "-euo", "pipefail", "-c"]
+
 tk := "uv run teardown-kit"
+py := "uv run python"
+plug := "--plugin teardown_kit.providers."
 
+# list recipes
 default:
-    @just --list --unsorted
+    @{{ just_executable() }} --list --unsorted
 
+# install deps
 setup:
     uv sync
 
+# registered providers
 providers:
     {{ tk }} providers
 
-# example: just stage extract claude_agent corpus-docs evidence/claims source_file
+# one stage by hand, any provider; e.g. just stage extract claude_extract evidence/sources evidence/claims id
 stage name provider indir outdir shard="":
-    {{ tk }} run {{ '{{name}}' }} --provider {{ '{{provider}}' }} --in {{ '{{indir}}' }} --out {{ '{{outdir}}' }} {{ '{{ if shard != "" { "--shard-by " + shard } else { "" } }}' }}
+    {{ tk }} run {{ name }} --provider {{ provider }} --in {{ indir }} --out {{ outdir }} {{ if shard != "" { "--shard-by " + shard } else { "" } }}
 
+# validate a directory against a contract
 verify dir model:
-    {{ tk }} verify {{ '{{dir}}' }} --model {{ '{{model}}' }}
+    {{ tk }} verify {{ dir }} --model {{ model }}
+
+# subject.yml -> seeds
+seeds:
+    {{ tk }} seeds subject.yml --out evidence/seeds
+
+# claims with verbatim quotes, one Claude call per harvested document (subscription)
+extract:
+    {{ tk }} {{ plug }}claude_extract run extract --provider claude_extract --in evidence/sources --out evidence/claims --shard-by id --workers 4 --param subject_file=subject.yml --param dropped_dir=evidence/claims-dropped
+
+# fold claims with the same quote
+dedupe:
+    {{ tk }} dedupe --in evidence/claims --out evidence/claims-dedup
+
+# derive the axis from open_code values only, then put every claim on it
+derive:
+    {{ tk }} {{ plug }}claude_derive run derive --provider claude_derive --in evidence/claims-dedup --out evidence/blocks --param subject_file=subject.yml --param meta=evidence/blocks/axis.json --param model=opus
+
+assign:
+    {{ tk }} {{ plug }}claude_assign run assign --provider claude_assign --in evidence/claims-dedup --out evidence/assign --param subject_file=subject.yml --param blocks=evidence/blocks --param model=sonnet
+
+# MECE gate over the on-axis claims
+gate:
+    {{ tk }} gate mece --claims evidence/claims-dedup --blocks evidence/blocks --assign evidence/assign --exclude-unmapped evidence/claims-offaxis
+
+# data sources, then lineage (not deterministic: pass --force to re-run)
+data force="":
+    {{ tk }} {{ plug }}claude_derive_data run derive_data --provider claude_data_sources --in evidence/claims --out evidence/data_sources {{ force }} --param subject_file=subject.yml
+    {{ tk }} {{ plug }}claude_derive_data run derive_data --provider claude_lineage --in evidence/claims --out evidence/lineage {{ force }} --param subject_file=subject.yml --param data_sources=evidence/data_sources
+
+# calls, tokens and cost per stage, from the runs themselves
+usage:
+    {{ tk }} usage evidence
+
+# claims to data lineage, after harvest; add recipes for harvest, video, screens and verdicts as the subject needs them
+pipeline: seeds extract dedupe derive assign gate data
+{% endraw %}

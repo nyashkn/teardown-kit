@@ -4,7 +4,7 @@
 - Date: 2026-12-02
 
 ## Context
-The first Smart Bricks run could only be costed after the fact, from file sizes and assumed prices (see that teardown's docs/run-cost.md). The headless Claude CLI already returns input, output and cache tokens, `total_cost_usd` and duration in every JSON envelope, and the other providers know their call counts and latencies.
+The first full run could only be costed after the fact, from file sizes and assumed prices. The headless Claude CLI already returns input, output and cache tokens, `total_cost_usd` and duration in every JSON envelope, and the other providers know their call counts and latencies.
 
 ## Decision
 - `teardown_kit.usage` is a core module (same layer as registry and checks). Providers call `usage.record(...)` or `usage.record_claude(provider, model, envelope)` once per external call, including failed and retried calls (they cost too).
