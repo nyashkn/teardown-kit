@@ -7,7 +7,7 @@ type = layers
 layers =
     teardown_kit.cli
     teardown_kit.runner
-    teardown_kit.registry | teardown_kit.checks | teardown_kit.gates | teardown_kit.subject
+    teardown_kit.registry | teardown_kit.checks | teardown_kit.gates | teardown_kit.subject | teardown_kit.usage
     teardown_kit.contracts
 
 [importlinter:contract:providers-are-leaves]
@@ -20,6 +20,7 @@ source_modules =
     teardown_kit.checks
     teardown_kit.gates
     teardown_kit.subject
+    teardown_kit.usage
     teardown_kit.contracts
 forbidden_modules =
     teardown_kit.providers

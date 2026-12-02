@@ -15,6 +15,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from teardown_kit import usage
 from teardown_kit.contracts import Question, Verdict
 from teardown_kit.registry import register
 
@@ -139,6 +140,10 @@ def parallel_decisions(recs: list[Question], params: dict) -> list[Verdict]:
                 body,
                 timeout,
                 retries,
+            )
+            # list price 1 USD per 1,000 requests (docs/friction-log.md), not an invoice
+            usage.record(
+                "parallel_decisions", "decisions", cost_usd=0.001, seconds=secs
             )
             cites = list(dict.fromkeys(c["url"] for c in resp.get("citations", [])))
             for k, q in keys.items():

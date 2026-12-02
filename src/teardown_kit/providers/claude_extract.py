@@ -20,6 +20,7 @@ from urllib.parse import urlparse
 import yaml
 from pydantic import ValidationError
 
+from teardown_kit import usage
 from teardown_kit.checks import ungrounded
 from teardown_kit.contracts import Claim, DataInput, SourceDoc
 from teardown_kit.registry import register
@@ -107,12 +108,15 @@ def _call(binary: str, model: str, prompt: str, timeout: int, retries: int) -> s
                 )
         except subprocess.TimeoutExpired:
             err = f"timeout after {timeout}s"
+            usage.record("claude_extract", model, failed=1, seconds=timeout)
             continue
         try:
             env = json.loads(r.stdout)
         except ValueError:
             err = f"exit {r.returncode}, not JSON: {(r.stderr or r.stdout)[:300]}"
+            usage.record("claude_extract", model, failed=1)
             continue
+        usage.record_claude("claude_extract", model, env, failed=bool(r.returncode))
         if (
             not r.returncode
             and not env.get("is_error")

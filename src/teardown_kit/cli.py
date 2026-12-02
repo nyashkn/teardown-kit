@@ -1,4 +1,4 @@
-"""CLI: providers | run | verify | seeds | dedupe | gate."""
+"""CLI: providers | run | verify | seeds | dedupe | usage | gate."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from teardown_kit import dedupe, gates, registry, runner, subject
+from teardown_kit import dedupe, gates, registry, runner, subject, usage
 from teardown_kit.contracts import MODELS, Assignment, Block, Claim, Manifest
 
 
@@ -41,6 +41,16 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--in", dest="in_dir", required=True, type=Path)
     d.add_argument("--out", dest="out_dir", required=True, type=Path)
     d.add_argument("--dups", type=Path, help="sidecar jsonl (default OUT.dups.jsonl)")
+    u = sub.add_parser(
+        "usage", help="sum recorded calls, tokens and cost over stage dirs"
+    )
+    u.add_argument(
+        "paths",
+        nargs="+",
+        type=Path,
+        help="evidence root, stage dir(s) or usage.json file(s)",
+    )
+    u.add_argument("--json", action="store_true")
     g = sub.add_parser("gate", help="run a gate; non-zero exit on failure")
     g.add_argument("gate", choices=["mece"])
     g.add_argument("--claims", required=True, type=Path)
@@ -64,6 +74,17 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"{p.stage:10} {p.name}@{p.version}  {p.inp.__name__} -> {p.out.__name__}"
             )
+        return 0
+    if a.cmd == "usage":
+        files = usage.find(a.paths)
+        if not files:
+            print(
+                "no usage.json found (stages record usage from this kit version on)",
+                file=sys.stderr,
+            )
+            return 1
+        rows = usage.summarize(files)
+        print(json.dumps(rows, indent=2) if a.json else usage.format_table(rows))
         return 0
     if a.cmd == "seeds":
         seeds = subject.seeds_from_subject(a.subject.read_text())

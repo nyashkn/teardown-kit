@@ -59,7 +59,14 @@ def _ask(prompt: str, p: dict, lo: int, hi: int) -> dict:
     """Call, validate, and on a bad block set tell the model what was wrong (up to attempts times)."""
     ask, bad = prompt, []
     for _ in range(p["attempts"]):
-        res = cli.call(p["bin"], p["model"], ask, p["timeout"], p["retries"])
+        res = cli.call(
+            p["bin"],
+            p["model"],
+            ask,
+            p["timeout"],
+            p["retries"],
+            provider="claude_derive",
+        )
         bad = problems(res, lo, hi)
         if not bad:
             return res

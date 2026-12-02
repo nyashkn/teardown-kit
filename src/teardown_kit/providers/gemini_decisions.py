@@ -15,6 +15,7 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from teardown_kit import usage
 from teardown_kit.contracts import Screen
 from teardown_kit.providers.parallel_decisions import (
     HttpError,
@@ -109,7 +110,7 @@ def classify_one(s: Screen, blocks: list[dict], p: dict) -> Screen:
         },
     }
     try:
-        resp, _ = _post(
+        resp, secs = _post(
             p["transport"],
             p["url"],
             {"Authorization": f"Bearer {p['key']}"},
@@ -121,6 +122,9 @@ def classify_one(s: Screen, blocks: list[dict], p: dict) -> Screen:
         if e.status in (401, 402, 403):
             raise  # auth/credit problems must stop the run, not flag every image
         return _flag(s)
+    usage.record(
+        "gemini_decisions", p["model"], seconds=secs
+    )  # price unpublished: cost stays unknown
     ans = resp.get("answers", {})
     kind, block, txt = (
         _answer(ans.get("kind"), "choice"),

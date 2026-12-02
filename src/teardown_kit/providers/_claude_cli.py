@@ -8,6 +8,8 @@ import subprocess
 import tempfile
 import time
 
+from teardown_kit import usage
+
 SYSTEM = "You are a precise analyst. Output JSON only."
 TRANSIENT = re.compile(
     r"rate limit|overloaded|429|5\d\d|timeout|temporar|try again", re.IGNORECASE
@@ -27,7 +29,14 @@ def find_json(text: str):
     return None
 
 
-def call(binary: str, model: str, prompt: str, timeout: int, retries: int):
+def call(
+    binary: str,
+    model: str,
+    prompt: str,
+    timeout: int,
+    retries: int,
+    provider: str = "claude_cli",
+):
     """One headless call; returns the parsed JSON of the reply. Retries transient failures with backoff."""
     err = ""
     for attempt in range(retries + 1):
@@ -64,12 +73,15 @@ def call(binary: str, model: str, prompt: str, timeout: int, retries: int):
                 )
         except subprocess.TimeoutExpired:
             err = f"timeout after {timeout}s"
+            usage.record(provider, model, failed=1, seconds=timeout)
             continue
         try:
             env = json.loads(r.stdout)
         except ValueError:
             err = f"exit {r.returncode}, not JSON: {(r.stderr or r.stdout)[:300]}"
+            usage.record(provider, model, failed=1)
             continue
+        usage.record_claude(provider, model, env, failed=bool(r.returncode))
         if (
             not r.returncode
             and not env.get("is_error")
