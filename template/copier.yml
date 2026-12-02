@@ -2,7 +2,7 @@ _subdirectory: src
 _templates_suffix: .jinja
 _answers_file: .copier-answers.yml
 _message_after_copy: |
-  Rendered {{ subject_name }}. Next: cd {{ _copier_conf.dst_path }} && git init -b main && just setup
+  Rendered {{ subject_name }}. Next: cd {{ _copier_conf.dst_path }} && just setup (render into the shared teardowns repo; no git init)
 subject_name:
   type: str
   help: Human name of the subject (product/company)
