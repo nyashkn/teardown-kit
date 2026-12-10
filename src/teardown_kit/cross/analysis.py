@@ -138,7 +138,8 @@ class Analysis:
             if j["id"] not in self._res:
                 self._res[j["id"]] = [self.refs.resolve(e) for e in j["ev"]]
             res = self._res[j["id"]]
-            prods = {r["p"] for r in res}
+            # a measure row counts every subject at once (p == "all"): it is not a product
+            prods = {r["p"] for r in res if r["p"] != "all"}
             parts = {
                 "any": 1,
                 "two_products": int(len(prods) >= 2),

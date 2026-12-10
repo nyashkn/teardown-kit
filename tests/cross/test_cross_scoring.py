@@ -302,3 +302,24 @@ def test_a_portfolio_with_no_fit_parts_scores_without_fit(root, edit):
         b["B1"]["fit"] == {"total": 0} and b["B1"]["priority"] == 1
     )  # value 25.5 alone decides
     assert b["B3"]["priority"] == 3
+
+
+def test_a_measure_row_on_a_job_is_not_a_product(an: Analysis):
+    # a measure counts every subject at once (p == "all"); it must neither crash the sort by product order nor count as a product
+    before = an.job_scores()["J1"]
+    an.jobs[0]["ev"].append({"k": "measure", "id": "offline"})
+    an._res.pop("J1", None)
+    after = an.job_scores()["J1"]
+    assert "all" not in after["products"]
+    assert (
+        after["products"] == before["products"]
+        and after["e_parts"] == before["e_parts"]
+    )
+
+
+def test_a_type_that_serves_no_job_scores_zero_in_the_check_too():
+    from teardown_kit.cross.check import Checker
+
+    c = object.__new__(Checker)
+    c.W = {"item": {"breadth_cap": 0.5, "breadth_bonus": 0.25}}
+    assert c.item_J([], {}) == 0.0

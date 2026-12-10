@@ -397,6 +397,8 @@ class Checker:
     # ------------------------------------------------------------------ shared maths
     def item_J(self, job_ids, jscore) -> float:
         v = sorted((jscore[j] for j in job_ids), reverse=True)
+        if not v:  # a parked type that serves no job scores 0, as in analysis.py
+            return 0.0
         return R2(
             v[0]
             + min(
