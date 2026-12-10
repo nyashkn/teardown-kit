@@ -55,6 +55,19 @@ class Node:
     def alltext(self):
         return "".join(self.text) + "".join(k.alltext() for k in self.kids)
 
+    def find(self, tag=None, cls=None, **attrs):
+        """Descendants (self included) by tag, class and attributes; `data_row=True` means the attribute is present, `_` in a name reads as `-`."""
+        for n in self.walk():
+            if (tag and n.tag != tag) or (cls and cls not in n.classes):
+                continue
+            if all(
+                (k.replace("_", "-") in n.a)
+                if v is True
+                else n.a.get(k.replace("_", "-")) == v
+                for k, v in attrs.items()
+            ):
+                yield n
+
     def up(self):
         n = self.parent
         while n:

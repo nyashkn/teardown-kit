@@ -6,14 +6,13 @@ picture as a background), so no crop files exist to drift.
 
 from . import decisions as dc
 from . import evidence as ev
+from .base import esc, img_size
 from .pages import head, ho_links, pat_links, stage_tag
 from .render import (
     FIG_KEYS,
     PICS,
     SITE,
     chip_row,
-    esc,
-    img_size,
     meta_caption,
     plain,
     read_group,

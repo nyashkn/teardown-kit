@@ -7,6 +7,7 @@ import collections
 from itertools import pairwise
 
 from . import evidence as ev
+from .base import esc
 from .evidence import CL_RE
 from .pages import (
     DEC,
@@ -17,7 +18,7 @@ from .pages import (
     pat_links,
     stage_tag,
 )
-from .render import chip_row, esc, fig, md_inline, read_group
+from .render import chip_row, fig, md_inline, read_group
 from .stamp import stamp
 
 M = ev.handoffs()

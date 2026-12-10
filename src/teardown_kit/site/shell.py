@@ -9,14 +9,14 @@ import re
 from pathlib import Path
 
 from . import evidence as ev
-from .render import CLAIMS, ORIGIN_NOTE, USED_PICKS, esc, minify_css
+from .base import THEME, esc, minify_css
+from .render import CLAIMS, ORIGIN_NOTE, USED_PICKS
 from .stamp import CLAIM_KIND, KINDS
 
 ASSETS = Path(__file__).resolve().parent.parent / "site_assets"
 SUBJECT = ev.content()["site"]
 FLOWS = ev.flows()
 JS = (ASSETS / "page.js").read_text()
-THEME = "try{var t=localStorage.getItem('tk-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark')}catch(e){}"
 NAV_LABEL = {
     "index": "Overview",
     "map": "Map",

@@ -10,11 +10,10 @@ from __future__ import annotations
 import html
 import re
 import shutil
-import struct
-import subprocess
 from pathlib import Path
 
 from . import evidence as ev
+from .base import esc, fmt, img_size, shrink
 from .stamp import CLAIM_KIND, PICTURE_KIND, stamp
 
 SITE = ev.SITE_OUT
@@ -40,22 +39,6 @@ ORIGIN_NOTE = {
     **{o: f"{o} picture" for o in ev.CFG.picture_kind},
     **ev.CFG.toml.get("stamp", {}).get("note", {}),
 }
-
-
-def esc(s) -> str:
-    return html.escape(str(s), quote=True)
-
-
-def fmt(n) -> str:
-    return f"{n:,}"
-
-
-def words(s: str) -> int:
-    return len(re.sub(r"<[^>]+>", " ", s).split())
-
-
-def pl(n: int, word: str) -> str:
-    return f"{n} {word}{'' if n == 1 else 's'}"
 
 
 # ---------------------------------------------------------------- claim chips
@@ -162,29 +145,7 @@ def thumb(key: str, maxdim: int = 1000) -> str:
     """A shrunk copy of a picture in the site's img/ (macOS sips, cached; the original when sips is missing)."""
     pic = PICS[key]
     src = Path(pic.get("frame") or pic["path"])
-    dst = THUMBS / f"{key}-{maxdim}.jpg"
-    if not dst.exists():
-        THUMBS.mkdir(parents=True, exist_ok=True)
-        r = subprocess.run(
-            [
-                "sips",
-                "-s",
-                "format",
-                "jpeg",
-                "-s",
-                "formatOptions",
-                "60",
-                "-Z",
-                str(maxdim),
-                str(src),
-                "--out",
-                str(dst),
-            ],
-            capture_output=True,
-            check=False,
-        )
-        if r.returncode != 0 or not dst.exists():
-            dst = src
+    dst = shrink(src, THUMBS, f"{key}-{maxdim}", maxdim)
     IMG.mkdir(parents=True, exist_ok=True)
     safe = re.sub(r"[^A-Za-z0-9._-]+", "_", key)
     out = IMG / f"{safe}{dst.suffix}"
@@ -195,28 +156,6 @@ def thumb(key: str, maxdim: int = 1000) -> str:
 def mmss(t) -> str:
     t = int(float(t or 0))
     return f"{t // 60}:{t % 60:02d}"
-
-
-def img_size(path: Path) -> tuple[int, int]:
-    """(width, height) of a JPEG or PNG file, read from its header."""
-    b = Path(path).read_bytes()
-    if b[:8] == b"\x89PNG\r\n\x1a\n":
-        return struct.unpack(">II", b[16:24])
-    i = 2
-    while i + 9 < len(b):
-        if b[i] != 0xFF or b[i + 1] == 0xFF:
-            i += 1
-            continue
-        m = b[i + 1]
-        if 0xC0 <= m <= 0xCF and m not in (0xC4, 0xC8, 0xCC):
-            h, w = struct.unpack(">HH", b[i + 5 : i + 9])
-            return w, h
-        i += (
-            2
-            if m in (0xD8, 0x01) or 0xD0 <= m <= 0xD7
-            else 2 + struct.unpack(">H", b[i + 2 : i + 4])[0]
-        )
-    raise ValueError(f"no size in {path}")
 
 
 def step_label(sid: str) -> str:
@@ -399,19 +338,3 @@ def origin_stack(counts: dict, label: str, legend: bool = True) -> str:
         label,
         legend,
     )
-
-
-def minify_css(css: str) -> str:
-    """Comments out, runs of white space to one space, none around braces, semicolons, commas or after a colon; quoted strings untouched."""
-    css = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
-    parts = re.split(r"(\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*')", css)
-    out = []
-    for i, p in enumerate(parts):
-        if i % 2:
-            out.append(p)
-            continue
-        p = re.sub(r"\s+", " ", p)
-        p = re.sub(r" ?([{};,]) ?", r"\1", p)
-        p = re.sub(r": ", ":", p)
-        out.append(p.replace(";}", "}"))
-    return "".join(out).strip()

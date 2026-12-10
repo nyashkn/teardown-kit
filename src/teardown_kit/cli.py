@@ -1,5 +1,5 @@
 """CLI: providers | run | verify | seeds | merge-seeds | dedupe | merge-screens | gate | gates | flows |
-check-brief | decisions | usage | moments | site."""
+check-brief | decisions | usage | moments | site | cross."""
 
 from __future__ import annotations
 
@@ -33,6 +33,7 @@ from teardown_kit.contracts import (
     Screen,
     Seed,
 )
+from teardown_kit.cross import cli as cross_cli
 from teardown_kit.site import cli as site_cli
 
 
@@ -62,6 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
     site_cli.register(sub)
+    cross_cli.register(sub)
     sub.add_parser("providers")
     r = sub.add_parser("run")
     r.add_argument("stage")
@@ -202,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     registry.load_plugins(a.plugin)
 
-    if a.cmd == "site":
+    if a.cmd in ("site", "cross"):
         return a.func(a)
     if a.cmd == "providers":
         for p in registry.all_providers():

@@ -9,6 +9,7 @@ import collections
 
 from . import decisions as dc
 from . import evidence as ev
+from .base import esc, fmt
 from .evidence import ORIGINS
 from .numbers import build as _build
 from .render import (
@@ -21,9 +22,7 @@ from .render import (
     USED,
     chip,
     chip_row,
-    esc,
     fig,
-    fmt,
     md_inline,
     origin_stack,
     read_group,
