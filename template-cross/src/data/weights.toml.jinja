@@ -1,0 +1,64 @@
+# The rubric and every weight behind the scores. The kit reads this file; nothing is ranked by hand. All of it is OUR READ.
+# State here what was and was not used: no external demand data was used unless you say otherwise. Change a number only with a reason in docs/friction-log.md.
+
+[job]
+# J = ((1 - pain_share) * f + pain_share * p) * r_weight   (pain_share 0.5 is the even mix (f + p) / 2)
+# A job's J can be replaced by hand in [job_override] below (0 mutes the job: it adds nothing to a row, not even the breadth bonus).
+pain_share = 0.5
+r_weight = {3 = 1.0, 2 = 0.8, 1 = 0.6}
+f_rubric = {5 = "arises every day or with every batch of work", 4 = "every week or every cycle", 3 = "every term or every piece of work authored", 2 = "once or twice a year (adoption, report, purchase)", 1 = "rare"}
+p_rubric = {5 = "third-party voices report the job failing, or a wrong outcome reaches the end user", 4 = "hours of work per cycle, or the job is a vendor's lead promise and third parties note the gap", 3 = "vendors sell it; no third-party complaint in the evidence", 2 = "convenience", 1 = "no evidence of need"}
+r_rubric = {3 = "core to {{ product_name or 'the product' }}", 2 = "needed for adoption or payment", 1 = "channel or later scale"}
+# evidence strength E of a job (1-5), computed from its evidence rows:
+e_rubric = ["1 point for having any evidence row", "+1 if rows come from 2 or more products", "+1 if rows come from 3 or more products", "+1 if any row is third-party (a third-party claim, a review or a review theme)", "+1 if any row is a screen decision or a pattern, i.e. a product was built for the job"]
+
+[item]
+# value = J_item * E_item * C_item, for a backlog row and for a decision type alike.
+# J_item = max J of its jobs + breadth_bonus per further job (at most breadth_cap).
+breadth_bonus = 0.25
+breadth_cap = 0.5
+# E_item (1-5), computed from the source patterns (backlog) or the decisions in the cells (grid):
+e_rubric = ["1 point for having any source", "+1 if 3 or more distinct claim ids are cited (backlog) or 3 or more decisions are seen (grid)", "+1 if any cited claim, picture or frame is third-party", "+1 if 2 or more products are among the sources", "+1 if any picture is observed product UI (a tour, public demo, video frame, third-party recording), not only website mock-ups and UI strings"]
+# C_item = 1 + convergence_step * (k - 1), k = number of products that make the same choice (backlog: that have a source pattern in the row; grid: that make the modal choice).
+convergence_step = 0.5
+# value = J_item * E_item ** e_exponent * C_item   (e_exponent 0 switches evidence strength off, 1 is the plain product)
+e_exponent = 1.0
+# effort_mode: "as-is" (effort L blocks priority 1; ties go to the smaller effort), "divide" (value x M / effort; the effort L rule is off) or "ignore"
+effort_mode = "as-is"
+
+[priority]
+# priority 1 = copy first, 2 = next, 3 = later. Rules, applied in this order (first that matches):
+#   3 if fit_total < min_fit_p2 or a fit part is below its fit_min
+#   1 if value >= p1_value and fit_total >= min_fit_p1 and (as-is) effort is not L
+#   2 if value >= p2_value
+#   3 otherwise
+# Set the two value thresholds after you have seen the distribution of values, to give a short first list, and say so here.
+p1_value = 22.0
+p2_value = 12.0
+# Fit is scored 0-2 per part of [portfolio] fit_parts in portfolio.toml; with no fit parts leave the three below at 0 and {}.
+min_fit_p1 = 0
+min_fit_p2 = 0
+fit_min = {}
+effort_value = {S = 1, M = 2, L = 3}
+
+[convergence_label]
+# decision types: "converged" if the modal option has >= converged_k products and >= converged_share of the products that show the type; "split" if two or more options are used by 2+ products; otherwise "single" (one product) or "mixed".
+converged_k = 3
+converged_share = 0.66
+
+[view]
+# order_by: "value" ranks by value; "priority" lists priority 1 rows first, then 2, then 3, each by value
+order_by = "value"
+
+[filter]
+# products and exclude_derived change which sources a row or type is scored on (agreement k, evidence E); a row left with no source is dropped. The other filters only hide rows after scoring.
+# products = [] means every subject of portfolio.toml.
+exclude_derived = false
+only_third_party = false
+only_observed_ui = false
+products = []
+effort = ["S", "M", "L"]
+lens = ""
+
+[job_override]
+# J01 = 4.2   (a job id and the importance, 0 to 5, that replaces its computed J)

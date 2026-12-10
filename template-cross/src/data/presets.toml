@@ -1,0 +1,26 @@
+# Weight presets for the Re-weight page. Each preset is a sparse set of control values in the schema of weights.toml; whatever it does not list keeps the default.
+# All OUR READ: a preset is a way of weighing the same evidence, not new evidence. `just rank-preset <id>` ranks the backlog under one.
+
+[[preset]]
+id = "default"
+name = "Default"
+blurb = "The weights behind the Backlog page: computed job scores, evidence and agreement counted as they are there."
+
+# [[preset]]
+# id = "fast-to-ship"
+# name = "Fast to ship"
+# blurb = "Value per unit of effort: a small row counts double, a medium row as is, a large row two-thirds."
+# [preset.item]
+# effort_mode = "divide"
+#
+# [[preset]]
+# id = "teacher-trust"
+# name = "Teacher trust"
+# blurb = "Pain counts more than frequency, strong evidence counts more, the payer's jobs count for less."
+# [preset.job]
+# pain_share = 0.65
+# [preset.item]
+# e_exponent = 1.5
+# [preset.job_override]
+# J02 = 4.0
+# J10 = 1.0

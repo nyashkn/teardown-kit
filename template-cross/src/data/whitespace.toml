@@ -1,0 +1,18 @@
+# Whitespace: jobs or decisions that none of the subjects serves well, with the evidence. Absence is read from the teardowns' own gap lists and from counts we can re-run
+# ([[measure]] in portfolio.toml); an absence in public evidence is not proof that a feature does not exist (each teardown says so). Everything here is OUR READ.
+# ev kinds as in jobs.toml, plus measure (k = "measure", id = a [[measure]] of portfolio.toml).
+#
+# [[item]]
+# id = "W01"
+# kind = "job"                           # job | decision
+# title = "Offline marking"
+# who = "Every teacher"
+# open = "No product states that it works without a connection."
+# served = "Nothing for marking on a train."
+# angle = "Capture and mark on the device; sync when a signal returns."
+# risk = "Marking quality on a small on-device model is unknown."
+# jobs = ["J09"]
+# ev = [
+#   {k = "measure", id = "offline", n = "few claims in the teardowns mention offline use"},
+#   {k = "gap", p = "alpha", f = "out/gaps.md", q = "no offline mode is stated", n = "not stated anywhere"},
+# ]

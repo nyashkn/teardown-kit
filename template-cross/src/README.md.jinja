@@ -1,0 +1,15 @@
+# {{ portfolio_name }}
+
+A cross-product comparison built with [teardown-kit]({{ kit_path }}): finished teardowns read side by side into jobs to be done,
+a decision grid, a merged backlog and a whitespace list. Method and the rules an agent follows: `AGENTS.md`; the file schemas:
+`docs/authoring.md`; the kit's guide: `docs/cross-guide.md` in the kit.
+
+| File | Who writes it | What it is |
+|---|---|---|
+| `portfolio.toml` | you, once | the subject folders and how to read each (adapters), {{ product_name or "the product" }}'s fit parts, measures |
+| `data/weights.toml` | you, reviewed by a human | the rubric and every weight behind the scores |
+| `data/jobs.toml`, `grid.toml`, `backlog.toml`, `whitespace.toml` | an agent, reviewed by a human | the judgement: jobs, decision types, merged rows, gaps |
+| `data/presets.toml`, `findings.toml` | an agent | sparse weight sets for the Re-weight page; what the subjects' own files got wrong |
+| `out/`, `docs/findings.md`, `out/site/` | the kit | never edited by hand; `just rebuild` rewrites them |
+
+`just --list` lists the recipes; `just check` is the gate (it says what is missing in a fresh folder).

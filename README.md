@@ -40,6 +40,9 @@ uv run teardown-kit run reviews --provider itunes --in evidence/seeds --out evid
 uv run teardown-kit run themes --provider keywords --in evidence/reviews-3p/itunes --out evidence/reviews-tagged/itunes --param rules=reviews.yml
 ```
 
+Comparing finished teardowns (jobs, decision grid, merged backlog, whitespace, a re-weighting page): `uvx copier copy --trust ./template-cross ../cross-<name>`
+or `uv run teardown-kit cross init DEST --name ...`, then [docs/cross-guide.md](docs/cross-guide.md) ([ADR 0011](docs/adr/0011-cross-product-contracts.md)).
+
 Process (the order and its gates): [docs/process.md](docs/process.md). Contracts and their legacy loaders:
 [ADR 0010](docs/adr/0010-decisions-reviews-briefs.md). The claim-lens bank is
 `src/teardown_kit/prompts/decide_claims.yml`; the decisions prompt is `src/teardown_kit/prompts/decisions.md`.

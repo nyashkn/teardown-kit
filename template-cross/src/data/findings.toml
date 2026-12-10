@@ -1,0 +1,8 @@
+# What the subjects' own files got wrong, drifted on or left out, found while loading them (read-only: nothing in a subject is changed).
+# Shown on the Method page and written to docs/findings.md. What the loaders meet at run time is added to the same list.
+#
+# [[item]]
+# id = "F01"
+# where = "alpha/out/replicate/"
+# what = "Alpha has no patterns.jsonl, only a brief that lists the UX choices."
+# handling = "Its patterns are derived from the brief and marked 'derived from the briefs'."

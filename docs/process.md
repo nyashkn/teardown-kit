@@ -81,6 +81,12 @@ quote against its own source file), and lineage. `just usage` sums the stage led
 (`teardown-kit site build|check|selftest`, wired into the template's justfile by the site step): it reads the briefs, the
 decisions, the picks and the evidence, and its checks re-read the pages. Rebuilds are seconds; look at the pages early.
 
+## 6b. Comparing finished teardowns
+
+When two or more subjects are done, `teardown-kit cross init` scaffolds a portfolio folder (`portfolio.toml`, the rubric, empty judgement files) that reads them
+read-only: jobs to be done, a decision grid, a merged backlog, a whitespace list, a site with a re-weighting page, each gated. The agent writes the judgement files,
+the kit computes and checks. See `docs/cross-guide.md`.
+
 ## 7. Running several products in parallel
 
 - One agent per subject, each owning only `teardowns/<slug>/`; no kit edits, no commits from the agents.

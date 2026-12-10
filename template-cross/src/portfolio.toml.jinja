@@ -1,0 +1,76 @@
+# portfolio.toml: which finished teardowns to compare, how to read each, and who the reader's product is.
+# Everything about a subject, a product or a rubric lives in the data files of this folder, never in the kit's code. See docs/authoring.md.
+
+[portfolio]
+title = "{{ portfolio_name }}"
+# deck = "One line under the title."
+# audience = "for classroom teachers"      # tail of the overview's first paragraph: "... against what the product must do <audience>."
+product_name = "{{ product_name }}"                     # the reader's product; "" says "the product"
+version_key = "version"                  # the backlog.toml field (and backlog.jsonl key) that holds "what we would build"
+notes_key = "notes"                      # the decision-grid.jsonl key that holds the per-type notes below
+# fit_parts = [                          # how well a row suits the product: 0 conflicts, 1 needs adaptation, 2 fits as is. [] scores no fit.
+#   { key = "offline", label = "Works offline" },
+# ]
+# type_notes = [                         # one note per decision type, written in grid.toml under `field`
+#   { field = "note_low", key = "low_device", label = "Low-device" },
+# ]
+# headline_measure = "offline"           # a [[measure]] the overview states
+# groups = ["Capture", "Review"]         # the order of the decision-type groups (default: first appearance by type id)
+# lenses = "../../teardown-kit/lenses"   # the lens yml folder (default: the kit's)
+
+# [paths]                                # all relative to this folder; these are the defaults
+# data = "data"
+# out = "out"
+# site = "out/site"
+# findings = "docs/findings.md"
+
+# A count anyone can re-run over every subject's claims: evidence for a whitespace item, never a recollection.
+# [[measure]]
+# id = "offline"
+# pattern = "offline|no signal"
+# text = "{n} of {total} claims in the two teardowns mention offline use"
+
+# Reword a Re-weight control, by its path in weights.toml.
+# [control."job.r_weight.3"]
+# label = "Core job weight"
+
+# Stamp words and the palette work as in a subject's site.toml.
+# [stamp.label]
+# tp = "THIRD-PARTY LIVE"
+# [palette.light]
+# brand = "#1d5c4d"
+
+# One [[subject]] per finished teardown, in the order the pages show them. At least two.
+# [[subject]]
+# key = "alpha"
+# name = "Alpha"
+# short = "AL"
+# path = "../alpha"                      # the finished teardown's folder, read-only
+# Optional adapters, all relative to the subject folder (the defaults are the kit's own layout):
+# claims = "evidence/claims*"            # claims-dedup, claims-video, claims-3p ... (a `claims` or `claims-offaxis` directory is the pre-dedup copy and is skipped)
+# third_party_marker = "3p"              # a claim directory whose name holds this is third-party
+# claim_vendor_urls = { claims-manual = "alpha\\.com" }   # a set that mixes pages and posts: vendor only when the url matches
+# patterns = "out/replicate/patterns.jsonl"
+# decisions = "out/replicate/decisions.jsonl"             # any of the four legacy layouts
+# reviews = "evidence/reviews-3p"
+# video_sources = ["evidence/sources-video*", "evidence/sources-mobile*"]
+#
+# A subject with no patterns file: its patterns are the numbered items of its briefs' UX-choice section (marked "derived from the briefs").
+# [subject.derive_patterns]
+# briefs = "briefs"
+# section = "UX design choices worth copying or avoiding"
+# id_prefix = "al"
+# screens = "corpus/screens"
+# flows = { onboarding = "on", teacher = "te" }          # brief file stem -> the code in the pattern id (al-on-01)
+#
+# Where a picture came from decides its stamp. The first rule that matches wins; a picture no rule covers is an error.
+#   conditions: prefix | contains | regex | listed (in a registry) | listed_origin | listed_kind | frame (true, or "known": its video is in a source list)
+#   origin: stated (the vendor's own app, tour, video, demo, store art) | mockup (a picture on its website) | tp (not the vendor) | video (by its source video)
+# [[subject.registry]]                   # classified-screens lists: picture file -> origin and kind (later lists win)
+# dir = "evidence/screens-classified-3p"
+# origin = "tp"
+# [[subject.picture]]
+# prefix = "screens/app/"
+# origin = "stated"
+# [[subject.picture]]
+# origin = "mockup"                      # the catch-all

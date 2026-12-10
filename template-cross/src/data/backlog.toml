@@ -1,0 +1,18 @@
+# Merged backlog: the patterns of the subjects folded into rows. Every source pattern sits in exactly one row (`just check` asserts it).
+# A subject with no patterns file has patterns derived from its briefs; they are marked as such everywhere and count once per product like any other.
+# sources = pattern ids per subject; jobs = job ids, primary first; fit = one 0-2 score per [portfolio] fit_parts key (omit when there are none).
+# value, effort (the median of the sources' efforts, rounded up), priority and rank are computed. effort_override or effort_estimate (with effort_why)
+# is for a row whose sources carry no effort. The field named by [portfolio] version_key holds what we would build. Everything here is OUR READ.
+#
+# [[item]]
+# id = "B01"
+# title = "Print a learner code on every sheet so a photo identifies itself"
+# summary = "Each printed page carries the learner and page in a code; the phone finds the page and knows whose it is."
+# version = "Print the test sheet per learner with corner marks and a code; decode on the device."
+# jobs = ["J03", "J02"]
+# fit = {offline = 2}
+# risks = "Needs a printer or photocopier per class."
+# unknowns = "How many sheets lose a corner mark."
+# [item.sources]
+# alpha = ["P02"]
+# beta = ["P02", "P03"]

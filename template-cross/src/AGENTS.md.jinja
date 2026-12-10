@@ -1,0 +1,35 @@
+# Agent guide: {{ portfolio_name }}
+
+A cross-product comparison of finished teardowns. The kit computes; you judge. The subject folders are read-only: never edit them, and never edit `out/`,
+`docs/findings.md` or `out/site/` by hand (`just rebuild` writes them). The file schemas are in `docs/authoring.md`; the kit's guide is `docs/cross-guide.md`.
+
+## The judgement steps (in this order; `just check` after each says what is missing)
+
+1. **Subjects.** In `portfolio.toml` list every finished teardown (at least two) and its adapters: where its claims, patterns, decisions and reviews are,
+   which claim sets are third-party, and one origin rule per picture family (`stated`, `mockup`, `tp`, `video`; the first match wins, and a picture no rule covers is an
+   error). A subject with no patterns file gets `[subject.derive_patterns]`; its rows are then marked "derived from the briefs". Look at what the subject's own files really
+   hold (`ls`, `head`) before writing a rule; do not assume the layout.
+2. **Rubric.** `data/weights.toml` is the rubric. Read it, say in its header what evidence was and was not used, and set the two value thresholds only after you have
+   seen the distribution of values. A weight changes only with a line in `docs/friction-log.md`.
+3. **Jobs** (`data/jobs.toml`). The jobs to be done of the reader's product's actors, each with a situation, the outcome wanted, frequency, pain and relevance scores **with a
+   reason each**, and evidence rows that resolve (claim, review, theme, decision, pattern, gap). Evidence strength E is computed from the rows; do not write it. Search the
+   subjects' claims and reviews (grep their `evidence/`) to find rows; a job with no third-party row says so in its pain reason.
+4. **Decision types** (`data/grid.toml`). Name the decisions the subjects make (a type is a choice, not a screen): definition, the options seen, how each product does it, the default
+   to adopt, the choice to test, the per-type notes. **Every decision of every subject goes in exactly one cell**; a product with no cell is "not seen", never a guess.
+5. **Backlog** (`data/backlog.toml`). Fold the subjects' patterns into rows: **every pattern in exactly one row**, jobs primary first, fit scores per part, risks, unknowns, and
+   what we would build. A product counts once however many of its patterns are in a row. Effort is computed from the sources; give `effort_estimate` with a reason only when
+   no source carries one.
+6. **Whitespace** (`data/whitespace.toml`). What none of the subjects serves well, with evidence: gap quotes that exist in the subject's file, counts from `[[measure]]`
+   (never a recollection), reviews. An absence in public evidence is not proof that a feature does not exist; say so.
+7. **Presets and findings** (`data/presets.toml`, `data/findings.toml`). Presets are sparse weight sets; findings are what the subjects' own files got wrong, found while loading.
+
+Then `just rebuild` (score, pack, site, check) and `just selftest`.
+
+## Rules
+
+- **OUR READ.** Every score, label and summary is our reading, stamped so; a source's own sentence is quoted verbatim, never paraphrased. No external demand data is used unless the rubric says so.
+- **Nothing is ranked by hand.** Rank is computed; if a ranking looks wrong, change the evidence or a weight (with a reason), never the order.
+- **One row, one product, once.** Derived sources are marked everywhere and count like any product, never more than the briefs show.
+- **A reference that does not resolve is not rendered.** `just check` fails on it; fix the reference, do not delete the check.
+- **A gate is not done until it has been shown to catch a bad case.** If you add a rule to a rubric or an adapter, break it once on purpose and see `just check` or `just selftest` fail.
+- Log surprises in `docs/friction-log.md`. A human reviews the rubric, the convergence labels and the first ten rows before this goes to anyone.

@@ -1,0 +1,28 @@
+# Jobs to be done for the reader's product's actors. Everything here is OUR READ of public evidence in the subjects' own files; say what was not used.
+# Scores: f = frequency 1-5, p = pain 1-5, r = relevance (one of the keys of [job] r_weight in weights.toml). Evidence strength E is COMPUTED from `ev`.
+#
+# ev kinds (every row must resolve; `just check` says which does not):
+#   claim     p = subject key, r = claim id
+#   review    p, r = '<file>#<line>' under the subject's reviews directory
+#   theme     p, f = a json file in the subject folder, path = the number read ('themes.slow'), of = the path of the total
+#   decision  p, r = decision id            pattern  p, r = pattern id
+#   gap       p, f = a text file of the subject, q = a quote that must be in that file
+#   n = our one-line note on why the row is evidence for the job
+#
+# [[job]]
+# id = "J01"
+# actor = "teacher"
+# name = "Get a class set marked in minutes"
+# situation = "A stack of 30 to 60 papers arrives after a test."
+# outcome = "Marks and comments are ready the same day."
+# f = 5
+# f_why = "Arises with every batch of papers."
+# p = 4
+# p_why = "Hours of unpaid work per batch."
+# r = 3
+# r_why = "The job the product exists for."
+# ev = [
+#   {k = "claim", p = "alpha", r = "abc123-04", n = "a founder: a whole weekend for a stack"},
+#   {k = "review", p = "beta", r = "play.jsonl#9", n = "a teacher says it saves time"},
+#   {k = "decision", p = "alpha", r = "D12", n = "the product reports the time saved"},
+# ]

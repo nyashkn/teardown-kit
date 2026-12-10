@@ -105,10 +105,10 @@ and stamps (245 claim ids, 1,081 chips of which 221 third-party, 304 figures of 
 `site check|selftest` instead of the old `scripts/check_artifact.py`; the gallery holds 89 pictures (the old build also
 counted pictures it never drew); the decisions pack is not regenerated unless `[decisions] pack = true`.
 
-## Not in this kit: the re-weighting page
+## Across subjects: the cross comparison
 
-`teardowns/cross-product`'s re-weighting tool (weights.toml -> ranking, the 66-row scored backlog) is a separate artifact
-with its own model and data. It will be promoted as its own kit tool, not as a site page; do not copy its scripts here.
+Comparing several subjects (jobs, decision grid, a scored backlog, the live re-weighting page) is a separate tool, `teardown-kit cross`, with its own
+portfolio folder; it reuses this package's stamps, shell and picture helpers (`site/base.py`, `site/stamp.py`). See `docs/cross-guide.md`.
 
 ## Friction
 
