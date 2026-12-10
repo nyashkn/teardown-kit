@@ -19,6 +19,10 @@ setup:
 providers:
     {{ '{{ tk }}' }} providers
 
+# one stage by hand, any provider; e.g. just stage extract claude_extract evidence/sources evidence/claims id
+stage name provider indir outdir shard="":
+    {{ '{{ tk }}' }} run {{ '{{ name }}' }} --provider {{ '{{ provider }}' }} --in {{ '{{ indir }}' }} --out {{ '{{ outdir }}' }} {{ '{{ if shard != "" { "--shard-by " + shard } else { "" } }}' }}
+
 # ---------------------------------------------------------------- evidence: the web corpus
 
 # subject.yml -> one Seed per URL
