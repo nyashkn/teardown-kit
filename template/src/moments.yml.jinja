@@ -1,0 +1,44 @@
+# Question bank for the moments funnel (teardown-kit ADR 0009). Edit every option for the subject: a generic bank
+# answers nothing useful. One request per item carries every question; `noul` = P(one positive statement), `choice`
+# options restate their description and the set has a catch-all (none / other).
+#   teardown-kit run moments --provider decide_clips   --in evidence/clips         --out evidence/moments --param bank=moments.yml
+#   teardown-kit run moments --provider decide_moments --in evidence/screens-raw   --out evidence/moments --param bank=moments.yml
+version: 1
+context: >
+  The item is a frame or clip from a video about {{ subject_name }}, or a page image from its website. Answer for what is on
+  screen for most of the item's length. {{ subject_name }}: describe the product in two sentences here, in the subject's own
+  words, so the judges know what its real UI looks like and what is somebody else's website.
+questions:
+  - id: screen
+    type: choice
+    text: What is the main content of this image or clip? If two options fit, choose the one that names what fills most of the frame.
+    options:
+      product_ui: The product's own interface: a workflow, table, chart, form or app screen.
+      slide_or_title_card: A slide, title or end card, caption screen, logo or marketing illustration.
+      presenter_or_talking_head: A person speaking to camera or posing.
+      other_product_ui: A real screen of the product that fits none of the other options.
+  - id: step
+    type: choice
+    text: Which step of the subject's journey does this image or clip show? Judge by what it depicts, even in a tutorial. Choose none only when no step is visible.
+    options:
+      evaluate: A buyer reading the public site: product pages, pricing, proof, trust documents.
+      sign-up: Creating an account or signing in.
+      first-run: The user's first screens inside the product, before any work exists.
+      use: The product doing its main job for its main user.
+      follow-up: Acting after the main job: results, review, next steps, exports.
+      none: No journey step is visible.
+  - id: state
+    type: choice
+    text: What state of the screen is shown?
+    options:
+      default: Populated with normal data.
+      empty: An empty state, a first-run zero, or a blank screen.
+      success: A completed action and its result.
+      error: An error, a limit, or a refused action.
+      none: Not a product screen, or the state cannot be told.
+  - id: legible
+    type: noul
+    text: The text and numbers on the screen are large and sharp enough to read.
+  - id: live_ui
+    type: noul
+    text: The image shows the running product's own interface, not a slide, a mock-up drawn for marketing, or another website.

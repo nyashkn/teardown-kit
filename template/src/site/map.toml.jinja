@@ -1,0 +1,73 @@
+# The interaction map. People and organisations in zones, systems (not people) in their own zone, a numbered hand-off per edge
+# with a kind letter (P product, M money, I information, T trust or introduction, X competition or friction) and one or more
+# legs per hand-off (`a` and `b` are `<node>.<side>[@fraction]`; sides l/r/t/b). `screen` says what shows it: live (a tour, page or
+# frame picture), drawing (a website drawing only), text (text only), none (not visible: dashed, needs `gap`).
+[kinds]
+P = "Product"
+M = "Money"
+I = "Information"
+T = "Trust or introduction"
+X = "Competition or friction"
+
+[screens]
+live = "on a screen"
+drawing = "on a website drawing only"
+text = "text only (no screen expected)"
+none = "not visible"
+
+[[zone]]
+id = "people"
+label = "People and organisations"
+x = 10
+y = 10
+w = 220
+h = 300
+
+[[zone]]
+id = "systems"
+label = "Systems, not people"
+x = 320
+y = 10
+w = 200
+h = 300
+
+[[node]]
+id = "learner"
+zone = "people"
+kind = "person"
+name = "Learner"
+sub = "Who they are"
+mark = "L"
+side = "l"
+x = 24
+y = 26
+w = 170
+h = 54
+
+[[node]]
+id = "product"
+zone = "systems"
+kind = "system"
+name = "The product"
+sub = "What it runs on"
+x = 330
+y = 26
+w = 190
+h = 44
+
+[[handoff]]
+n = 1
+title = "What passes"
+kind = "P"
+from = "learner"
+to = "product"
+screen = "live"
+passes = "What passes [c:CLAIM-ID]."
+travels = "How it travels today [c:CLAIM-ID]."
+hurts = "What hurts [c:CLAIM-ID]."
+claims = ["CLAIM-ID"]
+screens = ["PICTURE-KEY"]
+stages = ["STAGE-ID"]
+steps = ["learner:1"]
+patterns = ["P01"]
+legs = [{ a = "learner.r", b = "product.l" }]

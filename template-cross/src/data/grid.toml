@@ -1,0 +1,24 @@
+# Decision taxonomy and grid. Each [[type]] is one named decision; its cells say how each product makes it, citing decision ids of that subject's decisions file.
+# Every decision of every subject must sit in exactly one cell (`just check` asserts it). Option keys, convergence, defaults and tests are OUR READ.
+# cell: ids = decision ids (the first is the one whose crop opens), opts = option keys the cell shows (a subset of the type's options),
+#       text = how the product does it (our summary). A product with no cell is "not seen" (blank), never a guess.
+# The per-type notes named in portfolio.toml `type_notes` are fields of the [[type]] (note_low below).
+#
+# [[type]]
+# id = "DT01"
+# name = "Capture guidance"
+# group = "Capture"
+# jobs = ["J01"]
+# definition = "What the phone tells the person taking the picture, before and during the shot."
+# options = [{key = "coach", label = "Coach card before the camera"}, {key = "target", label = "Live target box"}]
+# default = "A live frame that turns green only when the sheet fits."
+# test = "Whether a one-time example card cuts rejected photos more than the live frame alone."
+# note_low = "The frame check runs on the device."
+# [type.cell.alpha]
+# ids = ["D41"]
+# opts = ["coach"]
+# text = "A modal before the camera lists three steps."
+# [type.cell.beta]
+# ids = ["D61", "D60"]
+# opts = ["target"]
+# text = "A bright box the code must fall in."

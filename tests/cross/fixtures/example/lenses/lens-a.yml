@@ -1,0 +1,9 @@
+lens: lens-a
+title: A tiny lens for the fixture
+terms:
+  - id: t-one
+    name: Term one
+    definition: The first term of the fixture lens.
+  - id: t-two
+    name: Term two
+    definition: The second term of the fixture lens.

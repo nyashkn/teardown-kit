@@ -1,0 +1,152 @@
+# The HTML teardown site: where its inputs live and how this subject's material maps onto the kit's four evidence stamps.
+# The page text, journeys, map, collisions and decisions sit next to this file in content.toml, map.toml, collisions.toml and
+# decisions.toml. Everything else is read from evidence/ and out/ (see docs/site-guide.md in teardown-kit).
+[subject]
+name = "{{ subject_name }}"
+full = ""              # the full legal or current name, when it differs from `name`
+domain = ""
+as_of = ""             # YYYY-MM-DD, the last day evidence was captured
+title = "{{ subject_name }}, screen by screen"
+sub = "One or two sentences: what the product is, whose workflow it serves, and what the reader should get."
+status = "v1"
+owner = "your product"  # the label over the "X version" column: whose roadmap the patterns speak to
+mark = "{{ subject_name[0] }}"
+
+[pages]
+order = ["index", "journeys", "stages", "patterns", "gaps", "evidence", "gallery", "method"]
+# Add, once each file exists and is filled: "map", "decisions", "collisions", "distribution", "mobile".
+# `mobile` also needs [[mobile.section]] rows in content.toml.
+
+# ------------------------------------------------------------------ claim origins
+# One [[origin]] per kind of evidence, in legend order. `sets` are the claim directories this origin reads; `assign` is the
+# assignment directory that puts a claim on a stage (omit it for claims that were never put on the axis).
+[[origin]]
+key = "site"
+label = "Vendor site"
+sets = [{ dir = "claims-dedup", assign = "assign", medium = "page" }]
+
+[[origin]]
+key = "video"
+label = "Vendor video"
+sets = [{ dir = "claims-video", assign = "assign-video", medium = "video" }]
+
+[[origin]]
+key = "tp"
+label = "Third-party"
+sets = [{ dir = "claims-3p", medium = "page" }]
+
+# Your own plan (behind a login, say) or another origin: copy an [[origin]] and list the directory it lives in.
+# [[origin]]
+# key = "plan"
+# label = "Plan document"
+# sets = [{ dir = "claims-plan", medium = "page" }]
+
+# Claim sets whose origin comes from the URL (a hand-curated or mobile set):
+# [[by_url]]
+# dir = "claims-manual"
+# default = "site"
+# rules = [{ contains = "youtube.com", origin = "video" }]
+
+# ------------------------------------------------------------------ stamps: origin -> kind, and the labels
+[stamp.claim]
+site = "stated"
+video = "stated"
+tp = "tp"
+
+[stamp.picture]
+page = "stated"    # a capture of the vendor's own page
+video = "stated"   # a frame of the vendor's own video
+web = "mockup"     # a drawing on the vendor's site
+tp = "tp"
+
+# The labels are the four keys' display words; rename one only when the subject needs it (Graide says THIRD-PARTY where a
+# subject with teachers' recordings says THIRD-PARTY LIVE, but keeps the key `tp`).
+[stamp.label]
+# tp = "THIRD-PARTY LIVE"
+
+# ------------------------------------------------------------------ pictures
+# A source of pictures. Kept to files the evidence already holds: classified screen records, website images, video frames.
+[[picture]]
+kind = "records"                 # one picture per record in `dir`
+dir = "screens-classified"
+key = "{file}"                   # {id} | {file} | {stem}: what content.toml uses to cite it
+origin = "page"                  # default origin (rules override)
+label = "caption"                # url | caption | demo | none
+rules = [
+  { prefix = "web-", origin = "web" },
+  { prefix = "tp-", origin = "tp" },
+]
+
+# [[picture]]
+# kind = "frames"
+# dirs = ["evidence/moments.frames/img"]
+# key = "fr-{stem}"
+# origin = "video"
+# pack_path = "out/replicate/img/frame-{stem}.jpg"
+
+# ------------------------------------------------------------------ other inputs
+# frames_records = ["moments.frames/moments"]     # judged frame records, for a frame's caption
+# web_records = ["moments-web"]                   # classified website-image records, by stem
+
+[stages]
+axis = "evidence/blocks/axis.json"
+offaxis = "offaxis"                             # the assignment's own off-axis name (examai uses "none")
+gates = "evidence/gates.json"
+
+[[videos.source]]
+dir = "sources-video"
+origin = "video"
+id = "v"
+
+[[videos.source]]
+dir = "sources-video-3p"
+origin = "tp"
+id = "v"
+
+[picks]
+files = ["best.jsonl"]
+frames = ["out/replicate/img", "evidence/moments.frames/img"]
+key = "fr-{stem}"
+[picks.origin]
+vendor = "video"
+third_party = "tp"
+
+[moments]
+clips = ["moments"]
+frames_judged = []
+[moments.usage]
+clips = "moments/usage.json"
+
+# [storylane]                                   # only when the subject has public Storylane tours
+# dir = "evidence/storylane"
+
+[decisions]
+min_rows = 1
+max_rows = 80
+min_result_share = 0.0
+result_screens = ["feedback", "result"]
+[decisions.actors]
+learner = "Learner"
+teacher = "Teacher"
+[decisions.screens]
+feedback = "Feedback"
+result = "Result"
+setup = "Setup"
+capture = "Capture"
+[decisions.elements]
+badge = "Badge"
+copy = "Copy"
+confidence-display = "Confidence display"
+ordering = "Ordering"
+default = "Default"
+empty-state = "Empty state"
+[decisions.lens_label]
+"learning-design" = "Learning design"
+"learning-engineering" = "Learning engineering"
+"product-design-edtech" = "Product design"
+
+# [palette.light]                              # overrides the kit's warm-paper defaults; every CSS variable is overridable
+# bg = "#f5f3ec"
+# brand = "#1d5c4d"
+# [palette.dark]
+# bg = "#11151b"

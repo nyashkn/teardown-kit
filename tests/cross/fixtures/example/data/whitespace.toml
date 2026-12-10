@@ -1,0 +1,29 @@
+[[item]]
+id = "W1"
+kind = "job"
+title = "Offline marking"
+who = "Teachers with no signal"
+open = "Neither product says it works with no signal."
+served = "Alpha says it works on a basic phone."
+angle = "Marking on the device, syncing later."
+risk = "Model size on a cheap phone."
+jobs = ["J1"]
+ev = [
+  {k = "measure", id = "offline", n = "the count of claims that mention offline use"},
+  {k = "gap", p = "beta", f = "out/gaps.md", q = "no offline mode is stated", n = "not stated"},
+  {k = "theme", p = "alpha", f = "out/themes.json", path = "themes.slow", of = "total", n = "reviews that say it is slow"},
+]
+
+[[item]]
+id = "W2"
+kind = "decision"
+title = "Reasons in the local language"
+who = "Every parent"
+open = "No reason text is shown in a local language."
+served = "Both show English text."
+angle = "Reasons in the parent's own language."
+risk = "Translation quality."
+jobs = ["J2"]
+ev = [
+  {k = "claim", p = "alpha", r = "a-03", n = "reasons are shown, in English"},
+]

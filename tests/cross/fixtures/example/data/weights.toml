@@ -1,0 +1,43 @@
+# The fixture rubric. Small numbers so every score can be worked out by hand.
+
+[job]
+# J = ((1 - pain_share) * f + pain_share * p) * r_weight
+pain_share = 0.5
+r_weight = {3 = 1.0, 2 = 0.8, 1 = 0.6}
+f_rubric = {5 = "every day", 4 = "every week", 3 = "every term", 2 = "once a year", 1 = "rare"}
+p_rubric = {5 = "a wrong outcome reaches a child", 4 = "hours of work", 3 = "vendors sell it", 2 = "convenience", 1 = "no evidence of need"}
+r_rubric = {3 = "core to Acme", 2 = "needed for adoption", 1 = "channel or later scale"}
+e_rubric = ["1 point for any evidence row", "+1 for rows from 2 products", "+1 for rows from 3 products", "+1 for a third-party row", "+1 for a screen decision or pattern"]
+
+[item]
+breadth_bonus = 0.25
+breadth_cap = 0.5
+e_rubric = ["1 point for any source", "+1 for 3 or more claims or decisions", "+1 for a third-party claim or picture", "+1 for 2 or more products", "+1 for observed product UI"]
+convergence_step = 0.5
+e_exponent = 1.0
+effort_mode = "as-is"
+
+[priority]
+p1_value = 8.0
+p2_value = 4.0
+min_fit_p1 = 3
+min_fit_p2 = 1
+fit_min = {offline = 0, language = 0}
+effort_value = {S = 1, M = 2, L = 3}
+
+[convergence_label]
+converged_k = 2
+converged_share = 0.66
+
+[view]
+order_by = "value"
+
+[filter]
+exclude_derived = false
+only_third_party = false
+only_observed_ui = false
+products = ["alpha", "beta"]
+effort = ["S", "M", "L"]
+lens = ""
+
+[job_override]

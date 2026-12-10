@@ -1,0 +1,67 @@
+[[type]]
+id = "T1"
+name = "Score display"
+group = "Result"
+jobs = ["J1", "J2"]
+definition = "How the score of one paper is shown."
+options = [{key = "pill", label = "A coloured pill"}, {key = "bar", label = "A filling bar"}]
+default = "A pill coloured by band."
+test = "Whether a bar reads faster than a pill."
+acme_low = "No image assets, so it works on a basic phone."
+[type.cell.alpha]
+ids = ["D01"]
+opts = ["pill"]
+text = "A green or red pill ends each row."
+[type.cell.beta]
+ids = ["D01"]
+opts = ["pill"]
+text = "A rounded label with the score."
+
+[[type]]
+id = "T2"
+name = "Reason shown"
+group = "Result"
+jobs = ["J2"]
+definition = "Where the reason for a mark appears."
+options = [{key = "inline", label = "Inline under the mark"}, {key = "tooltip", label = "In a tooltip"}]
+default = "Inline under the mark."
+test = "Whether a tooltip is found at all."
+acme_low = "Plain text, no hover needed."
+[type.cell.alpha]
+ids = ["D02"]
+opts = ["inline"]
+text = "The reason sits under the mark."
+[type.cell.beta]
+ids = ["D02"]
+opts = ["tooltip"]
+text = "The reason is in a tooltip."
+
+[[type]]
+id = "T3"
+name = "Retry prompt"
+group = "Capture"
+jobs = ["J1"]
+definition = "What the app says when a photo is unreadable."
+options = [{key = "modal", label = "A blocking message"}]
+default = "A blocking message with a retake button."
+test = "Whether inline messages cut retakes."
+acme_low = "The check runs on the device."
+[type.cell.alpha]
+ids = ["D03", "D04"]
+opts = ["modal"]
+text = "A message names the cause and offers a retake."
+
+[[type]]
+id = "T4"
+name = "Empty state"
+group = "Empty"
+jobs = ["J3"]
+definition = "What a class with no scans shows."
+options = [{key = "text", label = "A sentence"}]
+default = "One plain sentence."
+test = "Whether a picture helps."
+acme_low = "Text only."
+[type.cell.beta]
+ids = ["D03"]
+opts = ["text"]
+text = "One sentence says nothing is scanned yet."

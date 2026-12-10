@@ -14,7 +14,7 @@ from pydantic import BaseModel
 
 from teardown_kit import usage
 from teardown_kit.contracts import Manifest
-from teardown_kit.registry import Provider, get
+from teardown_kit.registry import DryRun, Provider, get
 
 
 def _sha(obj) -> str:
@@ -23,8 +23,8 @@ def _sha(obj) -> str:
     ).hexdigest()
 
 
-def read_records(directory: Path, model: type[BaseModel]) -> list[BaseModel]:
-    out: list[BaseModel] = []
+def read_records[T: BaseModel](directory: Path, model: type[T]) -> list[T]:
+    out: list[T] = []
     for f in sorted(Path(directory).glob("*.jsonl")):
         for line in f.read_text().splitlines():
             if line.strip():
@@ -66,7 +66,9 @@ def _run_shard(
         ):
             return prev.model_copy(update={"status": "skipped"})
     try:
-        out = p.fn(recs, params)
+        out = p.fn(
+            recs, {**params, "force": True} if force else params
+        )  # after hashing: force is not a param of the run
         for o in out:
             if not isinstance(o, p.out):
                 raise TypeError(
@@ -74,6 +76,9 @@ def _run_shard(
                 )
         data.write_text("".join(o.model_dump_json() + "\n" for o in out))
         done = base.model_copy(update={"n_out": len(out), "status": "ok"})
+    except DryRun:
+        # the provider only printed its plan: no data, no manifest, nothing deleted
+        return base.model_copy(update={"status": "skipped"})
     except Exception as e:  # noqa: BLE001 - one bad shard must not stop the others
         data.unlink(missing_ok=True)
         done = base.model_copy(

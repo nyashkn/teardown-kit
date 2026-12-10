@@ -6,8 +6,12 @@ name = kit layers (upper may import lower)
 type = layers
 layers =
     teardown_kit.cli
+    teardown_kit.cross
+    teardown_kit.site
+    teardown_kit.gates
+    teardown_kit.funnel
     teardown_kit.runner
-    teardown_kit.registry | teardown_kit.checks | teardown_kit.gates | teardown_kit.subject | teardown_kit.usage
+    teardown_kit.registry | teardown_kit.checks | teardown_kit.subject | teardown_kit.usage | teardown_kit.moments | teardown_kit.decisions | teardown_kit.reviews | teardown_kit.flows | teardown_kit.briefs | teardown_kit.questions
     teardown_kit.contracts
 
 [importlinter:contract:providers-are-leaves]
@@ -15,12 +19,20 @@ name = core never imports providers (providers plug in, core stays swappable)
 type = forbidden
 source_modules =
     teardown_kit.cli
+    teardown_kit.cross
     teardown_kit.runner
     teardown_kit.registry
     teardown_kit.checks
     teardown_kit.gates
     teardown_kit.subject
     teardown_kit.usage
+    teardown_kit.moments
+    teardown_kit.funnel
+    teardown_kit.decisions
+    teardown_kit.reviews
+    teardown_kit.flows
+    teardown_kit.briefs
+    teardown_kit.questions
     teardown_kit.contracts
 forbidden_modules =
     teardown_kit.providers

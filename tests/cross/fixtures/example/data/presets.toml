@@ -1,0 +1,18 @@
+[[preset]]
+id = "default"
+name = "Default"
+blurb = "The weights behind the Backlog page."
+
+[[preset]]
+id = "mute-j1"
+name = "Mute J1"
+blurb = "Marking speed does not count."
+[preset.job_override]
+J1 = 0
+
+[[preset]]
+id = "fast"
+name = "Fast to ship"
+blurb = "Value per unit of effort."
+[preset.item]
+effort_mode = "divide"

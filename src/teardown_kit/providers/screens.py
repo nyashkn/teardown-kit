@@ -127,8 +127,8 @@ def capture(recs: list[Seed], params: dict) -> list[Screen]:
             jobs = [("full", 0, h), ("fold", 0, min(fold, h))]
             jobs += [
                 ("section", y, min(step, h - y))
-                for y in range(0, h, step)
-                if step and h - y >= step // 4
+                for y in (range(0, h, step) if step else [])
+                if h - y >= step // 4
             ]
             for variant, y, ph in jobs:
                 tmp = Path(td) / f"{variant}{y}.jpg"
@@ -138,9 +138,14 @@ def capture(recs: list[Seed], params: dict) -> list[Screen]:
                     and (sc := keep(s.url, tmp.read_bytes(), ".jpg", variant))
                 ):
                     screens.append(sc)
+            og = (doc.get("metadata") or {}).get("og:image")
+            # og:image is a string on most pages and a list on some (a real page returned a list)
             urls = [urljoin(s.url, u) for u in doc.get("images", [])]
-            if og := (doc.get("metadata") or {}).get("og:image"):
-                urls.append(urljoin(s.url, og))
+            urls += [
+                urljoin(s.url, u)
+                for u in ([og] if isinstance(og, str) else og or [])
+                if isinstance(u, str)
+            ]
             for u in pick_images(urls):
                 try:
                     data = fetch(u)

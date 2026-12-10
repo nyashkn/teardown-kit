@@ -1,0 +1,45 @@
+# {{ portfolio_name }}: the cross-product comparison. Each recipe is one `teardown-kit cross` command; `just check` is the gate.
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+tk := "uv run teardown-kit"
+
+default:
+    @just --list --unsorted
+
+setup:
+    uv sync
+
+# the ranking: writes out/backlog.jsonl and prints the top rows (nothing is ranked by hand)
+score:
+    {{ '{{ tk }}' }} cross score
+
+# rank under a weights file (the Re-weight page's download); writes nothing
+rank-weights file:
+    {{ '{{ tk }}' }} cross score --weights {{ '{{ file }}' }} --print --top 15
+
+# rank under a preset of data/presets.toml; writes nothing
+rank-preset id:
+    {{ '{{ tk }}' }} cross score --preset {{ '{{ id }}' }} --print --top 15
+
+# out/*.md, out/*.jsonl and the findings list
+pack:
+    {{ '{{ tk }}' }} cross pack
+
+# the HTML site (pictures are shrunk once with sips; the subjects' originals are never touched)
+site:
+    {{ '{{ tk }}' }} cross site
+
+# every gate: references resolve, every decision in one cell, every pattern in one row, every score recomputed from the pages, the engine = the scorer
+check:
+    {{ '{{ tk }}' }} cross check
+
+# break copies of the pages one defect at a time; the check must notice every one
+selftest:
+    {{ '{{ tk }}' }} cross selftest
+
+# score, write the pack, build the site, then the gate
+rebuild: score pack site check
+
+# http://127.0.0.1:8765/
+serve:
+    python3 -m http.server 8765 --bind 127.0.0.1 --directory out/site

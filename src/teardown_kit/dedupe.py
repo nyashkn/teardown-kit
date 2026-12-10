@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 
-from teardown_kit.contracts import Claim
+from teardown_kit.contracts import Claim, Screen
 
 
 def norm(quote: str) -> str:
@@ -45,3 +45,26 @@ def dedupe(
                 }
             )
     return kept, dups
+
+
+def screens(recs: list[Screen]) -> tuple[list[Screen], list[dict], list[Screen]]:
+    """(kept, folded, gaps): one Screen per sha256 (the first seen), every duplicate group recorded, gap records kept
+    apart because a failed capture is not an absence (ADR 0005)."""
+    kept: dict[str, Screen] = {}
+    folded: list[dict] = []
+    gaps: list[Screen] = []
+    for s in recs:
+        if s.gap or not s.file:
+            gaps.append(s)
+        elif s.sha256 in kept:
+            folded.append(
+                {
+                    "sha256": s.sha256,
+                    "kept_id": kept[s.sha256].id,
+                    "dropped_id": s.id,
+                    "dropped_variant": s.variant,
+                }
+            )
+        else:
+            kept[s.sha256] = s
+    return list(kept.values()), folded, gaps

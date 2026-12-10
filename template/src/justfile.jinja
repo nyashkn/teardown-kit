@@ -1,63 +1,216 @@
-{% raw %}# Teardown of the subject named in subject.yml. Same shape as the kit: `just` lists recipes, each stage runs alone.
-# Install just once per machine: `uv tool install rust-just` (or prefix: `uv run just ...`).
+# {{ '{{ subject_name }}' }} teardown. The kit's pipeline, one recipe per stage; each stage reads and writes JSONL under
+# evidence/ and runs alone. `just --list` lists them; `just ci` checks the contracts.
+# Keys: OPENROUTER_API_KEY (Gemini decisions, claim lens, decision proposals), PARALLEL_API_KEY (web-grounded judge),
+# TAVILY_API_KEY (tvly third-party route), YT_DATA_API_KEY (YouTube). Put them in your shell or a secrets wrapper.
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 tk := "uv run teardown-kit"
 py := "uv run python"
-plug := "--plugin teardown_kit.providers."
+kit := "{{ kit_path }}"
+lenses := kit / "lenses"
+yt := "uvx yt-dlp --js-runtimes node"
 
-# list recipes
 default:
-    @{{ just_executable() }} --list --unsorted
+    @just --list --unsorted
 
-# install deps
 setup:
     uv sync
 
-# registered providers
 providers:
-    {{ tk }} providers
+    {{ '{{ tk }}' }} providers
 
-# one stage by hand, any provider; e.g. just stage extract claude_extract evidence/sources evidence/claims id
-stage name provider indir outdir shard="":
-    {{ tk }} run {{ name }} --provider {{ provider }} --in {{ indir }} --out {{ outdir }} {{ if shard != "" { "--shard-by " + shard } else { "" } }}
+# ---------------------------------------------------------------- evidence: the web corpus
 
-# validate a directory against a contract
-verify dir model:
-    {{ tk }} verify {{ dir }} --model {{ model }}
-
-# subject.yml -> seeds
+# subject.yml -> one Seed per URL
 seeds:
-    {{ tk }} seeds subject.yml --out evidence/seeds
+    {{ '{{ tk }}' }} seeds subject.yml --out evidence/seeds
 
-# claims with verbatim quotes, one Claude call per harvested document (subscription)
+# map the site from its home page (Firecrawl)
+discover:
+    {{ '{{ tk }}' }} run discover --provider firecrawl_map --in evidence/seeds-root --out evidence/discover --param limit=500 --workers 1
+
+# seeds + discovered pages -> harvest-in, with subject.yml's include/exclude URL rules (llms*.txt -> harvest-llms)
+merge-seeds:
+    {{ '{{ tk }}' }} merge-seeds --subject subject.yml --evidence evidence
+
+# scrape every page to corpus/raw (about 10 pages a minute on the shared Firecrawl slot)
+harvest:
+    {{ '{{ tk }}' }} run harvest --provider firecrawl_scrape --in evidence/harvest-in --out evidence/sources --shard-by id --workers 2 --param corpus_dir=corpus/raw --param timeout=120
+    {{ '{{ tk }}' }} run harvest --provider firecrawl_scrape --in evidence/harvest-llms --out evidence/sources --shard-by id --workers 1 --param corpus_dir=corpus/raw
+
+# third-party pages through Tavily (the route that keeps the Firecrawl slot for the vendor corpus)
+harvest-3p:
+    {{ '{{ tk }}' }} run harvest --provider tavily --in evidence/harvest-in-3p --out evidence/sources-3p --shard-by id --workers 1 --param corpus_dir=corpus/raw-3p
+
+# claims with a verbatim quote, one Claude call per document (subscription)
 extract:
-    {{ tk }} {{ plug }}claude_extract run extract --provider claude_extract --in evidence/sources --out evidence/claims --shard-by id --workers 4 --param subject_file=subject.yml --param dropped_dir=evidence/claims-dropped
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_extract run extract --provider claude_extract --in evidence/sources --out evidence/claims --shard-by id --workers 4 --param subject_file=subject.yml --param dropped_dir=evidence/claims-dropped
 
 # fold claims with the same quote
 dedupe:
-    {{ tk }} dedupe --in evidence/claims --out evidence/claims-dedup
+    {{ '{{ tk }}' }} dedupe --in evidence/claims --out evidence/claims-dedup
 
-# derive the axis from open_code values only, then put every claim on it
+# derive the axis from open_code values only
 derive:
-    {{ tk }} {{ plug }}claude_derive run derive --provider claude_derive --in evidence/claims-dedup --out evidence/blocks --param subject_file=subject.yml --param meta=evidence/blocks/axis.json --param model=opus
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_derive run derive --provider claude_derive --in evidence/claims-dedup --out evidence/blocks --param subject_file=subject.yml --param meta=evidence/blocks/axis.json --param model=opus
 
+# put every claim on a block, or off the axis
 assign:
-    {{ tk }} {{ plug }}claude_assign run assign --provider claude_assign --in evidence/claims-dedup --out evidence/assign --param subject_file=subject.yml --param blocks=evidence/blocks --param model=sonnet
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_assign run assign --provider claude_assign --in evidence/claims-dedup --out evidence/assign --param subject_file=subject.yml --param blocks=evidence/blocks --param model=sonnet
 
-# MECE gate over the on-axis claims
+# MECE gate over the on-axis claims (fails the recipe when it fails)
 gate:
-    {{ tk }} gate mece --claims evidence/claims-dedup --blocks evidence/blocks --assign evidence/assign --exclude-unmapped evidence/claims-offaxis
+    {{ '{{ tk }}' }} gate mece --claims evidence/claims-dedup --blocks evidence/blocks --assign evidence/assign --exclude-unmapped evidence/claims-offaxis
 
-# data sources, then lineage (not deterministic: pass --force to re-run)
+# data sources, then source-to-feature lineage (not deterministic: re-runs need --force)
 data force="":
-    {{ tk }} {{ plug }}claude_derive_data run derive_data --provider claude_data_sources --in evidence/claims --out evidence/data_sources {{ force }} --param subject_file=subject.yml
-    {{ tk }} {{ plug }}claude_derive_data run derive_data --provider claude_lineage --in evidence/claims --out evidence/lineage {{ force }} --param subject_file=subject.yml --param data_sources=evidence/data_sources
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_derive_data run derive_data --provider claude_data_sources --in evidence/claims --out evidence/data_sources {{ '{{ force }}' }} --param subject_file=subject.yml
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_derive_data run derive_data --provider claude_lineage --in evidence/claims --out evidence/lineage {{ '{{ force }}' }} --param subject_file=subject.yml --param data_sources=evidence/data_sources
 
-# calls, tokens and cost per stage, from the runs themselves
+# ---------------------------------------------------------------- evidence: judge, video, screens
+
+# web-grounded verdicts: one question per request (batching changes answers)
+verdicts:
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.parallel_decisions run judge --provider parallel_decisions --in evidence/questions --out evidence/verdicts --param raw_dir=evidence/verdicts-raw
+
+# the vendor's videos: transcripts, claims, stages (list them in evidence/video-seeds by hand)
+video:
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.youtube run harvest --provider youtube_transcript --in evidence/video-seeds --out evidence/sources-video --workers 1 --param 'bin={{ yt }}' --param corpus_dir=corpus/video
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_extract run extract --provider claude_extract --in evidence/sources-video --out evidence/claims-video --shard-by id --workers 4 --param subject_file=subject.yml
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_assign run assign --provider claude_assign --in evidence/claims-video --out evidence/assign-video --param subject_file=subject.yml --param blocks=evidence/blocks --param model=sonnet
+
+# third-party videos (a teacher's recording, a reviewer's walkthrough): separate dirs, origin third_party
+video-3p:
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.youtube run harvest --provider youtube_transcript --in evidence/video-seeds-3p --out evidence/sources-video-3p --workers 1 --param 'bin={{ yt }}' --param corpus_dir=corpus/video-3p
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_extract run extract --provider claude_extract --in evidence/sources-video-3p --out evidence/claims-video-3p --shard-by id --workers 4 --param subject_file=subject.yml
+
+# page screenshots and video frames; `every=6` because scene changes are too sparse on UI recordings
+screens:
+    {{ '{{ tk }}' }} run capture --provider screens --in evidence/harvest-in --out evidence/screens-capture --shard-by id --workers 1 --param out_dir=corpus/screens
+    {{ '{{ tk }}' }} run frames --provider video_frames --in evidence/sources-video --out evidence/screens-video --shard-by id --workers 2 --param 'bin={{ yt }}' --param out_dir=corpus/screens --param every=6
+
+# fold captures and frames by sha256 (gap records kept apart), then classify image kind, block and text
+merge-screens:
+    {{ '{{ tk }}' }} merge-screens --in evidence/screens-capture --in evidence/screens-video --out evidence/screens-raw
+
+classify:
+    {{ '{{ tk }}' }} run classify_image --provider gemini_decisions --in evidence/screens-raw --out evidence/screens-classified --param blocks_file=evidence/blocks --param subject_file=subject.yml --param concurrency=6
+
+# ---------------------------------------------------------------- evidence: best moments (ADR 0009; the bank is moments.yml)
+# `moments` and `frames` print their plan and spend nothing until you pass `true`.
+
+# every video list as one input
+moments-src:
+    mkdir -p evidence/moments-src
+    find evidence -maxdepth 2 -name all.jsonl -path '*sources-video*' -exec cat {} + > evidence/moments-src/all.jsonl
+
+# cut every video into clips (yt-dlp + ffmpeg); add --param dry_run=true to price it without downloading
+segment:
+    {{ '{{ tk }}' }} run segment --provider video_segments --in evidence/moments-src --out evidence/clips --param 'bin={{ yt }}' --param out_dir=corpus/clips --param keep_video=corpus/video-full --param vendor_only=false
+
+# first pass: one request per clip carries every question of the bank
+moments send="false":
+    {{ '{{ tk }}' }} run moments --provider decide_clips --in evidence/clips --out evidence/moments --param bank=moments.yml --param cache_dir=evidence/moments-cache --param send={{ '{{ send }}' }}
+
+# the best clips per answer of the bank's step question (no model call)
+pick:
+    {{ '{{ tk }}' }} moments pick --in evidence/moments --by step --top 3 --per-origin 2 --min live_ui=0.7 --out evidence/picks.jsonl
+
+# second pass: frames inside each picked clip, judged with the same bank, the best frame per clip
+frames send="false":
+    {{ '{{ tk }}' }} moments pick --in evidence/moments --by step --top 3 --per-origin 2 --min live_ui=0.7 --frames --param bank=moments.yml --param cache_dir=evidence/moments-cache --param send={{ '{{ send }}' }} --out evidence/best.jsonl
+
+# ---------------------------------------------------------------- evidence: the claim lens (decision models, two judges)
+
+# judge A over every claim: block, quote support, lens terms (plan only until send=true)
+lens-a send="false":
+    {{ '{{ tk }}' }} run judge_claims --provider decide_claims --in evidence/claims-dedup --out evidence/judge-claims --param subject_file=subject.yml --param blocks=evidence/blocks --param assign=evidence/assign --param lenses={{ '{{ lenses }}' }} --param cache_dir=evidence/judge-claims-cache --param only=all --param judge=a --param cap_usd=0.25 --param send={{ '{{ send }}' }}
+
+# judge B re-asks what A was unsure about, disagreed with Sonnet on, or tagged with a lens term
+lens-b send="false":
+    {{ '{{ tk }}' }} run judge_claims --provider decide_claims --in evidence/claims-dedup --out evidence/judge-claims --param subject_file=subject.yml --param blocks=evidence/blocks --param assign=evidence/assign --param lenses={{ '{{ lenses }}' }} --param cache_dir=evidence/judge-claims-cache --param only=escalated --param judge=b --param cap_usd=0.25 --param send={{ '{{ send }}' }}
+
+lens send="false": (lens-a send) (lens-b send)
+
+# ---------------------------------------------------------------- evidence: the app-store / mobile lens
+
+# public reviews from both stores, then OUR READ theme tags from reviews.yml
+reviews:
+    {{ '{{ tk }}' }} run reviews --provider itunes --in evidence/seeds --out evidence/reviews-3p/itunes --shard-by id --workers 1 --param pause=1
+    uv run --with google-play-scraper teardown-kit run reviews --provider play --in evidence/seeds --out evidence/reviews-3p/play --shard-by id --workers 1 --param pause=1
+
+themes:
+    {{ '{{ tk }}' }} run themes --provider keywords --in evidence/reviews-3p/itunes --out evidence/reviews-tagged/itunes --param rules=reviews.yml
+    {{ '{{ tk }}' }} run themes --provider keywords --in evidence/reviews-3p/play --out evidence/reviews-tagged/play --param rules=reviews.yml
+
+# listing text (installs, version, permissions, what's new) as SourceDocs
+store-listings:
+    {{ '{{ tk }}' }} run listings --provider itunes --in evidence/seeds --out evidence/store-listings/itunes --shard-by id --workers 1 --param corpus_dir=corpus/raw-store
+    uv run --with google-play-scraper teardown-kit run listings --provider play --in evidence/seeds --out evidence/store-listings/play --shard-by id --workers 1 --param corpus_dir=corpus/raw-store
+
+# ---------------------------------------------------------------- the decisions catalogue
+
+# the catalogue authored per subject (prompt: teardown-kit's prompts/decisions.md); validate it against the evidence
+decisions:
+    {{ '{{ tk }}' }} decisions validate --in out/replicate/decisions.jsonl --claims evidence --lenses {{ '{{ lenses }}' }}
+
+# candidate rows from a vision model, for a human to verify by looking (plan only until send=true)
+decisions-propose send="false":
+    {{ '{{ tk }}' }} run decisions --provider gemini_propose --in evidence/screens-classified --out out/replicate/decisions-proposed --shard-by id --param subject_file=subject.yml --param blocks=evidence/blocks --param lenses={{ '{{ lenses }}' }} --param send={{ '{{ send }}' }}
+
+# ---------------------------------------------------------------- briefs and gates
+
+# per-flow candidate claims and screens: the only things a flow's brief may cite
+flows:
+    {{ '{{ tk }}' }} flows --subject subject.yml --evidence evidence --out evidence/flows
+
+# one brief against the evidence (claim ids, screens, the third-party section, front-matter counts)
+check-brief brief:
+    {{ '{{ tk }}' }} check-brief briefs/{{ '{{ brief }}' }}.md --evidence evidence
+
+check-briefs:
+    @for f in briefs/*.md; do [ -e "$f" ] || continue; {{ '{{ tk }}' }} check-brief "$f" --evidence evidence; done
+
+# every deterministic gate -> evidence/gates.json (MECE, quote grounding on every claim set, lineage)
+gates:
+    {{ '{{ tk }}' }} gates --evidence evidence
+
 usage:
-    {{ tk }} usage evidence
+    {{ '{{ tk }}' }} usage evidence
 
-# claims to data lineage, after harvest; add recipes for harvest, video, screens and verdicts as the subject needs them
-pipeline: seeds extract dedupe derive assign gate data
-{% endraw %}
+# every contract-checkable directory validates
+verify:
+    {{ '{{ tk }}' }} verify evidence/seeds --model Seed
+    {{ '{{ tk }}' }} verify evidence/sources --model SourceDoc
+    {{ '{{ tk }}' }} verify evidence/claims-dedup --model Claim
+    {{ '{{ tk }}' }} verify out/replicate --model Decision
+
+# ---------------------------------------------------------------- compositions
+
+# the text pipeline end to end: web corpus -> claims -> axis -> blocks -> gate -> data lineage
+pipeline: seeds discover merge-seeds harvest extract dedupe derive assign gate data
+
+# everything a teardown needs except the briefs and the site
+all: pipeline verdicts video video-3p screens merge-screens classify flows lens gates reviews themes store-listings decisions
+
+# ---------------------------------------------------------------- the site
+
+# build the HTML site from evidence/ and <subject>/site/*.toml (writes out/site and out/data.json)
+site:
+    {{ '{{ tk }}' }} site build
+
+# read the built site back against the evidence, the map, the decisions and the content
+check:
+    {{ '{{ tk }}' }} site check
+
+# break a copy of the built site one defect at a time and require the check to fail each time
+selftest:
+    {{ '{{ tk }}' }} site selftest
+
+# write out/replicate/decisions.{jsonl,md} from site/decisions.toml
+site-decisions:
+    {{ '{{ tk }}' }} site decisions
+
+rebuild: gates flows site
+
+ci: verify

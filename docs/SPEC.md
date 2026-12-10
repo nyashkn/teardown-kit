@@ -1,6 +1,6 @@
 # teardown-kit SPEC
 
-Status: draft 0.1, 2026-11-30. Decisions: [adr/](adr/).
+Status: draft 0.2, 2026-12-10. Decisions: [adr/](adr/). Process: [process.md](process.md).
 
 ## Goal
 Given a subject (a product or company) and a list of segments, produce an evidence-graded teardown: what it does per segment, how it is built, which data it uses and gives to clients, with every claim traceable to a quote in a stored source. Each stage runs alone, each provider is swappable, and each stage fans out.
@@ -31,12 +31,18 @@ A scheduler, a database, a UI, durable workflows. Revisit DBOS only when monitor
 Between boxes: JSONL + manifest on disk (ADR 0002). Any box can be replaced by a script, a Claude workflow or an Agent SDK run that writes the same files.
 
 ## Contracts (`src/teardown_kit/contracts.py`)
-SourceDoc, Claim (with `data_inputs[]`, `client_outputs[]`, `grade`), Question, Verdict (answer, confidence, citations, `refusal`), Block, Assignment, Manifest.
+Seed, SourceDoc, Claim (with `data_inputs[]`, `client_outputs[]`, `grade`), Question, Verdict (answer, confidence, citations,
+`refusal`), Block, Assignment, DataSource, LineageEdge, Screen, Clip, Moment, Review (one public store review or a gap),
+Decision (one micro design decision), ClaimReview (two judges per claim), Manifest. `decisions.load` and `reviews.load`
+also read the four subject runs' legacy layouts (ADR 0010).
 
 ## CLI
 - `teardown-kit providers`: list registered (stage, provider) pairs.
 - `teardown-kit run <stage> --provider P --in DIR --out DIR [--shard-by FIELD] [--workers N] [--param k=v] [--force] [--plugin MODULE]`
 - `teardown-kit verify DIR --model NAME`: validate records against a contract.
+- Subject data: `seeds`, `merge-seeds` (subject.yml URL rules), `merge-screens` (sha256 fold), `flows` (per-flow
+  candidates), `check-brief` (a brief against its flow), `gates` (every claim set), `decisions validate`.
+- `dedupe`, `gate mece`, `moments pick`, `usage`, `site build|check|selftest` as before.
 
 ## Gates
 - **grounding** (deterministic, in `checks.py`): each claim's `quote` occurs in its `source_file` text.

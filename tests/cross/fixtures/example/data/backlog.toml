@@ -1,0 +1,36 @@
+[[item]]
+id = "B1"
+title = "A score pill with its reason"
+summary = "Each row ends in a pill; the reason is one tap away."
+acme_version = "Print the pill on the report and show the reason in plain text."
+jobs = ["J1", "J2"]
+fit = {offline = 2, language = 2}
+risks = "Colour alone is not enough for colour-blind readers."
+unknowns = "Whether the pill survives a photocopy."
+[item.sources]
+alpha = ["P1"]
+beta = ["bd-f-01"]
+
+[[item]]
+id = "B2"
+title = "Reasons under the mark"
+summary = "The reason is written under the mark."
+acme_version = "Write the reason in the local language."
+jobs = ["J2", "J3"]
+fit = {offline = 1, language = 1}
+risks = "Long reasons crowd the row."
+[item.sources]
+alpha = ["P2"]
+
+[[item]]
+id = "B3"
+title = "A quiet empty state"
+summary = "Nothing is shown until a sheet is scanned."
+acme_version = "One sentence in the local language."
+jobs = ["J3"]
+fit = {offline = 0, language = 1}
+effort_estimate = "M"
+effort_why = "The only source is a brief-derived item with no effort of its own."
+risks = "A blank page can read as broken."
+[item.sources]
+beta = ["bd-f-02"]

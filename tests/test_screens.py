@@ -189,6 +189,54 @@ cp {tmp_path}/v.mp4 "${{out/%(ext)s/mp4}}"
     ] == [0, 8]  # thinned evenly
 
 
+@needs_ffmpeg
+def test_frames_every_n_seconds_ignores_scenes_and_height_only_scales_down(tmp_path):
+    make_video(tmp_path)
+    yt = stub_bin(
+        tmp_path,
+        "yt-dlp",
+        f"""out=""
+while [ $# -gt 0 ]; do [ "$1" = "-o" ] && out=$2; shift; done
+cp {tmp_path}/v.mp4 "${{out/%(ext)s/mp4}}"
+""",
+    )
+    docs = [
+        SourceDoc(id="a", url="https://www.youtube.com/watch?v=AAA", file="", sha256="", origin="vendor"),
+        SourceDoc(id="b", url="https://www.youtube.com/watch?v=BBB", file="", sha256="", origin="third_party"),
+    ]  # fmt: skip
+    d = write_in(tmp_path, docs)
+
+    def frames(out, **params):
+        runner.run_stage(
+            "frames", "video_frames", d, tmp_path / out,
+            params={"bin": yt, "out_dir": str(tmp_path / f"img-{out}"), **params},
+        )  # fmt: skip
+        return runner.read_records(tmp_path / out, Screen)
+
+    got = frames("every", every=5)
+    assert [round(s.t_seconds) for s in got] == [
+        0,
+        5,
+        10,
+    ]  # on a clock, not at the scene changes (4 and 8)
+    assert {s.source_video for s in got} == {
+        "https://www.youtube.com/watch?v=AAA"
+    }  # vendor_only still holds
+    assert got[1].url.endswith("&t=5s") and got[1].width == 320
+    thinned = frames("thin", every=5, max_frames=2)
+    assert [round(s.t_seconds) for s in thinned] == [
+        0,
+        10,
+    ]  # an explicit max_frames still thins
+    small = frames("small", every=5, height=120)
+    assert [(s.width, s.height) for s in small] == [(160, 120)] * 3
+    assert {s.height for s in frames("tall", height=1000)} == {
+        240
+    }  # a ceiling, never a scale-up; scene mode too
+    third = frames("both", every=5, vendor_only="false")
+    assert len(third) == 6  # both videos when vendor_only is off
+
+
 def test_frames_failed_download_is_a_gap_not_a_crash(tmp_path):
     yt = stub_bin(tmp_path, "yt-dlp", "echo 'HTTP Error 429' >&2; exit 1\n")
     d = write_in(
@@ -325,3 +373,152 @@ def test_classify_auth_failure_stops_the_run(tmp_path):
             screen(tmp_path, "x"), BLOCKS,
             {"transport": lambda *a: (_ for _ in ()).throw(HttpError(401)), "key": "", "model": "m", "url": "u", "timeout": 1, "retries": 0, "flag_below": 0.6},
         )  # fmt: skip
+
+
+BANNED = (
+    "real-estate", "real estate", "estate", "property", "investment", "valuation", "ic memo", "skyline", "buildings",
+)  # fmt: skip
+NEUTRAL_BLOCKS = [{"id": "intake", "name": "Intake", "position": "01 first use"}]
+
+
+def sent_body(tmp_path, **p):
+    seen = []
+
+    def transport(url, headers, body, timeout):
+        seen.append(body)
+        return {"answers": {}}
+
+    gemini_decisions.classify_one(
+        screen(tmp_path, "x"), NEUTRAL_BLOCKS,
+        {"transport": transport, "key": "", "model": "m", "url": "u", "timeout": 1, "retries": 0, "flag_below": 0.6, **p},
+    )  # fmt: skip
+    return seen[0]
+
+
+def test_classify_prompt_names_no_domain_by_default(tmp_path):
+    body = sent_body(tmp_path)
+    sent = (json.dumps(body["state"][0]) + json.dumps(body["questions"])).lower()
+    assert [w for w in BANNED if w in sent] == []
+    assert (
+        "videos of the subject." in sent
+    )  # the subject is a parameter, never a vendor type
+
+
+def test_classify_prompt_takes_subject_domain_and_kinds_from_params(tmp_path):
+    kinds = tmp_path / "kinds.yml"
+    kinds.write_text(
+        "product_ui: the app itself\nclassroom_photo: a photo of a classroom\n"
+    )
+    body = sent_body(
+        tmp_path, subject="Acme", domain="a K-12 AI platform", kinds=gemini_decisions.load_kinds(kinds)
+    )  # fmt: skip
+    text = body["state"][0]["text"]
+    assert "videos of Acme, a K-12 AI platform." in text
+    assert (
+        "- classroom_photo: a photo of a classroom" in text
+        and "document_or_report_mockup" not in text
+    )
+    assert list(body["questions"]["kind"]["criteria"]) == [
+        "product_ui",
+        "classroom_photo",
+    ]
+    kinds.write_text("- just a list\n")
+    with pytest.raises(ValueError, match="mapping of kind id"):
+        gemini_decisions.load_kinds(kinds)
+    assert gemini_decisions.load_kinds(None) is gemini_decisions.KINDS
+
+
+def test_media_stem_uses_the_v_fragment_then_the_query_then_the_path():
+    from teardown_kit.providers._screen_media import media_stem
+
+    assert media_stem("https://x.test/lesson/v1.mp4#v=abc") == "abc"
+    assert (
+        media_stem("https://x.test/lesson/v1.mp4") == "v1"
+    )  # a direct mp4 keeps a file stem, never the whole URL
+    assert media_stem("https://www.youtube.com/watch?v=AAA") == "AAA"
+    assert media_stem("https://youtu.be/BBB") == "BBB"
+
+
+@needs_ffmpeg
+def test_og_image_as_a_list_is_fetched(tmp_path):
+    import json as _json
+
+    page = tmp_path / "page.png"
+    ff("-f", "lavfi", "-i", "testsrc2=s=800x300", "-frames:v", "1", str(page))
+    wide = tmp_path / "wide.png"
+    ff("-f", "lavfi", "-i", "testsrc2=s=900x400", "-frames:v", "1", str(wide))
+    rjson = tmp_path / "r.json"
+    rjson.write_text(
+        _json.dumps(
+            {
+                "screenshot": "https://shot/p.png",
+                "images": [],
+                "metadata": {"title": "X", "og:image": ["https://x.com/og.jpg"]},
+            }
+        )
+    )
+    blobs = {
+        "https://shot/p.png": page.read_bytes(),
+        "https://x.com/og.jpg": wide.read_bytes(),
+    }
+    binary = stub_bin(
+        tmp_path,
+        "firecrawl",
+        f"""out=""
+while [ $# -gt 0 ]; do [ "$1" = "-o" ] && out=$2; shift; done
+cp {rjson} "$out"
+""",
+    )
+    d = write_in(tmp_path, [Seed(id="s", url="https://x.com")])
+    runner.run_stage(
+        "capture",
+        "screens",
+        d,
+        tmp_path / "o",
+        params={
+            "bin": binary,
+            "out_dir": str(tmp_path / "c"),
+            "fetch": blobs.get,
+            "slice_height": "0",
+        },
+    )
+    got = runner.read_records(tmp_path / "o", Screen)
+    assert any(s.image_url == "https://x.com/og.jpg" for s in got)
+
+
+@needs_ffmpeg
+def test_every_auto_is_one_frame_every_six_seconds(tmp_path):
+    make_video(tmp_path)  # 12 s
+    yt = stub_bin(
+        tmp_path,
+        "yt-dlp",
+        f"""out=""
+while [ $# -gt 0 ]; do [ "$1" = "-o" ] && out=$2; shift; done
+cp {tmp_path}/v.mp4 "${{out/%(ext)s/mp4}}"
+""",
+    )
+    d = write_in(
+        tmp_path,
+        [
+            SourceDoc(
+                id="a",
+                url="https://www.youtube.com/watch?v=AAA",
+                file="",
+                sha256="",
+                origin="vendor",
+            )
+        ],
+    )
+    runner.run_stage(
+        "frames",
+        "video_frames",
+        d,
+        tmp_path / "o",
+        params={"bin": yt, "out_dir": str(tmp_path / "f"), "every": "auto"},
+    )
+    assert [
+        round(s.t_seconds) for s in runner.read_records(tmp_path / "o", Screen)
+    ] == [
+        0,
+        6,
+    ]

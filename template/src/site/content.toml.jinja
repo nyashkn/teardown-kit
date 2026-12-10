@@ -1,0 +1,64 @@
+# The site's page text and journeys. Every [c:<claim id>] must exist in the evidence; [#N] is a map hand-off, [P05] a pattern,
+# [OUR READ] the inference stamp; **bold** and `code` work. Page copy the kit falls back to can be set here too:
+# [index] loops_title/stamps_note; [stages] title/derive_note/offaxis_name/offaxis_note; [distribution] title/lead;
+# [method] title/lead/stamp_note/checks_note/caveats/pipeline ([[method.pipeline]] what/value); [who]; [gap_kind];
+# [journey_note], [patterns_lead], [collisions_title], [evidence_title], [gallery_title], [gaps_title], [gaps_lead].
+
+[verdict]
+lead = "The answer, first: one paragraph a reader could repeat. Cite [c:CLAIM-ID] where the sentence is not ours."
+second = "The second paragraph: what the pattern means for the reader's product. [OUR READ]"
+bottom = "Strongest evidence and weakest evidence, in one sentence each."
+
+[[flow]]
+key = "learner"
+page = "learner.html"
+label = "Learner"
+who = "Who walks this journey, and what they are trying to get done."
+gap = "GAP-ID"
+
+[[step]]
+flow = "learner"
+n = 1
+title = "The first step"
+lead = "One lead of about 20 words [c:CLAIM-ID]."
+stage = "STAGE-ID"
+claims = ["CLAIM-ID"]
+screens = ["PICTURE-KEY"]
+patterns = ["P01"]
+handoffs = [1]
+
+[[step]]
+flow = "learner"
+n = 2
+title = "The second step"
+lead = "Second step [c:CLAIM-ID]."
+stage = "offaxis"
+claims = ["CLAIM-ID"]
+gap = "GAP-ID"
+
+[[gap]]
+id = "GAP-ID"
+kind = "credentials"
+title = "What we could not see"
+why = "Why it is missing, and what was tried."
+unlock = "What would unlock it."
+claims = ["CLAIM-ID"]
+stage = "offaxis"
+
+[[loop]]
+id = "loop-1"
+title = "A mechanic worth copying"
+text = "One sentence on the mechanic [c:CLAIM-ID]."
+claims = ["CLAIM-ID"]
+handoffs = [1]
+patterns = ["P01"]
+
+[[finding]]
+lens = "Learning design"
+answer = "What this lens answered [c:CLAIM-ID]."
+gap = "What it leaves missing."
+page = "learner.html"
+claims = ["CLAIM-ID"]
+
+[kuze_note]
+text = ["What the reader's product should take from this, one line per item. [OUR READ]"]

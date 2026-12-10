@@ -1,0 +1,19 @@
+_subdirectory: src
+_templates_suffix: .jinja
+_answers_file: .copier-answers.yml
+_message_after_copy: |
+  Rendered {{ portfolio_name }}. Next: cd {{ _copier_conf.dst_path }}, list the subjects in portfolio.toml, then `just check` says what is missing (render into the shared teardowns repo; no git init)
+portfolio_name:
+  type: str
+  help: What the comparison is called (the overview's title)
+portfolio_slug:
+  type: str
+  default: "{{ portfolio_name | lower | replace(' ', '-') }}"
+product_name:
+  type: str
+  default: ""
+  help: The reader's product, in prose. Empty says "the product".
+kit_path:
+  type: str
+  help: Path from the rendered folder to teardown-kit
+  default: ../../teardown-kit
