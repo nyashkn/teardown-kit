@@ -12,6 +12,10 @@ from pydantic import BaseModel
 ProviderFn = Callable[[list[BaseModel], dict], list[BaseModel]]
 
 
+class DryRun(Exception):
+    """Raised by a provider that only printed its plan. The runner then writes no data and no manifest."""
+
+
 @dataclass(frozen=True)
 class Provider:
     stage: str

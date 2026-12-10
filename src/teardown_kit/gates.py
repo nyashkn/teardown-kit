@@ -10,7 +10,9 @@ from __future__ import annotations
 import re
 from collections import Counter
 from dataclasses import dataclass, field
+from pathlib import Path
 
+from teardown_kit.checks import ungrounded
 from teardown_kit.contracts import Assignment, Block, DataSource, LineageEdge
 
 SUSPICIOUS = re.compile(
@@ -99,6 +101,100 @@ def against_artifact(
         if k in found and expected[k] != found[k]
     ]
     return out
+
+
+def claim_dirs(root: Path | str) -> list[Path]:
+    """Every claim set under an evidence root (`claims*`, excluding dropped and off-axis dirs), or the dir itself."""
+    root = Path(root)
+    if root.name.startswith("claims"):
+        return [root] if root.is_dir() else []
+    return sorted(
+        d
+        for d in root.glob("claims*")
+        if d.is_dir() and "dropped" not in d.name and "offaxis" not in d.name
+    )
+
+
+def assign_dirs(root: Path | str) -> list[Path]:
+    """Every assignment dir under an evidence root (`assign*`), or the dir itself."""
+    root = Path(root)
+    if root.name == "assign" or root.name.startswith("assign-"):
+        return [root] if root.is_dir() else []
+    return sorted(d for d in root.glob("assign*") if d.is_dir())
+
+
+def evidence_report(root: Path | str) -> dict:
+    """Every deterministic gate over an `evidence/` tree, as the JSON a site build cites.
+
+    Web quotes, video quotes and third-party quotes are all checked against their own source file (SchoolAI's
+    `gates.json` covered the web only and the check sat in the site build). Missing dirs are skipped, so the report is
+    honest at every stage of a run.
+    """
+    from teardown_kit import runner
+    from teardown_kit.contracts import Claim
+
+    ev = Path(root)
+    claims: dict[str, Claim] = {}
+    per_dir: dict[str, int] = {}
+    for d in claim_dirs(ev):
+        got = runner.read_records(d, Claim)
+        per_dir[d.name] = len(got)
+        claims.update({c.id: c for c in got})
+    asg: list[Assignment] = []
+    for d in assign_dirs(ev):
+        asg += runner.read_records(d, Assignment)
+    blocks = (
+        runner.read_records(ev / "blocks", Block) if (ev / "blocks").exists() else []
+    )
+    sources = (
+        runner.read_records(ev / "data_sources", DataSource)
+        if (ev / "data_sources").exists()
+        else []
+    )
+    edges = (
+        runner.read_records(ev / "lineage", LineageEdge)
+        if (ev / "lineage").exists()
+        else []
+    )
+    on = {a.claim_id for a in asg if a.block_id != "unmapped"}
+    mapped = [a for a in asg if a.block_id != "unmapped"]
+    rep = mece([c for c in claims if c in on], blocks, mapped) if blocks else None
+    texts: dict[str, str] = {}
+    for c in claims.values():
+        f = Path(c.source_file)
+        f = f if f.is_absolute() else ev.parent / f
+        if f.is_file() and c.source_file not in texts:
+            texts[c.source_file] = f.read_text(errors="replace")
+    ungr = ungrounded(list(claims.values()), texts)
+    lin = lineage_grounded(set(claims), sources, edges)
+    return {
+        "claims": per_dir,
+        "mece": (
+            {
+                "ok": rep.ok,
+                "fails": rep.fails,
+                "blocks": len(blocks),
+                "on_axis": len(on),
+                "per_block": rep.per_block,
+            }
+            if rep
+            else {"ok": False, "fails": ["no blocks or no assignments to gate"]}
+        ),
+        "grounded_quotes": {
+            "checked": len(claims),
+            "ungrounded": len(ungr),
+            "ids": [c.id for c in ungr][:20],
+            "source_files_read": len(texts),
+            "claims_without_source_text": sum(
+                1 for c in claims.values() if c.source_file not in texts
+            ),
+        },
+        "lineage_grounded": {
+            "sources": len(sources),
+            "edges": len(edges),
+            "failures": lin,
+        },
+    }
 
 
 def lineage_grounded(

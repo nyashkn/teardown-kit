@@ -1,0 +1,442 @@
+lens: product-design-edtech
+title: Product design patterns for ed-tech (interaction, AI tutor, teacher in the loop, child safety, accessibility)
+version: 1
+as_of: 2026-12-09
+scope: "Tags for interaction and product-design patterns seen in ed-tech screens, claims and video moments (join and release flows, onboarding, AI-tutor behaviour, teacher-in-the-loop views and controls, child-safety design constraints, classroom accessibility); descriptive tags only, not a score or ranking of any product or framework, and evidence notes describe the published guidance or mechanism evidence, never whether a given product works."
+frameworks:
+  - id: nng-progressive-disclosure
+    name: "NN/g, Progressive Disclosure (includes staged disclosure)"
+    citation: "Nielsen, J. (2006, December 3). Progressive Disclosure. Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/progressive-disclosure/"
+    opened: true
+  - id: nng-empty-states
+    name: "NN/g, Designing Empty States in Complex Applications: 3 Guidelines"
+    citation: "Kaplan, K. (2021, September 19). Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/empty-state-interface-design/"
+    opened: true
+  - id: nng-onboarding
+    name: "NN/g, Onboarding Tutorials vs. Contextual Help"
+    citation: "Laubheimer, P. (2023, February 12). Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/onboarding-tutorials/"
+    opened: true
+  - id: nng-error-messages
+    name: "NN/g, Error-Message Guidelines"
+    citation: "Neusesser, T., & Sunwall, E. (2023, May 14). Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/error-message-guidelines/"
+    opened: true
+  - id: nng-heuristics
+    name: "NN/g, 10 Usability Heuristics for User Interface Design (cross-reference only)"
+    citation: "Nielsen, J. (1994; last reviewed 2024-01-30). Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/ten-usability-heuristics/"
+    opened: true
+  - id: nng-indicators-notifications
+    name: "NN/g, Indicators, Validations, and Notifications (cross-reference only)"
+    citation: "Flaherty, K. (2024, January 17). Nielsen Norman Group"
+    url: "https://www.nngroup.com/articles/indicators-validations-notifications/"
+    opened: true
+  - id: shneiderman-golden-rules
+    name: "Shneiderman, Eight Golden Rules of Interface Design (cross-reference only)"
+    citation: "Shneiderman, B., Plaisant, C., Cohen, M., Jacobs, S., & Elmqvist, N. (2016). Designing the User Interface, 6th ed., section 3.3.4 (author's page)"
+    url: "https://www.cs.umd.edu/users/ben/goldenrules.html"
+    opened: true
+  - id: amershi2019
+    name: "Amershi et al. 2019, Guidelines for Human-AI Interaction (18 guidelines; Microsoft HAX Toolkit)"
+    citation: "Amershi, S., Weld, D., Vorvoreanu, M., Fourney, A., Nushi, B., Collisson, P., Suh, J., Iqbal, S., Bennett, P. N., Inkpen, K., Teevan, J., Kikin-Gil, R., & Horvitz, E. (2019). CHI 2019. doi:10.1145/3290605.3300233"
+    url: "https://www.microsoft.com/en-us/haxtoolkit/library/"
+    opened: true
+  - id: pair-guidebook
+    name: "Google PAIR, People + AI Guidebook, Mental Models chapter (earlier edition read)"
+    citation: "Google People + AI Research. People + AI Guidebook (first published May 8, 2019; third edition updated April 2025). Chapter read at the earlier-edition address /chapter/mental-models/"
+    url: "https://pair.withgoogle.com/chapter/mental-models/"
+    opened: true
+  - id: shneiderman-hcai
+    name: "Shneiderman 2020, Human-Centered Artificial Intelligence: Reliable, Safe & Trustworthy (arXiv draft)"
+    citation: "Shneiderman, B. (2020). arXiv:2002.04087, draft of February 23, 2020 (extract of a forthcoming book)"
+    url: "https://arxiv.org/abs/2002.04087"
+    opened: true
+  - id: us-ed-ai-2023
+    name: "US Department of Education, AI and the Future of Teaching and Learning (2023)"
+    citation: "U.S. Department of Education, Office of Educational Technology (2023, May). Artificial Intelligence and the Future of Teaching and Learning: Insights and Recommendations. ERIC ED631097"
+    url: "https://files.eric.ed.gov/fulltext/ED631097.pdf"
+    opened: true
+  - id: us-ed-dev-guide-2024
+    name: "US Department of Education, Designing for Education with AI: An Essential Guide for Developers (2024; cross-reference only)"
+    citation: "U.S. Department of Education, Office of Educational Technology (2024, July). ERIC ED661949"
+    url: "https://files.eric.ed.gov/fulltext/ED661949.pdf"
+    opened: true
+  - id: dillenbourg2011
+    name: "Dillenbourg et al. 2011, Classroom Orchestration: The Third Circle of Usability"
+    citation: "Dillenbourg, P., Zufferey, G., Alavi, H., Jermann, P., Do-Lenh, S., Bonnard, Q., Cuendet, S., & Kaplan, F. (2011). CSCL 2011 Proceedings, Volume I: Long Papers"
+    url: "https://infoscience.epfl.ch/entities/publication/016c1f8c-6ae8-42e6-bbf3-875e7fc6ec5c"
+    opened: true
+  - id: dillenbourg2013
+    name: "Dillenbourg 2013, Design for classroom orchestration (candidate source; not opened)"
+    citation: "Dillenbourg, P. (2013). Computers & Education, 69, 485-492. doi:10.1016/j.compedu.2013.04.013. Only the EPFL bibliographic record loaded; ScienceDirect returned 403"
+    url: "https://infoscience.epfl.ch/entities/publication/bbec9b4f-062f-4312-ab4e-df44d307af2d"
+    opened: false
+  - id: prieto2015
+    name: "Prieto 2015, Classroom Technology Design Guidelines: A Focused Survey (secondary synthesis of 11 works)"
+    citation: "Prieto, L. P. (2015). Orchestrated Collaborative Classroom Workshop 2015, CEUR-WS Vol-1411, paper 3"
+    url: "https://ceur-ws.org/Vol-1411/paper-03.pdf"
+    opened: true
+  - id: holstein2018
+    name: "Holstein, McLaren & Aleven 2018, Student Learning Benefits of a Mixed-Reality Teacher Awareness Tool (Lumilo)"
+    citation: "Holstein, K., McLaren, B. M., & Aleven, V. (2018). AIED 2018, LNAI 10947, 154-168. doi:10.1007/978-3-319-93843-1_12"
+    url: "https://www.cs.cmu.edu/~bmclaren/pubs/HolsteinMcLarenAleven-StudentLearningBenefitsMixedRealityTeacherAwarnessTool-AIED2018.pdf"
+    opened: true
+  - id: holstein2019
+    name: "Holstein, McLaren & Aleven 2019, Co-Designing a Real-Time Classroom Orchestration Tool to Support Teacher-AI Complementarity"
+    citation: "Holstein, K., McLaren, B. M., & Aleven, V. (2019). Journal of Learning Analytics, 6(2), 27-52. doi:10.18608/jla.2019.62.3"
+    url: "https://www.learning-analytics.info/index.php/JLA/article/view/6336"
+    opened: true
+  - id: verbert2014
+    name: "Verbert et al. 2014, Learning dashboards: an overview and future research opportunities (abstract page only; not opened in full)"
+    citation: "Verbert, K., et al. (2014). Personal and Ubiquitous Computing, 18, 1499-1514. doi:10.1007/s00779-013-0751-2. Paywalled; only the abstract was read"
+    url: "https://link.springer.com/article/10.1007/s00779-013-0751-2"
+    opened: false
+  - id: ico-aadc
+    name: "ICO Age appropriate design code (Children's code), 15 standards; standards 4, 7, 8, 11 and 13 read"
+    citation: "Information Commissioner's Office (UK). Age appropriate design: a code of practice for online services. Statutory code; the ICO pages state it is under review after the Data (Use and Access) Act 2025. Read through Internet Archive captures because ico.org.uk returned 403 to my reader"
+    url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/"
+    opened: true
+  - id: ftc-coppa-faq
+    name: "FTC staff, Complying with COPPA: Frequently Asked Questions (section N, COPPA and schools)"
+    citation: "Federal Trade Commission staff. Page banner says the COPPA Rule was amended on April 22, 2025; the FAQ states staff views and is not binding on the Commission"
+    url: "https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions"
+    opened: true
+  - id: fr-coppa-2025
+    name: "Federal Register, COPPA Rule final amendments, 90 FR 16918 (cross-reference only)"
+    citation: "Federal Trade Commission (2025, April 22). Children's Online Privacy Protection Rule, 16 CFR part 312. Effective June 23, 2025; compliance by April 22, 2026 for most provisions. Read through the govinfo PDF"
+    url: "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule"
+    opened: true
+  - id: dfe-genai-2026
+    name: "DfE (England), Generative AI: product safety standards (updated 19 January 2026)"
+    citation: "Department for Education (2026, January 19). GOV.UK guidance, applies to England"
+    url: "https://www.gov.uk/government/publications/generative-ai-product-safety-standards/generative-ai-product-safety-standards"
+    opened: true
+  - id: wcag22
+    name: "W3C, Web Content Accessibility Guidelines (WCAG) 2.2, with Understanding documents for SC 1.4.3, 2.1.1 and 3.1.5"
+    citation: "World Wide Web Consortium (2024, December 12). W3C Recommendation. Understanding pages also read for SC 2.2.1, 2.5.7, 2.5.8, 3.3.7 and 3.3.8"
+    url: "https://www.w3.org/TR/WCAG22/"
+    opened: true
+  - id: gclassroom-help
+    name: "Google Classroom Help, Join a class with a class code; Create an assignment (product documentation, pattern attestation only)"
+    citation: "Google for Education. Help-centre pages; they show that a pattern ships, not that it works"
+    url: "https://support.google.com/edu/classroom/answer/15605102?hl=en"
+    opened: true
+  - id: canvas-student-view
+    name: "Instructure Community, How do I view a course as a test student using Student View? (product documentation, pattern attestation only)"
+    citation: "Instructure. Canvas LMS Instructor Guide article 661143"
+    url: "https://community.instructure.com/en/en/kb/articles/661143-how-do-i-view-a-course-as-a-test-student-using-student-view"
+    opened: true
+  - id: schoolai-help
+    name: "SchoolAI Help Center, Create, launch, and share Spaces; Student Safety: Critical Alerts (product documentation, pattern attestation only)"
+    citation: "SchoolAI help-centre pages dated October 13, 2026 and July 6, 2026; used to confirm shipped examples of several patterns"
+    url: "https://help.schoolai.com/en/articles/17591237-create-launch-and-share-spaces"
+    opened: true
+  - id: ui-patterns-activity
+    name: "UI-Patterns.com, Activity Stream design pattern (practitioner pattern library)"
+    citation: "Toxboe, A. UI-Patterns.com. Alternate titles: Activity Feed, News Feed"
+    url: "https://ui-patterns.com/patterns/ActivityStream"
+    opened: true
+terms:
+  - id: join-by-code
+    name: Join by class code
+    framework: gclassroom-help
+    definition: "A learner enters a short code the teacher shares (or scans a QR code, or opens a link) to enter a class or live activity."
+    ui_signature: "A 'Join class' or 'Enter code' field on the learner home or landing screen; a teacher screen that shows the code large enough to project, with copy-link and QR options and sometimes a live 'joined 12/25' counter; a code-entry error such as 'code not found'. Shipped codes can be short alphanumerics (one product documents 6 to 8 characters, letters and numbers, no spaces)."
+    not_this: "School-provisioned sign-in or rostering (the class simply appears for a signed-in learner and no code is typed) and an email invite (no shared code). Tell apart: is a typed or scanned code the gate? A code is not an identity check, and Prieto's survey records no-complex-login as in tension with individual assessment."
+    evidence_note: "Practice attestation only: two vendor help pages show the pattern ships, and Prieto's literature survey lists quick start-up without complex login as a classroom-flow guideline; I found no study of learner outcomes or security for class codes."
+    source_url: "https://support.google.com/edu/classroom/answer/15605102?hl=en"
+    source_checked: primary
+    verified: true
+  - id: preview-as-student
+    name: Role switching - preview as student (Student View)
+    framework: canvas-student-view
+    definition: "A teacher or author views the class or activity through the student role, often as a built-in test student, to check what learners will see."
+    ui_signature: "A 'Student View' menu entry or a side panel labelled 'Previewing as a student' next to the editor, in which the teacher can click or chat as a learner would; a synthetic 'Test Student' that shows up in rosters or gradebook views; a control to restart or leave the preview."
+    not_this: "A real learner login, or a screenshot or video of the student experience; the teacher operates a live session in the student role. Not per-class role membership (teacher in one class, learner in another). The Instructure page notes preview is not side-effect free: a Test Student appears in gradebook views and some attempts cannot be reset."
+    evidence_note: "Practice attestation only (a Canvas help page and a vendor editor guide); I found no study of preview-as-student on release errors or learner outcomes."
+    source_url: "https://community.instructure.com/en/en/kb/articles/661143-how-do-i-view-a-course-as-a-test-student-using-student-view"
+    source_checked: primary
+    verified: true
+  - id: draft-before-publish
+    name: Draft, then post (publish gate)
+    framework: gclassroom-help
+    definition: "Teacher content (an assignment, lesson or AI-generated activity) starts as a draft learners cannot see and reaches them only after an explicit post, launch, schedule or publish action."
+    ui_signature: "A 'Draft' label or a 'Drafts' list; auto-save text; separate buttons for saving and for releasing ('Save draft', 'Post', 'Schedule', 'Publish', 'Preview & Launch'); a class or recipient chooser shown before the final button; an unpublish or pause control after release."
+    not_this: "Human-approval-gate: that tag needs AI-generated content with a human review as the point, while draft-before-publish covers any teacher content and often co-occurs with it. Also not plain auto-save of work that learners can already see."
+    evidence_note: "Practice attestation only; the usability rationale comes from Shneiderman's rules (permit easy reversal, design dialogs to yield closure) and NN/g's error-prevention heuristic, and none of these tests draft states against outcomes."
+    source_url: "https://support.google.com/edu/classroom/answer/6020265?hl=en"
+    source_checked: primary
+    verified: true
+  - id: scaffolded-onboarding
+    name: Onboard in stages (scaffolded onboarding)
+    framework: pair-guidebook
+    definition: "Users meet a product or AI feature in stages: what it can and cannot do, how it may change, how to improve it; new features appear when relevant."
+    ui_signature: "A short first-run sequence (welcome card, starter item, a low-risk 'try it' action that can be undone) instead of a long tour; a setup checklist that fills in as steps are done; first-use prompts at the moment a feature becomes relevant; a re-onboarding card when a feature changes."
+    not_this: "Push-tutorial (a long forced tour at launch) and pull-contextual-help (single tips triggered by the current task). Scaffolded onboarding is the staged plan across first and later uses and states limits as well as benefits. Not a help-centre link."
+    evidence_note: "Google's PAIR guidance is practitioner advice drawn from Google research and industry experience without effect sizes, and NN/g reports from its own studies that long tutorials are skipped and forgotten; neither tests staged onboarding with teachers or learners."
+    source_url: "https://pair.withgoogle.com/chapter/mental-models/"
+    source_checked: primary
+    verified: true
+  - id: push-tutorial
+    name: Push revelations (forced tutorial or what's-new tour)
+    framework: nng-onboarding
+    definition: "Guidance pushed at launch or at arbitrary moments, whatever the user is doing: modal walkthroughs, feature tours and release-note pop-ups."
+    ui_signature: "A full-screen or modal multi-card tour on first login with Next and Skip; a deck of cards promoting new features when the app opens; a 'What's new' modal at start-up; a tutorial that is hard to reopen after it is dismissed."
+    not_this: "Scaffolded-onboarding and pull-contextual-help, which deliver short guidance in stages or in context. NN/g also found walkthroughs useful for novel paradigms such as AR, so this tag describes the delivery mode and is not a defect label."
+    evidence_note: "NN/g reports from its own studies that tutorials interrupt, are often skipped and are quickly forgotten, but it gives no effect sizes and exempts novel paradigms such as AR."
+    source_url: "https://www.nngroup.com/articles/onboarding-tutorials/"
+    source_checked: primary
+    verified: true
+  - id: pull-contextual-help
+    name: Pull revelations (contextual help)
+    framework: nng-onboarding
+    definition: "Help appears at the moment and place it is needed (tooltip, coach mark, inline step guide), not as a forced tour, and can be dismissed and found again."
+    ui_signature: "A tooltip on hover over a new icon; a coach mark anchored to a control the first time it is used; a hint inside an empty panel; a 'Learn how' link that expands detail; a What's-new or help entry that stays reachable after dismissal."
+    not_this: "Push-tutorial (guidance not tied to the current task) and a help-centre article (documentation, not in context). Tell apart: what triggered the guidance, and can the user dismiss it and find it again?"
+    evidence_note: "NN/g reports from its own studies that tutorials rarely improve task performance and that contextual help avoids their pitfalls, but it gives no effect sizes and notes contextual help is harder to build (Clippy is its failure example)."
+    source_url: "https://www.nngroup.com/articles/onboarding-tutorials/"
+    source_checked: primary
+    verified: true
+  - id: progressive-disclosure
+    name: Progressive disclosure
+    framework: nng-progressive-disclosure
+    definition: "Show only the few most important options first and reveal specialised ones on request, so most users never face the extra complexity."
+    ui_signature: "An 'Advanced options' or 'Show advanced settings' toggle on a setup form; collapsed sections; a 'Learn how' link under a tip; a teacher view that shows a headline status first and opens detail on click; a secondary screen for rarely used settings."
+    not_this: "Staged disclosure (a linear wizard: each step shows what comes next in the task and most users see every step) and hint-before-answer (the DfE standards use the same words for revealing answer content in steps, which concerns learning content, not interface options)."
+    evidence_note: "NN/g asserts gains in learnability, efficiency and error rate from its usability research without reporting effect sizes, and warns that designs beyond two disclosure levels typically have low usability."
+    source_url: "https://www.nngroup.com/articles/progressive-disclosure/"
+    source_checked: primary
+    verified: true
+  - id: empty-state-design
+    name: Empty states
+    framework: nng-empty-states
+    definition: "A container, screen or panel with no content yet is designed to explain system status, offer learning cues and give a direct path to the key task."
+    ui_signature: "A new teacher's empty class list or dashboard with a sentence such as 'No classes yet', a primary button ('Create a class', 'Add students'), a 'Learn more' link and sometimes sample or demo content to explore; an empty feed explaining what will appear there and how."
+    not_this: "A loading or error state; NN/g warns that a misleading 'No records' message shown while content is still loading is the worst case. Also not scaffolded-onboarding, which spans several screens and moments."
+    evidence_note: "NN/g's three guidelines come from observing complex applications and are illustrated with examples; the article reports no effect sizes."
+    source_url: "https://www.nngroup.com/articles/empty-state-interface-design/"
+    source_checked: primary
+    verified: true
+  - id: error-message-design
+    name: Error-message guidelines
+    framework: nng-error-messages
+    definition: "Error messages appear near the source in plain, non-blaming language, say what went wrong, suggest a fix and preserve the user's input."
+    ui_signature: "An inline message beside the failing field (for example under a join-code box: 'We couldn't find that code. Ask your teacher to check it.'); an icon plus text, not red alone; for children, wording that does not blame and points to an adult; a retry that keeps what was typed."
+    not_this: "A policy refusal from a safety filter (see safeguarding-filter-and-flag), which blocks content on purpose, and an empty state (nothing to show, nothing failed). Tell apart: did the system fail or reject input, or deliberately block?"
+    evidence_note: "These are guidelines distilled from NN/g's practice and examples with no effect sizes, and the advice not to blame the user is stated as a principle, not shown by experiment."
+    source_url: "https://www.nngroup.com/articles/error-message-guidelines/"
+    source_checked: primary
+    verified: true
+  - id: capability-disclosure
+    name: Make clear what the system can do (Amershi G1)
+    framework: amershi2019
+    definition: "The interface tells users what the AI is able to do, for example through example prompts, capability lists or first-use text."
+    ui_signature: "Starter-prompt chips or example questions in an empty chat; a 'What I can help with' panel; first-run text listing supported tasks (explain, quiz me, check my steps); role-specific menus that name the AI's functions."
+    not_this: "Quality-disclosure (G2: how often it may be wrong) and explanation-of-why (G11: reasons for one output, after the fact). G1 is about the scope of abilities before or during use; Amershi et al. reworded G1, G2 and G11 because evaluators confused them."
+    evidence_note: "In Amershi et al.'s heuristic evaluation (49 practitioners, 20 consumer AI products) G1 was among the guidelines with the largest surplus of applications over violations, which shows it is commonly present, not that it improves learner outcomes."
+    source_url: "https://www.microsoft.com/en-us/haxtoolkit/library/"
+    source_checked: primary
+    verified: true
+  - id: quality-disclosure
+    name: Make clear how well the system can do what it can do (Amershi G2)
+    framework: amershi2019
+    definition: "The interface tells users how often the AI may be wrong, so they can judge how far to trust and check its output."
+    ui_signature: "A standing note such as 'AI can make mistakes, check important information'; confidence or reliability labels; hedged wording in answers; cues to verify with the teacher or a source; marked limits for subjects or grade levels."
+    not_this: "Capability-disclosure (G1: what it can do) and a disclaimer buried in a terms page. Tag it when the warning appears in the product flow at the point of use."
+    evidence_note: "G2 had many more violations than applications across Amershi et al.'s 20 products (relevant but rarely implemented), so its absence is common and its presence is informative; the study does not show that warnings improve learner judgement."
+    source_url: "https://www.microsoft.com/en-us/haxtoolkit/library/"
+    source_checked: primary
+    verified: true
+  - id: explanation-of-why
+    name: Make clear why the system did what it did (Amershi G11)
+    framework: amershi2019
+    definition: "Users can access a reason for a specific AI output or action, such as why a hint, flag, recommendation or score was produced."
+    ui_signature: "A 'Why this hint?' or 'How was this scored?' link; a one-line reason on an alert ('3 wrong attempts in a row'); cited standards or sources beside generated content; the raw student message or error attached to an AI summary or flag."
+    not_this: "Ai-audit-trail (the raw record of what happened) and capability-disclosure (what the AI can do). A general 'how our AI works' page is not an in-context explanation of one output."
+    evidence_note: "G11 had one of the highest violation counts in Amershi et al.'s study, and the 2023 US Department of Education report says explainability is key to teachers judging automated decisions; neither source measures whether explanations improve teacher or learner decisions."
+    source_url: "https://www.microsoft.com/en-us/haxtoolkit/library/"
+    source_checked: primary
+    verified: true
+  - id: efficient-correction
+    name: Support efficient correction (Amershi G9)
+    framework: amershi2019
+    definition: "Users can easily edit, refine or recover when the AI is wrong, instead of starting over."
+    ui_signature: "Inline editing of generated text, questions or rubrics; 'regenerate', 'simplify' or 'shorter' controls on an output; undo; a teacher override on a score or recommendation; a way to flag a wrong answer and get another attempt."
+    not_this: "Teacher-configurable-ai-behaviour (G17: persistent settings; evaluators in the study confused G9 with G17) and human-approval-gate (a review step before release, in which editing is one action). G9 changes this one output now."
+    evidence_note: "G9 belongs to a guideline set validated by heuristic evaluation, which tests applicability and clarity; it does not test whether easier correction improves learning or teacher workload."
+    source_url: "https://www.microsoft.com/en-us/haxtoolkit/library/"
+    source_checked: primary
+    verified: true
+  - id: teacher-configurable-ai-behaviour
+    name: Provide global controls (Amershi G17), as teacher or admin settings
+    framework: amershi2019
+    definition: "Users or administrators set in advance, across all interactions, what the AI monitors and how it behaves, rather than correcting one output."
+    ui_signature: "Setup fields before launch (instructions or persona for the AI, grade level, allowed tools, standards or files to follow); AI feature on/off toggles per class or school; availability windows; per-category safety-alert routing; permission levels for different users."
+    not_this: "Efficient-correction (one output, now) and teacher-class-controls (in-session pause or end). These settings persist across interactions, which is why Amershi et al. added the word 'global' after evaluators mistook settings for G9."
+    evidence_note: "G17 was relevant but not widely implemented in Amershi et al.'s study, and the DfE 2026 standards expect administrator-set permission levels and a safeguarding contact collected at setup; neither is evidence that configurability improves learning."
+    source_url: "https://www.microsoft.com/en-us/haxtoolkit/library/"
+    source_checked: primary
+    verified: true
+  - id: human-approval-gate
+    name: Human in the loop (teacher review and override of AI output)
+    framework: us-ed-ai-2023
+    definition: "AI output (a generated lesson, activity, feedback or recommendation) is shown to the teacher to inspect, edit, accept or override before it affects learners, or can be overridden later."
+    ui_signature: "A review step between a 'Generate' action and 'Launch' or 'Send', where the AI draft appears in editable form with explicit save-and-continue or edit actions; a preview of what learners will see; an override control on an automated recommendation such as the next task assigned to a student."
+    not_this: "Ai-audit-trail (an after-the-fact record) and quality-disclosure (a warning with no gate). Tell apart: does something stop or reroute the AI output until a person acts, or can the person reverse it? Draft-before-publish often co-occurs but also covers non-AI content."
+    evidence_note: "This is a policy position, not an experiment: the 2023 report makes human-in-the-loop a key recommendation, while the 2024 developer guide says asking educators to review every AI output is neither practical nor fair and that developers share the review responsibility."
+    source_url: "https://files.eric.ed.gov/fulltext/ED631097.pdf"
+    source_checked: primary
+    verified: true
+  - id: ai-to-teacher-handoff
+    name: Teacher-AI complementarity (AI routes what it handles poorly to the teacher)
+    framework: holstein2018
+    definition: "The AI flags or escalates cases it is ill-suited to handle so the human teacher steps in, instead of the AI resolving everything alone."
+    ui_signature: "An AI reply such as 'Consider asking your teacher about this'; a raise-hand or call-the-teacher control for the learner (Dillenbourg's Lantern was a physical version); a card on the teacher view when the AI is stuck, the learner needs help or a safeguarding trigger fires."
+    not_this: "Teacher-alert-card is the teacher-side display; the handoff is the AI-side deferral or escalation. Also not a generic 'contact support' link and not the AI refusing a request."
+    evidence_note: "Holstein et al. built their alerting tool on this premise and report higher learning gains than business as usual (r = 0.21; 286 students, 18 classes, one week), but the study tested teacher-facing alerts, not learner-facing deferral messages."
+    source_url: "https://www.cs.cmu.edu/~bmclaren/pubs/HolsteinMcLarenAleven-StudentLearningBenefitsMixedRealityTeacherAwarnessTool-AIED2018.pdf"
+    source_checked: primary
+    verified: true
+  - id: teacher-alert-card
+    name: Real-time teacher alert (student-level indicator with drill-down)
+    framework: holstein2018
+    definition: "A glanceable flag tells the teacher a specific student currently needs attention, with a short reason and a way to open the underlying student work."
+    ui_signature: "An icon or card per student that appears when a detector fires (idle, repeated errors, help-seeking, off-task, safety concern); hover or tap shows how long it has been active and why; a click opens the student's chat or problem history; a dismiss control; a panel that logs active alerts."
+    not_this: "Activity-feed (a chronological log of everything, no trigger) and class-awareness-dashboard (a persistent overview). NN/g separates indicators (mark an element as special), notifications (inform of occurrences) and validations (tied to a user input), so tag the alert when a detector-triggered flag asks the teacher to look."
+    evidence_note: "One single-week classroom experiment (286 students analysed, 18 classes, 8 teachers) found alerts plus analytics via smart glasses beat business as usual (r = 0.21) and a monitoring-only version (r = 0.11), which supports the mechanism for that hardware tool and not alert cards in general."
+    source_url: "https://www.cs.cmu.edu/~bmclaren/pubs/HolsteinMcLarenAleven-StudentLearningBenefitsMixedRealityTeacherAwarnessTool-AIED2018.pdf"
+    source_checked: primary
+    verified: true
+  - id: class-awareness-dashboard
+    name: Awareness display for classroom orchestration (class-level overview)
+    framework: dillenbourg2011
+    definition: "A teacher view that makes otherwise invisible class state visible, such as who is working, stuck or waiting, without diagnosing students or deciding for the teacher."
+    ui_signature: "A live class overview (a grid or list of students with status colours, progress or joined counts, sometimes grouped by need) with a drill-down to one student; class-level summaries such as the skills fewest students have mastered; few controls so it can be read at a glance."
+    not_this: "Student modelling or a gradebook (Dillenbourg contrasts awareness with cognitive diagnosis), activity-feed (a list of events) and teacher-alert-card (a detector flag). A dashboard is the persistent overview that the other two may sit inside."
+    evidence_note: "Dillenbourg et al.'s physics-recitation study (two courses) reports time students spent chasing the teaching assistant falling from 62% to 16% with a central display and to 6% with a lantern device; it is small and concerns awareness devices, and Verbert et al.'s dashboard overview was read as an abstract only."
+    source_url: "https://infoscience.epfl.ch/entities/publication/016c1f8c-6ae8-42e6-bbf3-875e7fc6ec5c"
+    source_checked: primary
+    verified: true
+  - id: activity-feed
+    name: Activity stream (activity feed)
+    framework: ui-patterns-activity
+    definition: "A live list of recent actions, each shown as who did what to which object, so a viewer can catch up quickly."
+    ui_signature: "A stream of lines such as 'Maya submitted Task 3', 'Sam asked the AI for a hint' or 'Class joined', each with a name or avatar, a time and a link to the item; repeated events grouped ('5 students submitted'); filters by class or student."
+    not_this: "Teacher-alert-card (a flag with a trigger and an implied action) and a teacher-authored announcement board. Tell apart: does it simply record learner or system actions as they happen, in time order?"
+    evidence_note: "UI-Patterns.com is a practitioner pattern library with no empirical evidence cited; it warns that deciding what is relevant is the hard part and that stream items are transitory."
+    source_url: "https://ui-patterns.com/patterns/ActivityStream"
+    source_checked: primary
+    verified: true
+  - id: ai-audit-trail
+    name: Audit trail of AI interactions ('flight data recorder')
+    framework: shneiderman-hcai
+    definition: "A persistent, reviewable record of what learners asked the AI and what it answered, available to teachers or administrators for review after the fact."
+    ui_signature: "A per-student or per-session transcript view; session lists with dates; searchable or filterable history; exportable logs; an alert shown inline in the transcript."
+    not_this: "Class-awareness-dashboard and teacher-alert-card (live overviews and flags) and the learner's own chat history, unless a teacher or administrator can open it. The audit trail is the raw record; the others are summaries of it."
+    evidence_note: "Shneiderman's February 2020 draft names audit trails as a reliability practice but gives no empirical test, and the DfE 2026 standards separately expect logging of prompts and responses for learner-facing products."
+    source_url: "https://arxiv.org/abs/2002.04087"
+    source_checked: primary
+    verified: true
+  - id: teacher-class-controls
+    name: Teacher control of the live class (pause, freeze, push, end)
+    framework: holstein2019
+    definition: "Run-time controls that let the teacher take charge during a session: pause or end activity, freeze screens, push an item to everyone."
+    ui_signature: "Pause/Resume and End-session buttons on the teacher's live view; a freeze or lock-screens toggle; a push-a-question or show-to-all control; a re-share button for the join code or link; confirmation text on destructive options."
+    not_this: "Teacher-configurable-ai-behaviour (settings set up before or across sessions) and alert handling. These are in-session levers that change what every learner sees now."
+    evidence_note: "In Holstein et al.'s formative studies teachers wanted to customise and override the tool, for example freezing students' screens or loading a quiz problem, and Prieto's survey clusters keep-easy-control-with-the-teacher (6 instances) while noting that Sharples argues for sharing orchestration load with students or systems."
+    source_url: "https://www.learning-analytics.info/index.php/JLA/article/view/6336"
+    source_checked: primary
+    verified: true
+  - id: data-minimisation-at-entry
+    name: Data minimisation (ICO standard 8; COPPA limit on collection)
+    framework: ico-aadc
+    definition: "Entry and sign-up collect only the personal data needed for the element of service the child is actively using, with separate choices for optional extras."
+    ui_signature: "A join or sign-up form with very few fields (a code plus a first name or nickname, with no email, birth date, photo or location asked); optional extras such as voice, camera or personalisation behind separate opt-ins; no collection once the feature is closed."
+    not_this: "High privacy defaults (ICO standard 7: visibility settings, not form fields) and a privacy-policy link. Minimisation is observable as what the form asks for and when. The FTC's COPPA FAQ states a similar limit as not conditioning participation on more data than reasonably necessary."
+    evidence_note: "ICO standard 8 is a statutory code of practice and the FTC staff FAQ restates COPPA's limit on collection; neither is an empirical study, and the ICO pages say the code is under review after the Data (Use and Access) Act 2025."
+    source_url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/8-data-minimisation/"
+    source_checked: primary
+    verified: true
+  - id: school-authorised-consent
+    name: COPPA and schools (school consent in the educational context)
+    framework: ftc-coppa-faq
+    definition: "A school can consent for parents to under-13 data collection used solely for the school's benefit; the operator must ensure the consenting party is the school, not a child."
+    ui_signature: "A verification step on teacher or admin accounts so a child cannot pose as one; learner accounts created, rostered or joined only through the school; an 'ask your teacher or parent' message when a learner tries to sign up alone; a school-facing notice with data review and deletion controls."
+    not_this: "Verifiable parental consent (parent email or form, needed when the operator uses data for its own commercial purposes) and a FERPA agreement. The FTC advises that schools or districts, not individual teachers, decide which services to authorise."
+    evidence_note: "FTC staff guidance (not binding on the Commission) remains the basis because the 2025 COPPA amendments did not finalise the proposed ed-tech rules and the Commission said it will keep enforcing consistently with existing guidance."
+    source_url: "https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions"
+    source_checked: primary
+    verified: true
+  - id: monitoring-disclosure-to-child
+    name: Obvious sign when a child is monitored (ICO standard 11)
+    framework: ico-aadc
+    definition: "When someone (a parent, or in school use the teacher) can monitor a child's activity, the child sees an age-appropriate, obvious sign that monitoring is active."
+    ui_signature: "A persistent icon or banner in the learner view such as 'Your teacher can see this chat', or a lit indicator while monitoring is active; a plain-language explanation at first use, with audio or pictures for younger children."
+    not_this: "A privacy-policy link or a one-time consent tick-box (the sign must be visible while monitoring happens) and the teacher-side ai-audit-trail (the record, not the disclosure). ICO standard 11 is written for parental controls; the DfE standards say it can apply to edtech used in schools."
+    evidence_note: "ICO standard 11 and the DfE 2026 standards are regulatory expectations, not studies, and the ICO pages say the code is under review after the Data (Use and Access) Act 2025."
+    source_url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/11-parental-controls/"
+    source_checked: primary
+    verified: true
+  - id: safeguarding-filter-and-flag
+    name: Filtering, monitoring and reporting (safeguarding alerts)
+    framework: dfe-genai-2026
+    definition: "The AI blocks harmful content in a conversation, tells the learner in age-appropriate language why, and alerts a responsible adult when harmful or concerning content is accessed or disclosed."
+    ui_signature: "A blocked-message notice to the learner that explains why and points to help; a teacher or admin alert banner or email for self-harm, violence or inappropriate-content categories; a setup step that collects the safeguarding lead's contact; routing settings by category; a report non-expert staff can read."
+    not_this: "Teacher-alert-card for learning needs (this tag is about safety content and escalation to safeguarding staff; one screen can carry both) and a malfunction message (error-message-design). A vendor help page for such alerts says they are a prompt to look, not a verdict, so false positives are expected."
+    evidence_note: "These are England's regulatory expectations (DfE standards updated 19 January 2026), not an evaluation of effectiveness, and the text I read gives no accuracy or false-positive figures for filters or detectors."
+    source_url: "https://www.gov.uk/government/publications/generative-ai-product-safety-standards/generative-ai-product-safety-standards"
+    source_checked: primary
+    verified: true
+  - id: hint-before-answer
+    name: No full answers by default; progressive hints (DfE cognitive development)
+    framework: dfe-genai-2026
+    definition: "The AI tutor gives help in steps, asks for a learner attempt first and shows a full solution only after a genuine attempt, instead of answering outright."
+    ui_signature: "A hint ladder (Hint 1, Hint 2, then a 'Show solution' control unlocked after an attempt); the tutor replies with a question or 'try the first step'; friction or teacher approval before switching to a mode that gives full answers; teacher reports counting 'reveal solution' clicks, pasted answers or accepted autocomplete."
+    not_this: "NN/g progressive-disclosure (revealing interface options, although DfE uses the same words for revealing answer content) and a tutor that is merely Socratic in tone. Tag it when the reveal of the solution is gated on the learner's attempt."
+    evidence_note: "This is a precautionary regulatory expectation aimed at cognitive deskilling; the DfE text I read states it without citing effect sizes and says the list may change as evidence emerges."
+    source_url: "https://www.gov.uk/government/publications/generative-ai-product-safety-standards/generative-ai-product-safety-standards"
+    source_checked: primary
+    verified: true
+  - id: ai-persona-cues
+    name: Persona cues versus explicit non-human framing
+    framework: dfe-genai-2026
+    definition: "How the AI presents itself: a name, avatar, first-person voice or emotional phrasing suggesting a person, or plain function-based wording and labels stating it is not human."
+    ui_signature: "A named character or mascot beside AI messages, 'I think...' or 'I'm so proud of you' phrasing; or an 'AI' badge, a 'this is an AI, not a person' note, a reminder such as 'Consider asking a classmate or teacher', and role-play that is visibly framed and time-limited."
+    not_this: "Quality-disclosure (reliability warnings). The sources disagree: PAIR says first-person voice can cue conversation but urges clear non-human disclosure, whereas DfE says avoid I-statements and personhood cues except in bounded role-play."
+    evidence_note: "PAIR lists HCI references but gives no effect sizes, and the DfE 2026 text I read sets a precautionary expectation against implying personhood and cites no empirical effect for emotional dependence."
+    source_url: "https://www.gov.uk/government/publications/generative-ai-product-safety-standards/generative-ai-product-safety-standards"
+    source_checked: primary
+    verified: true
+  - id: spoken-version-read-aloud
+    name: Spoken version of text (read aloud), WCAG SC 3.1.5 technique G79
+    framework: wcag22
+    definition: "Text can be heard as well as read through a read-aloud or audio version, which WCAG lists as one way to supplement text harder than lower-secondary reading level."
+    ui_signature: "A speaker or 'Listen / Read aloud' button beside a passage, question or AI reply; an audio version of instructions; sometimes next to a simplified-text option or a reading-level setting."
+    not_this: "Captions or transcripts for audio and video (SC 1.2.x) and a screen reader (assistive technology). SC 3.1.5 is Level AAA, so read-aloud is not required for AA conformance."
+    evidence_note: "WCAG is a normative accessibility standard, not an effectiveness study; its Understanding page lists a spoken version as one sufficient technique for 3.1.5 and gives no learner-outcome data."
+    source_url: "https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html"
+    source_checked: primary
+    verified: true
+  - id: text-contrast-minimum
+    name: Contrast (Minimum), WCAG SC 1.4.3
+    framework: wcag22
+    definition: "Text and images of text have at least 4.5:1 contrast with the background (3:1 for large text) so people with low vision or reduced contrast sensitivity can read them."
+    ui_signature: "Light-grey or pastel text on white or coloured cards, faint placeholder or hint text, white text on bright buttons, low-contrast chart labels; or a visible high-contrast setting and an accessibility statement claiming contrast checks."
+    not_this: "Use of colour alone to convey meaning (SC 1.4.1) and dark mode. A screenshot can suggest but not prove a ratio, so verify with a contrast checker before asserting conformance or failure."
+    evidence_note: "WCAG is a normative standard; the Understanding page grounds the ratio in low-vision and contrast-sensitivity needs and gives no classroom outcome data."
+    source_url: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+    source_checked: primary
+    verified: true
+  - id: keyboard-operable
+    name: Keyboard operability, WCAG SC 2.1.1
+    framework: wcag22
+    definition: "All functionality works through a keyboard interface, except where the underlying function needs the path of a freehand movement."
+    ui_signature: "A visible focus ring that moves through controls on Tab; keyboard shortcut hints; an accessibility statement claiming keyboard navigation; drag-and-drop or canvas activities that also offer a keyboard route; a learner completing a task on a laptop or Chromebook without a mouse."
+    not_this: "Screen-reader support or pointer target size (SC 2.5.8); visible focus is a separate criterion (SC 2.4.7). Here the question is whether every function is reachable from the keyboard."
+    evidence_note: "WCAG is a normative standard; its Understanding page justifies 2.1.1 by people with no vision and those using alternate keyboards or emulators, not by classroom studies."
+    source_url: "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+    source_checked: primary
+    verified: true

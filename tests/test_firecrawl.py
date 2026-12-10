@@ -116,3 +116,26 @@ def test_rate_limit_is_retried_after_advertised_wait(tmp_path, monkeypatch):
     )
     (doc,) = runner.read_records(tmp_path / "o", SourceDoc)
     assert doc.gap is None and waits == [51]
+
+
+def test_shared_slot_backoff_without_an_advertised_wait_grows(tmp_path, monkeypatch):
+    waits = []
+    monkeypatch.setattr(firecrawl, "_sleep", waits.append)
+    flag = tmp_path / "n"
+    p = tmp_path / "firecrawl"
+    p.write_text(
+        '#!/bin/bash\nout=""\nwhile [ $# -gt 0 ]; do [ "$1" = "-o" ] && out=$2; shift; done\n'
+        f'if [ ! -e {flag} ]; then touch {flag}; echo "Too many requests" >&2; exit 1; fi\n'
+        f'if [ ! -e {flag}b ]; then touch {flag}b; echo "429" >&2; exit 1; fi\n'
+        'head -c 900 /dev/zero | tr "\\0" z > "$out"\n'
+    )
+    p.chmod(0o755)
+    d = write_in(tmp_path, ["https://x.com/p"])
+    runner.run_stage(
+        "harvest",
+        "firecrawl_scrape",
+        d,
+        tmp_path / "o",
+        params={"bin": str(p), "corpus_dir": str(tmp_path / "c")},
+    )
+    assert len(waits) == 2 and waits[1] > waits[0]

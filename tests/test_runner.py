@@ -60,6 +60,43 @@ def test_fanout_resume_and_force(tmp_path, provider):
     assert len(calls) == n + 3  # changed params invalidate the manifest
 
 
+def test_force_reaches_the_provider_but_is_not_part_of_the_manifest(tmp_path):
+    seen = []
+
+    @registry.register("extract", "spy", inp=Claim, out=Claim, version="1")
+    def spy(recs, params):
+        seen.append(params.get("force"))
+        return recs
+
+    d, out = write_in(tmp_path, [claim("1", "f")]), tmp_path / "out"
+    runner.run_stage("extract", "spy", d, out)
+    skipped = runner.run_stage("extract", "spy", d, out)
+    runner.run_stage("extract", "spy", d, out, force=True)
+    again = runner.run_stage("extract", "spy", d, out)
+    assert seen == [
+        None,
+        True,
+    ]  # only a forced run tells the provider to ignore what it kept
+    assert [m.status for m in skipped + again] == [
+        "skipped",
+        "skipped",
+    ]  # and the forced run left the same manifest
+
+
+def test_a_provider_that_only_reports_its_plan_leaves_the_out_dir_alone(tmp_path):
+    @registry.register("extract", "plan", inp=Claim, out=Claim, version="1")
+    def plan(recs, params):
+        raise registry.DryRun
+
+    d, out = write_in(tmp_path, [claim("1", "f")]), tmp_path / "out"
+    out.mkdir()
+    (out / "all.jsonl").write_text("an earlier result\n")
+    (m,) = runner.run_stage("extract", "plan", d, out)
+    assert (m.status, m.n_in, m.error) == ("skipped", 1, None)
+    assert [p.name for p in out.iterdir()] == ["all.jsonl"]  # no manifest
+    assert (out / "all.jsonl").read_text() == "an earlier result\n"  # not deleted
+
+
 def test_failed_shard_does_not_stop_others(tmp_path, provider):
     d = write_in(tmp_path, [claim("1", "bad"), claim("2", "ok")])
     ms = {

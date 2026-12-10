@@ -1,0 +1,407 @@
+lens: learning-science
+title: Learning science mechanisms
+version: 1
+as_of: 2026-12-09
+scope: "Tags for how a product feature, claim or video moment relates to a published learning mechanism (what learners do, or how practice, examples, feedback and sequencing are arranged); it is not a score or ranking of products or frameworks, and evidence notes describe the mechanism in the literature, never whether a given product works."
+frameworks:
+  - id: dunlosky2013
+    name: "Dunlosky et al. 2013, Improving students' learning with effective learning techniques"
+    citation: "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Psychological Science in the Public Interest, 14(1), 4-58. doi:10.1177/1529100612453266"
+    url: "https://acs.ist.psu.edu/ist521/dunloskyRMNW13.pdf"
+    opened: true
+  - id: wwc-pashler2007
+    name: "IES/WWC practice guide: Organizing Instruction and Study to Improve Student Learning"
+    citation: "Pashler, H., Bain, P., Bottge, B., Graesser, A., Koedinger, K., McDaniel, M., & Metcalfe, J. (2007). NCER 2007-2004. Institute of Education Sciences, U.S. Department of Education"
+    url: "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf"
+    opened: true
+  - id: wwc-gersten2009
+    name: "IES/WWC practice guide: Assisting Students Struggling with Mathematics (Response to Intervention)"
+    citation: "Gersten, R., Beckmann, S., Clarke, B., Foegen, A., Marsh, L., Star, J. R., & Witzel, B. (2009). NCEE 2009-4060. Institute of Education Sciences, U.S. Department of Education"
+    url: "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/rti_math_pg_042109.pdf"
+    opened: true
+  - id: wwc-hamilton2009
+    name: "IES/WWC practice guide: Using Student Achievement Data to Support Instructional Decision Making"
+    citation: "Hamilton, L., Halverson, R., Jackson, S., Mandinach, E., Supovitz, J., & Wayman, J. (2009). NCEE 2009-4067. Institute of Education Sciences, U.S. Department of Education"
+    url: "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/dddm_pg_092909.pdf"
+    opened: true
+  - id: icap
+    name: "ICAP framework (Interactive, Constructive, Active, Passive)"
+    citation: "Chi, M. T. H., & Wylie, R. (2014). The ICAP framework: Linking cognitive engagement to active learning outcomes. Educational Psychologist, 49(4), 219-243. doi:10.1080/00461520.2014.965823"
+    url: "https://education.asu.edu/sites/g/files/litvpz656/files/lcl/chiwylie2014icap_2.pdf"
+    opened: true
+  - id: clt-sweller2019
+    name: "Cognitive load theory (20-year review by its authors)"
+    citation: "Sweller, J., van Merrienboer, J. J. G., & Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. Educational Psychology Review, 31, 261-292. doi:10.1007/s10648-019-09465-5"
+    url: "https://link.springer.com/article/10.1007/s10648-019-09465-5"
+    opened: true
+  - id: bjork2011
+    name: "Bjork and Bjork on desirable difficulties and learning versus performance"
+    citation: "Bjork, E. L., & Bjork, R. A. (2011). Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning. In Psychology and the Real World, chapter 5 (FABBS)"
+    url: "https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf"
+    opened: true
+  - id: kli
+    name: "Knowledge-Learning-Instruction (KLI) framework"
+    citation: "Koedinger, K. R., Corbett, A. T., & Perfetti, C. (2012). The Knowledge-Learning-Instruction framework: Bridging the science-practice chasm to enhance robust student learning. Cognitive Science, 36(5), 757-798. doi:10.1111/j.1551-6709.2012.01245.x"
+    url: "https://pact.cs.cmu.edu/pubs/Koedinger,%20Corbett,%20Perfetti%202012-KLI.pdf"
+    opened: true
+  - id: black-wiliam1998
+    name: "Black and Wiliam on formative assessment (Kappan Classic reprint of Inside the black box)"
+    citation: "Black, P., & Wiliam, D. (1998). Inside the black box: Raising standards through classroom assessment. Phi Delta Kappan, 80(2), 139-148; the copy opened is the 2010 Kappan Classic reprint (Kappan 92(1))"
+    url: "https://www.michigan.gov/mde/-/media/Project/Websites/mde/OEAA/Formative-Assessment-Process/Inside-the-Black-Box.pdf?rev=36526114e80d4055be935f15749c4237"
+    opened: true
+  - id: hattie-timperley2007
+    name: "Hattie and Timperley model of feedback (four levels, three questions)"
+    citation: "Hattie, J., & Timperley, H. (2007). The power of feedback. Review of Educational Research, 77(1), 81-112. doi:10.3102/003465430298487"
+    url: "https://open-publishing.org/wp-content/uploads/2024/02/Hattie-PowerFeedback-2007.pdf"
+    opened: true
+  - id: productive-failure
+    name: "Productive failure (Kapur) as synthesised in a 53-study meta-analysis"
+    citation: "Sinha, T., & Kapur, M. (2021). When problem solving followed by instruction works: Evidence for productive failure. Review of Educational Research, 91(5). doi:10.3102/00346543211019105 (Kapur's original 2008 paper was not opened)"
+    url: "https://journals.sagepub.com/doi/full/10.3102/00346543211019105"
+    opened: true
+  - id: srl-zimmerman2002
+    name: "Zimmerman's cyclical model of self-regulated learning"
+    citation: "Zimmerman, B. J. (2002). Becoming a self-regulated learner: An overview. Theory Into Practice, 41(2), 64-70. doi:10.1207/s15430421tip4102_2"
+    url: "https://saifulislam.com/wp-content/uploads/2016/10/Becoming-a-Self-Regulated-Learner-An-Overview.pdf"
+    opened: true
+  - id: its-graesser2001
+    name: "Graesser et al. on intelligent tutoring systems with conversational dialogue (AutoTutor, ANDES, ATLAS)"
+    citation: "Graesser, A. C., VanLehn, K., Rose, C. P., Jordan, P. W., & Harter, D. (2001). Intelligent tutoring systems with conversational dialogue. AI Magazine, 22(4)"
+    url: "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/download/1591/1490"
+    opened: true
+  - id: vanlehn2011
+    name: "VanLehn's review of human tutoring, step-based and answer-based computer tutoring"
+    citation: "VanLehn, K. (2011). The relative effectiveness of human tutoring, intelligent tutoring systems, and other tutoring systems. Educational Psychologist, 46(4), 197-221. doi:10.1080/00461520.2011.611369"
+    url: "https://web.archive.org/web/20131105215504id_/http://www.public.asu.edu/~kvanlehn/Stringent/PDF/EffectivenessOfTutoring_Vanlehn.pdf"
+    opened: true
+  - id: bloom1984
+    name: "Bloom's 2 sigma problem (mastery learning and tutoring)"
+    citation: "Bloom, B. S. (1984). The 2 sigma problem: The search for methods of group instruction as effective as one-to-one tutoring. Educational Researcher, 13(6), 4-16"
+    url: "https://archive.org/stream/bloom-two-sigma/bloom-two-sigma_djvu.txt"
+    opened: true
+  - id: evidence-adesope2017
+    name: "Evidence only: practice-testing meta-analysis (Adesope et al.; text read in part)"
+    citation: "Adesope, O. O., Trevisan, D. A., & Sundararajan, N. (2017). Rethinking the use of tests: A meta-analysis of practice testing. Review of Educational Research, 87(3), 659-701"
+    url: "https://gwern.net/doc/psychology/spaced-repetition/2017-adesope.pdf"
+    opened: true
+  - id: evidence-brunmair2019
+    name: "Evidence only: interleaving meta-analysis (Brunmair and Richter; abstract read only)"
+    citation: "Brunmair, M., & Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. Psychological Bulletin, 145(11), 1029-1052. doi:10.1037/bul0000209"
+    url: "https://pubmed.ncbi.nlm.nih.gov/31556629"
+    opened: true
+  - id: evidence-barbieri2023
+    name: "Evidence only: worked-examples meta-analysis in mathematics (Barbieri et al.; abstract read only, paywalled)"
+    citation: "Barbieri, C. A., Miller-Cotto, D., Clerjuste, S. N., & Chawla, K. (2023). A meta-analysis of the worked examples effect on mathematics performance. Educational Psychology Review, 35, article 11. doi:10.1007/s10648-023-09745-1"
+    url: "https://link.springer.com/article/10.1007/s10648-023-09745-1"
+    opened: true
+  - id: evidence-nickow2020
+    name: "Evidence only: tutoring meta-analysis of randomised trials (Nickow et al.; abstract and introduction read)"
+    citation: "Nickow, A., Oreopoulos, P., & Quan, V. (2020). The impressive effects of tutoring on PreK-12 learning: A systematic review and meta-analysis of the experimental evidence. EdWorkingPaper 20-267 (also NBER w27476)"
+    url: "https://edworkingpapers.com/sites/default/files/ai20-267.pdf"
+    opened: true
+  - id: evidence-baker2004
+    name: "Evidence only: gaming the system in a cognitive tutor classroom (Baker et al.)"
+    citation: "Baker, R. S., Corbett, A. T., Koedinger, K. R., & Wagner, A. Z. (2004). Off-task behavior in the cognitive tutor classroom: When students 'game the system'. CHI 2004"
+    url: "https://pact.cs.cmu.edu/koedinger/pubs/Baker,%20Corbett,%20Koedinger%20Wagner_2004.pdf"
+    opened: true
+terms:
+  - id: practice-testing
+    name: Practice testing (retrieval practice)
+    framework: dunlosky2013
+    definition: "The learner tries to recall or produce an answer from memory in a low-stakes quiz, flashcard or problem, instead of rereading or being shown the answer."
+    ui_signature: "A quiz, flashcard or practice-question screen where the learner must type, say or pick an answer before any solution or explanation appears; a 'show answer' control used only after an attempt; low-stakes or ungraded framing."
+    not_this: "Reading a solution or re-watching the lesson (passive or active in ICAP); a high-stakes summative test (a different purpose); a 'check' button on a solution that is already visible. Tell apart: did the learner have to produce the answer before seeing it?"
+    evidence_note: "Dunlosky et al. rate it high utility across formats, ages and delays, the WWC organizing-instruction guide rates quizzes that re-expose content as strong evidence (pre-questions before a new topic only low), and Adesope et al.'s meta-analysis of practice tests reports g = 0.51 against restudying and 0.93 against no activity, all evidence about the mechanism and not about any product."
+    source_url: "https://acs.ist.psu.edu/ist521/dunloskyRMNW13.pdf"
+    source_checked: primary
+    verified: true
+  - id: distributed-practice
+    name: Distributed practice (spacing)
+    framework: dunlosky2013
+    definition: "Study or practice of the same content is spread across separate sessions, with later reviews resurfacing earlier material after a delay, instead of massing it in one sitting."
+    ui_signature: "A review queue or 'due today' list that brings back skills learned days or weeks earlier; spaced-repetition flashcard intervals; reminders to revisit a specific topic; cumulative-review sections in later units."
+    not_this: "Interleaving (mixing problem types within one session; see interleaved-practice) and a streak or daily-usage reminder, which spaces visits but does not re-expose specific content. Tell apart: is previously learned content deliberately resurfaced after a gap?"
+    evidence_note: "Dunlosky et al. rate it high utility (benefits across ages, materials and long delays, with less evidence for complex material), the WWC organizing-instruction guide gives moderate evidence for re-exposing key content after several weeks to months, and the separate roles of spaced study and spaced retrieval remain unresolved."
+    source_url: "https://acs.ist.psu.edu/ist521/dunloskyRMNW13.pdf"
+    source_checked: primary
+    verified: true
+  - id: interleaved-practice
+    name: Interleaved practice
+    framework: dunlosky2013
+    definition: "Practice mixes different problem types or topics within a session, so the learner must choose the method each time, instead of finishing one type before starting the next."
+    ui_signature: "A mixed problem set or review round in which consecutive items come from different skills and no label says which method applies; scores during practice look worse than in a single-skill drill."
+    not_this: "Blocked practice (one skill per set); random item order within one skill; and the WWC advice to alternate worked examples with problems, a different use of the word 'interleave' (see worked-example-effect)."
+    evidence_note: "Dunlosky et al. rate it moderate utility (large effects on maths skills in some studies but few studies and several null results), and Brunmair and Richter's 59-study meta-analysis reports g = 0.42 overall, 0.34 for mathematical tasks and -0.39 (blocking better) for words, abstract read only."
+    source_url: "https://acs.ist.psu.edu/ist521/dunloskyRMNW13.pdf"
+    source_checked: primary
+    verified: true
+  - id: learning-vs-performance
+    name: Learning versus performance gap
+    framework: bjork2011
+    definition: "Performance observed during practice (speed, correctness, streaks) is an unreliable index of lasting learning; conditions that boost immediate performance can reduce retention and transfer."
+    ui_signature: "A progress, mastery or level-complete indicator computed only from in-session correctness, speed or streaks, with no delayed retest or transfer item; instant answers or heavy hints that raise practice scores."
+    not_this: "Not a technique like spacing, testing or interleaving (see those terms): this tag marks how progress or mastery is measured or claimed. A delayed re-quiz or transfer item feeding the displayed metric is the opposite signature."
+    evidence_note: "Bjork and Bjork present the distinction as long established, cite lab studies (for example learners given blocked practice were overconfident about next-day performance) and warn that a difficulty is desirable only if the learner has the background to respond to it, but the source is a short essay-style chapter rather than a systematic review."
+    source_url: "https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf"
+    source_checked: primary
+    verified: true
+  - id: rereading-and-highlighting
+    name: Rereading and highlighting (low-utility study techniques)
+    framework: dunlosky2013
+    definition: "The learner restudies text a second time or marks passages by highlighting or underlining, without producing new output; students use these most, yet they were rated low utility."
+    ui_signature: "A highlight or underline tool in a reader; 'read again' or 'review your notes' as the main review step; the learner re-exposed to the same text with no question, recall prompt or output."
+    not_this: "Highlighting that feeds a later own-words explanation or quiz is the start of a constructive activity (see icap-constructive); highlight-and-copy summaries are active, not constructive, in ICAP. Practice-testing is the higher-utility replacement for rereading."
+    evidence_note: "Dunlosky et al. rate both techniques low utility because benefits are inconsistent and rereading is typically much less effective than alternatives, while ICAP cites some studies where underlining beat plain reading, so the sources agree these sit below generative activities but not on how reliably they beat passive reading."
+    source_url: "https://acs.ist.psu.edu/ist521/dunloskyRMNW13.pdf"
+    source_checked: primary
+    verified: true
+  - id: elaborative-interrogation
+    name: Elaborative interrogation
+    framework: dunlosky2013
+    definition: "The learner is prompted to explain why a specific stated fact is true, typically 'why this and not something else', so the fact connects to prior knowledge."
+    ui_signature: "After a fact or statement, a free-text or spoken prompt such as 'Why is this true?' or 'Why would this hold for X and not Y?'; prompts interspersed through a reading, roughly one per few sentences."
+    not_this: "Self-explanation (explaining how steps, sentences or examples relate to what is known, usually during problem solving) and the WWC deep-question set (how, what-if, compare), which is broader. Choosing a reason from a menu is only active in ICAP terms."
+    evidence_note: "Dunlosky et al. rate it moderate utility, with firm effects on associative memory at short delays for discrete facts, weaker or uncertain effects for low-knowledge learners, comprehension and longer text, and one classroom study at 76% versus 69%, while the WWC organizing-instruction guide rates the broader practice of asking deep explanatory questions as strong evidence."
+    source_url: "https://acs.ist.psu.edu/ist521/dunloskyRMNW13.pdf"
+    source_checked: primary
+    verified: true
+  - id: self-explanation-prompt
+    name: Self-explanation prompt
+    framework: dunlosky2013
+    definition: "The learner explains in their own words how a step, sentence or example relates to what they know, or why a solution step is justified, usually while studying or solving."
+    ui_signature: "A text box or voice prompt beside a worked step or paragraph ('Explain this step in your own words'); prompts attached to each step rather than to the final answer; the learner's explanation compared with a model explanation."
+    not_this: "Picking a justification from a menu (active, not constructive, in ICAP); restating the text verbatim; elaborative-interrogation, which targets single stated facts; a tutor supplying the explanation. Tell apart: did the learner generate the reasoning?"
+    evidence_note: "Dunlosky et al. rate it moderate utility (effects across ages, domains and outcomes, but 30-100% more study time and little classroom evidence), KLI lists prompted self-explanation as a principle, and a 2023 meta-analysis of worked-example studies found prompts paired with examples moderated the effect negatively (abstract read only)."
+    source_url: "https://acs.ist.psu.edu/ist521/dunloskyRMNW13.pdf"
+    source_checked: primary
+    verified: true
+  - id: icap-passive
+    name: ICAP passive engagement
+    framework: icap
+    definition: "The learner is oriented toward and receives information without overtly doing anything else related to learning, such as listening to a lecture or watching a video without pausing or notes."
+    ui_signature: "Video, slides or text delivered start to finish with no required response; the only learner actions are play and next; no prompt, quiz or note field attached."
+    not_this: "Pausing, rewinding or highlighting makes it active; a quiz after a video is retrieval after a passive segment. ICAP codes what the learner overtly does, so a lecture is tagged passive even if a thoughtful learner covertly processes it."
+    evidence_note: "ICAP predicts passive engagement yields the least learning and cites supportive lab and classroom studies, but the authors state that the assumed knowledge-change processes are hypothetical and that overt behaviour is only a proxy for engagement."
+    source_url: "https://education.asu.edu/sites/g/files/litvpz656/files/lcl/chiwylie2014icap_2.pdf"
+    source_checked: primary
+    verified: true
+  - id: icap-active
+    name: ICAP active engagement
+    framework: icap
+    definition: "The learner physically manipulates material in a way that focuses attention, such as highlighting, copying steps, pausing or rewinding, or picking from a menu, without producing new ideas."
+    ui_signature: "Drag-and-drop, click-to-select, multiple choice, highlighting, or copying solution steps or text already on screen; video controls used to revisit a segment; answer options always supplied by the system."
+    not_this: "Constructive: if the learner's output contains ideas beyond what was shown (own-words explanation, drawn diagram, new example), tag icap-constructive. A system that responds to every click is still active, not interactive, when learner input is only selection."
+    evidence_note: "ICAP cites studies where active manipulation beat passive reading but fell short of constructive tasks, whereas Dunlosky et al. judge highlighting benefits inconsistent, so both sources place it below generative activities but differ on how reliably it beats passive reading."
+    source_url: "https://education.asu.edu/sites/g/files/litvpz656/files/lcl/chiwylie2014icap_2.pdf"
+    source_checked: primary
+    verified: true
+  - id: icap-constructive
+    name: ICAP constructive engagement
+    framework: icap
+    definition: "The learner generates an externalised output that goes beyond the given material, such as an own-words explanation, drawn diagram or concept map, question, prediction or hypothesis."
+    ui_signature: "Free-text, voice or drawing input where the learner produces an explanation, own-words summary, concept map, self-written question, prediction or worked solution; open responses rather than a selection from supplied options."
+    not_this: "Copy-and-delete summaries, or concept maps limited to supplied nodes, are active in ICAP; verbatim restatement is not constructive. Check the output: does it contain new ideas beyond the provided material?"
+    evidence_note: "ICAP predicts constructive beats active, with cited examples such as drawing diagrams over summarising and free-form over copy-paste notes, but most reviewed studies compare constructive with passive and the authors list shallow tests, arbitrary-rule domains and low-prior-knowledge learners as cases that can break the ordering."
+    source_url: "https://education.asu.edu/sites/g/files/litvpz656/files/lcl/chiwylie2014icap_2.pdf"
+    source_checked: primary
+    verified: true
+  - id: icap-interactive
+    name: ICAP interactive engagement
+    framework: icap
+    definition: "The learner and a partner (peer, teacher or content-responsive agent) trade turns frequently, each contributing new constructive ideas beyond the material, rather than one partner dominating."
+    ui_signature: "Peer discussion or chat where both sides write substantive reasoning; a tutor or agent exchange in which the learner's turns are explanations or arguments and the partner builds on them; multi-turn back-and-forth rather than one question and answer."
+    not_this: "Group work is not automatically interactive: copying a partner's answer or one student dominating is active at most. By the ICAP criteria (an inference applied to software), an agent exchange where the learner mainly requests or confirms answers, or a menu-driven lesson, is active."
+    evidence_note: "ICAP predicts interactive at least matches constructive (VanLehn writes the order as interactive >= constructive), and the authors cite a four-mode lab study and classroom studies, yet they note some collaborative studies show no advantage because dialogue quality, not mere pairing, sets the mode."
+    source_url: "https://education.asu.edu/sites/g/files/litvpz656/files/lcl/chiwylie2014icap_2.pdf"
+    source_checked: primary
+    verified: true
+  - id: worked-example-effect
+    name: Worked-example effect
+    framework: clt-sweller2019
+    definition: "The learner studies a fully solved problem with its steps shown, often alternated with problems to solve, which for novices can beat solving problems unaided."
+    ui_signature: "A solved example with every step visible (equation lines, labelled sub-goals, narrated steps) shown before or between practice problems; a 'see an example' or 'worked solution' panel; example and problem alternating down a list."
+    not_this: "A hint ladder (help on request after the learner is stuck), a final-answer reveal, and faded examples (steps progressively removed; see faded-worked-examples). The same display for advanced learners is expertise-reversal territory."
+    evidence_note: "The theory's authors describe very strong evidence for novices with limits for high-expertise learners, the WWC organizing-instruction guide rates alternating examples with problems as moderate evidence, and Barbieri et al.'s 2023 meta-analysis of mathematics studies reports g = 0.48 (abstract read only)."
+    source_url: "https://link.springer.com/article/10.1007/s10648-019-09465-5"
+    source_checked: primary
+    verified: true
+  - id: faded-worked-examples
+    name: Faded worked examples (completion problems)
+    framework: kli
+    definition: "A series of problems starts fully solved and progressively replaces solved steps with steps the learner must supply, ending in full problem solving; fading can follow per-skill mastery estimates."
+    ui_signature: "Consecutive problems where the first is fully worked, the next hides one step (a blank or 'your turn' box, often the last step first), and later ones hide more; the number of shown steps changes as the learner succeeds."
+    not_this: "A static worked example, or a hint ladder: fading changes the problem itself on a schedule or by estimated skill, while hints are help on demand. Completion problems with a partial solution belong to the same family."
+    evidence_note: "KLI reports fading beat plain alternation at equal learning time in several studies and adaptive-by-skill fading beat fixed fading in one, the WWC organizing-instruction guide cites fading as beneficial within a moderate-evidence recommendation, and rival cognitive-load and knowledge-gap explanations of why it works are still disputed."
+    source_url: "https://pact.cs.cmu.edu/pubs/Koedinger,%20Corbett,%20Perfetti%202012-KLI.pdf"
+    source_checked: primary
+    verified: true
+  - id: split-attention-effect
+    name: Split-attention effect
+    framework: clt-sweller2019
+    definition: "Learning suffers when two mutually dependent sources, such as a diagram and its explanation, are separated so the learner must integrate them mentally; physical or temporal integration helps."
+    ui_signature: "A diagram, chart or code panel whose labels or explanatory text sit in a separate block, caption or sidebar; narration out of sync with the animation it describes; the contrast case puts labels on the graphic or times narration to what is shown."
+    not_this: "The redundancy effect (the same information repeated in two forms that each stand alone) and general visual clutter. Test: can the diagram be understood without the text? If not, and the text sits apart from it, it is split attention."
+    evidence_note: "Sweller et al. trace it to 1988 worked-example research and cite later reviews, note that spoken text can substitute for physical integration (the modality effect), and the WWC rates combining graphics with nearby verbal description as moderate evidence, drawn mostly from science and maths studies."
+    source_url: "https://link.springer.com/article/10.1007/s10648-019-09465-5"
+    source_checked: primary
+    verified: true
+  - id: expertise-reversal-effect
+    name: Expertise-reversal effect (guidance fading)
+    framework: clt-sweller2019
+    definition: "Instructional support that helps novices, such as worked examples or detailed guidance, loses its benefit and can hurt as learners gain expertise, so guidance should fade."
+    ui_signature: "The same scaffolds (step-by-step examples, forced hints, segmented animation) shown to every learner at every level; or the reverse, a pretest or mastery estimate that routes novices to examples and advanced learners straight to problems."
+    not_this: "Plain difficulty adaptation (raising item difficulty) and faded-worked-examples, which is one design response. This tag marks the issue or claim that guidance should shrink as expertise grows."
+    evidence_note: "Sweller et al. treat it as a variant of the element-interactivity effect, with benefits shrinking, vanishing and then reversing as expertise rises, and KLI cites pretest-based routing of novices to examples as more efficient than one path for all."
+    source_url: "https://link.springer.com/article/10.1007/s10648-019-09465-5"
+    source_checked: primary
+    verified: true
+  - id: knowledge-component
+    name: Knowledge component (skill-level model of content)
+    framework: kli
+    definition: "An acquired unit of knowledge or skill, inferred from performance across related tasks, that is the grain at which learning, practice and mastery are analysed (rule, fact, concept)."
+    ui_signature: "Skill or standard labels attached to each question or step; per-skill mastery bars; learning curves of error or time by practice opportunity; a skill map that breaks a topic into small named skills."
+    not_this: "A lesson, chapter or standards-code list used only to file content: a knowledge component is inferred from performance on related tasks, so tags with no performance data behind them are content labels. Not a whole-topic percent-complete bar."
+    evidence_note: "KLI is a framework whose authors say it yields testable hypotheses rather than precise predictions, with the knowledge-component grain supported by tutoring learning curves and one cited study where skill-specific instruction beat non-specific instruction."
+    source_url: "https://pact.cs.cmu.edu/pubs/Koedinger,%20Corbett,%20Perfetti%202012-KLI.pdf"
+    source_checked: primary
+    verified: true
+  - id: fluency-building-practice
+    name: Memory and fluency-building practice
+    framework: kli
+    definition: "Repeated retrieval practice on simple facts or skills until responses are fast, accurate and automatic, freeing attention for harder work."
+    ui_signature: "Timed fact drills, flashcard decks, speed rounds, response-time feedback or fluency meters; short daily sessions (about ten minutes) of arithmetic-fact or vocabulary retrieval."
+    not_this: "Conceptual instruction or sense-making (see self-explanation-prompt) and general game engagement. KLI hypothesises drill suits simple fact-like knowledge and is weaker for rule-based knowledge that needs understanding."
+    evidence_note: "KLI offers fluency-building as a hypothesis-level fit for simple constant-constant facts, and the WWC mathematics intervention guide rates about ten minutes per session on fluent fact retrieval as moderate evidence for struggling students in kindergarten to grade 8 interventions."
+    source_url: "https://pact.cs.cmu.edu/pubs/Koedinger,%20Corbett,%20Perfetti%202012-KLI.pdf"
+    source_checked: primary
+    verified: true
+  - id: step-based-tutoring
+    name: Step-based tutoring (step-level feedback and hints)
+    framework: vanlehn2011
+    definition: "The interface captures the learner's intermediate steps and gives feedback and hints on each step, often as it is entered, instead of judging only the final answer."
+    ui_signature: "A form, canvas or equation editor with one row or box per step; each entry marked correct or incorrect (for example green or red) straight away; a Hint button tied to the current step; structured steps (goal, rule, result) rather than one answer box."
+    not_this: "Answer-based tutoring, which checks only the final answer and offers try-again or whole-solution hints; and substep-based dialogue systems that probe finer than the steps a learner would write. A single correct or incorrect mark after Submit is not step-level."
+    evidence_note: "VanLehn's review of controlled experiments found step-based tutors at about d = 0.76 against no tutoring (answer-based about 0.3, human tutors 0.79); Nickow et al.'s 2020 meta-analysis of randomised preK-12 human tutoring trials, mostly reading, pooled 0.37, and five WWC-qualifying studies of one commercial algebra tutor, which also changed content, ranged from -0.18 to 0.38."
+    source_url: "https://web.archive.org/web/20131105215504id_/http://www.public.asu.edu/~kvanlehn/Stringent/PDF/EffectivenessOfTutoring_Vanlehn.pdf"
+    source_checked: primary
+    verified: true
+  - id: hint-ladder
+    name: Hint ladder (graduated help)
+    framework: its-graesser2001
+    definition: "Help comes as an escalating sequence, from a nudge or question to a more specific hint to the answer, so the learner can ask again when stuck."
+    ui_signature: "A Hint or Help button that returns a different, more specific message on each press; a hint counter or levels; a final bottom-out hint that states the next step or answer; hint text filled with the learner's own values; sometimes a delay before the next hint."
+    not_this: "A worked example shown up front, a single-level answer-on-demand button, and dialogue moves driven by the learner's typed answer (see conversational-tutoring-dialogue). A hint that can be pressed repeatedly with no attempt invites gaming."
+    evidence_note: "Graesser et al. describe hint sequences as common in tutors and cite them as known to enhance learning from problem solving (ANDES about 0.92 SD in one Naval Academy course), while Baker et al. found frequent gaming of help and feedback correlated r = -0.38 with post-test in one small field study of 70 students, and redesigns such as hint delays or no bottom-out hint were not conclusively shown to help."
+    source_url: "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/download/1591/1490"
+    source_checked: primary
+    verified: true
+  - id: conversational-tutoring-dialogue
+    name: Conversational tutoring dialogue (eliciting the learner's explanation)
+    framework: its-graesser2001
+    definition: "A multi-turn exchange in which the system asks a deep question and draws out the learner's explanation through pumps ('what else?'), hints and prompts, so the learner does the talking."
+    ui_signature: "A chat or voice agent that poses a why, how or what-if question, answers partial replies with short feedback plus 'what else?', a hint question or a fill-in prompt, tracks which expected points are covered, and ends with a summary; typically 10 to 30 turns per question."
+    not_this: "A chatbot that answers the learner's questions or gives the solution is information delivery, not elicitation; scripted multiple-choice branching is not natural-language dialogue. ICAP counts it interactive only if the learner's turns are constructive and the agent responds to content."
+    evidence_note: "Graesser et al. report an early AutoTutor version at about +0.5 SD over a rereading control and a five-per-group ATLAS pilot at +0.9 SD on a conceptual test, and VanLehn finds substep (dialogue) tutors have few reliable studies and no clear edge over step-based tutors; the cited systems pre-date large language model tutors."
+    source_url: "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/download/1591/1490"
+    source_checked: primary
+    verified: true
+  - id: task-level-feedback
+    name: Task-level (corrective) feedback
+    framework: hattie-timperley2007
+    definition: "Feedback tells the learner whether work is correct or incorrect and supplies missing or corrective information about the task, answering 'How am I going?'"
+    ui_signature: "Correct or incorrect marks, the right answer, a note on what is missing or wrong in this response, a worked correction after a wrong answer; stays on this item without general strategy advice."
+    not_this: "Process-level feedback (how to approach the task) and praise. A bare score or 'incorrect' with no information on what to fix is disconfirmation without corrective information, and mixing grades or praise into task feedback weakens it."
+    evidence_note: "Hattie and Timperley report corrective-feedback effect sizes from 0.37 (pooled over 25 meta-analyses) to 1.13 (one meta-analysis), say it works best on faulty interpretations rather than missing knowledge, and note that 32% of effects in Kluger and DeNisi's feedback meta-analysis were negative."
+    source_url: "https://open-publishing.org/wp-content/uploads/2024/02/Hattie-PowerFeedback-2007.pdf"
+    source_checked: primary
+    verified: true
+  - id: process-level-feedback
+    name: Process-level feedback
+    framework: hattie-timperley2007
+    definition: "Feedback targets the strategy or process used on the task, such as cues for detecting errors, alternative strategies or relations between ideas, not just whether the answer is right."
+    ui_signature: "Messages like 'try the strategy we used for X', 'check whether your units match' or 'compare your method with this alternative'; feedback that names the step or approach to revisit, not only the verdict."
+    not_this: "Task-level correction ('wrong, the answer is 7') and self-regulation prompts ('check your work against the criteria'). Process feedback names an approach or relation, not the learner."
+    evidence_note: "Hattie and Timperley argue process feedback outperforms task feedback for deeper learning and that task feedback alone can encourage trial and error, but the four-level typology is their proposed model with admittedly fuzzy boundaries rather than an experimentally validated classification."
+    source_url: "https://open-publishing.org/wp-content/uploads/2024/02/Hattie-PowerFeedback-2007.pdf"
+    source_checked: primary
+    verified: true
+  - id: self-regulation-level-feedback
+    name: Self-regulation-level feedback
+    framework: hattie-timperley2007
+    definition: "Feedback prompts the learner to monitor, direct or evaluate their own work, for example checking against success criteria, spotting errors themselves, or deciding what to do next."
+    ui_signature: "A rubric or checklist the learner applies to their own response; 'You already know X; check whether your first step uses it'; prompts to rate confidence or compare with the goal; a 'where to next?' choice offered to the learner."
+    not_this: "Generic praise ('great job'); a system-chosen next lesson with no learner evaluation; feedback about the goal itself ('feed up'), which concerns where the learner is heading, not how they monitor their own work."
+    evidence_note: "Hattie and Timperley hypothesise this level is powerful to the degree it raises engagement, effort and self-efficacy, citing studies on confidence, attribution and help seeking, and observe that teachers give little of it in practice."
+    source_url: "https://open-publishing.org/wp-content/uploads/2024/02/Hattie-PowerFeedback-2007.pdf"
+    source_checked: primary
+    verified: true
+  - id: self-level-praise
+    name: Self-level feedback (praise and rewards)
+    framework: hattie-timperley2007
+    definition: "Feedback about the learner as a person ('Great job', 'You are smart') or generic reward, carrying little information about the task, process or goal."
+    ui_signature: "Confetti, stars, 'Awesome!' banners, XP or badges after answers, personal praise messages or avatar reactions, with no accompanying information about what was right or what to do next."
+    not_this: "Praise that names the strategy or effort and points to what worked ('good use of the diagram to check units') is process or self-regulation feedback; points that unlock content are motivation features, not information about the task."
+    evidence_note: "Hattie and Timperley report praise effects near 0.14 across 11 meta-analyses and call self-level feedback the least effective level, while noting learners like praise and that task-tied effort praise can help, and VanLehn adds that praise was sometimes associated with reduced learning gains."
+    source_url: "https://open-publishing.org/wp-content/uploads/2024/02/Hattie-PowerFeedback-2007.pdf"
+    source_checked: primary
+    verified: true
+  - id: formative-assessment-loop
+    name: Formative assessment loop
+    framework: black-wiliam1998
+    definition: "Evidence of what learners understand is gathered during teaching and actually used to adapt instruction or give targeted guidance, including by learners assessing themselves against clear targets."
+    ui_signature: "A teacher dashboard showing item-level or misconception-level results from a just-finished activity with a suggested regroup or reteach; exit tickets; low-stakes checks whose results change the next task; comments-only feedback on drafts; shared learning goals and success criteria."
+    not_this: "Summative grading or accountability reporting (a gradebook), and data display with no stated action: Black and Wiliam call assessment formative only when the evidence is used to adapt teaching. A score reported with comments is weaker than comments alone."
+    evidence_note: "Black and Wiliam report typical effect sizes of 0.4 to 0.7 in selected formative-assessment experiments (the number of studies depends on their selection criteria), and the WWC data-use guide rates all five of its data-cycle recommendations as low evidence."
+    source_url: "https://www.michigan.gov/mde/-/media/Project/Websites/mde/OEAA/Formative-Assessment-Process/Inside-the-Black-Box.pdf?rev=36526114e80d4055be935f15749c4237"
+    source_checked: primary
+    verified: true
+  - id: productive-failure
+    name: Productive failure (problem solving before instruction)
+    framework: productive-failure
+    definition: "Learners first attempt a problem on a concept they have not been taught, generating several solution attempts (often failing), then receive instruction that builds on those attempts."
+    ui_signature: "An open, hard problem posed before any teaching, with no worked example or hints, multiple attempts or group work accepted; a later consolidation phase (lecture, video or discussion) that references the learners' own attempts and contrasts them with the standard method."
+    not_this: "Discovery learning with no instruction (productive failure always ends in explicit consolidation) and problem practice after instruction (instruction followed by problem solving). Failure without consolidation is not this design."
+    evidence_note: "A 53-study meta-analysis found problem solving before instruction beat the reverse order at g = 0.36 (0.37 to 0.58 for high-fidelity productive-failure designs), but younger learners (grades 2 to 5) and domain-general skills favoured instruction first, and the 0.87 publication-bias-adjusted figure is a modelled estimate."
+    source_url: "https://journals.sagepub.com/doi/full/10.3102/00346543211019105"
+    source_checked: primary
+    verified: true
+  - id: srl-goal-setting-and-planning
+    name: Goal setting and strategic planning (self-regulated learning, forethought)
+    framework: srl-zimmerman2002
+    definition: "Before studying, the learner sets specific, near-term learning goals and chooses strategies to reach them, supported by beliefs about capability and the value of the task."
+    ui_signature: "A pre-task screen where the learner states what they will master today and how (strategy picker, time plan); goals tied to specific skills rather than generic minutes; a plan the learner can revise after reflecting."
+    not_this: "A daily XP, minutes or streak target is a participation goal, not the specific proximal learning goal plus strategy plan Zimmerman describes (the opened sources do not test streak goals). A teacher-assigned goal with no learner planning is not self-regulation."
+    evidence_note: "Zimmerman reports higher achievement and efficacy for learners who set specific proximal goals, Hattie and Timperley report difficult specific goals at 0.51 against 0.30 for easy do-your-best goals, and the WWC data-use guide rates teaching students to set goals from their own data as low evidence."
+    source_url: "https://saifulislam.com/wp-content/uploads/2016/10/Becoming-a-Self-Regulated-Learner-An-Overview.pdf"
+    source_checked: primary
+    verified: true
+  - id: srl-self-monitoring-and-reflection
+    name: Self-monitoring and self-reflection (self-regulated learning)
+    framework: srl-zimmerman2002
+    definition: "The learner records or observes their own progress, evaluates it against a personal standard or earlier performance, attributes results to strategies, and adapts the next attempt."
+    ui_signature: "A self-recorded progress log or chart; confidence ratings before reveal compared with the actual result; post-task 'what worked, what will I change?' prompts; self-assessment against a rubric; comparison with the learner's own earlier scores."
+    not_this: "A leaderboard or class ranking invites comparison with others, which Zimmerman links to ability attributions and defensive reactions; a system-generated progress report the learner never evaluates is not self-reflection."
+    evidence_note: "Zimmerman reports that asking students to self-record can improve functioning and that experts differ from novices in monitoring and strategy attributions, Black and Wiliam argue self-assessment is essential to formative assessment, and the WWC organizing-instruction guide rates delayed judgments of learning as low evidence."
+    source_url: "https://saifulislam.com/wp-content/uploads/2016/10/Becoming-a-Self-Regulated-Learner-An-Overview.pdf"
+    source_checked: primary
+    verified: true
+  - id: mastery-learning
+    name: Mastery learning (formative test, correction, retest)
+    framework: bloom1984
+    definition: "Learners advance only after meeting a mastery standard on formative tests, with corrective instruction and a parallel retest for those who fall short, before moving to the next unit."
+    ui_signature: "Unit gates with a threshold (for example 80% or 90%); a failed check routes to remedial practice or re-teaching, then an alternate-form retest; progress shown per unit as mastered or not yet; mastery status visible to the teacher."
+    not_this: "Simple levelling or XP progression, adaptive difficulty with no mastery threshold, and gates that can be passed by repeated guessing or by teachers advancing students anyway. Not one-to-one tutoring, though Bloom compared both."
+    evidence_note: "Bloom reports mastery learning at about +1 SD over conventional classes in small studies (grades 4, 5 and 8; three-week units on probability and cartography), VanLehn suggests the gap to the 2-sigma tutoring result could come from a stricter mastery threshold (90% against 80%), and Baker et al. note that mastery gates can be passed without learning."
+    source_url: "https://archive.org/stream/bloom-two-sigma/bloom-two-sigma_djvu.txt"
+    source_checked: primary
+    verified: true
+  - id: explicit-instruction
+    name: Explicit, systematic instruction (model, think aloud, guided practice)
+    framework: wwc-gersten2009
+    definition: "Instruction models how to solve a problem type with varied examples, has learners talk through steps, gives guided practice with corrective feedback, and includes frequent cumulative review."
+    ui_signature: "A teacher or narrated demonstration of a solution that states its reasoning aloud, followed by guided 'we do' steps with prompts and corrections, then independent practice; a cumulative review block mixing earlier skills."
+    not_this: "Open-ended exploration before teaching (see productive-failure) and a static worked example with no learner response; explicit instruction includes learner practice and feedback components. A lecture video alone is only the passive part."
+    evidence_note: "The WWC mathematics intervention guide rates it strong evidence from six randomised trials of interventions for struggling students in kindergarten to grade 8, so generalising to other learners or subjects goes beyond that evidence."
+    source_url: "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/rti_math_pg_042109.pdf"
+    source_checked: primary
+    verified: true

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import random
 import re
 import subprocess
 import tempfile
@@ -26,13 +27,14 @@ SOFT_404 = re.compile(r"^#+\s*(page not found|404\b)", re.IGNORECASE | re.MULTIL
 
 _sleep = time.sleep  # patched in tests
 RATE = re.compile(r"retry after (\d+)s", re.IGNORECASE)
+LIMIT = re.compile(r"rate limit|too many requests|\b429\b", re.IGNORECASE)
 
 
 def _run(
     args: list[str], timeout: int, retries: int = 6
 ) -> subprocess.CompletedProcess:
-    """Run the CLI; on 'Rate limit exceeded' wait the advertised retry-after and try again (limit learned
-    2026-11-30: ~10 scrapes/min on the current plan, see docs/friction-log.md)."""
+    """Run the CLI; on a rate limit wait the advertised retry-after, else back off with jitter and try again (the
+    ~10 scrapes/min slot is shared by every run on the machine; see docs/friction-log.md)."""
     for attempt in range(retries + 1):
         t0 = time.monotonic()
         r = subprocess.run(
@@ -46,10 +48,11 @@ def _run(
             seconds=time.monotonic() - t0,
         )
         out = (r.stderr or "") + (r.stdout or "")
-        if not r.returncode or "rate limit" not in out.lower() or attempt == retries:
+        if not r.returncode or not LIMIT.search(out) or attempt == retries:
             return r
+        # the slot is shared with every other run on the machine: wait the advertised time, else back off with jitter
         m = RATE.search(out)
-        _sleep(int(m.group(1)) + 1 if m else 15)
+        _sleep(int(m.group(1)) + 1 if m else 10 * 2**attempt + random.uniform(0, 2))
     return r  # pragma: no cover
 
 

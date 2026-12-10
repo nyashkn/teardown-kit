@@ -1,0 +1,14 @@
+# Theme rules for app-store and store-adjacent reviews (`just themes`). A review carries every theme whose rule hits its
+# title or text; counts are keyword hits, not a classification, so a reviews page says OUR READ and shows the n read.
+# Edit the rules for the subject; add a theme only when you would report its count.
+rules:
+  ios_missing: '\bios\b|iphone|i phone|\bapple\b'
+  offline: 'offline|without internet|no internet|network'
+  slow_or_server: '\bslow|lag|hang|hung|server|timeout|loading for'
+  crash: 'crash|force close|exits|closes itself|band ho'
+  login_or_otp: 'login|log in|otp|password|sign in'
+  upload_or_scan: 'upload|scan|\bocr\b|\bqr\b|camera|photo'
+  accuracy: 'accura|wrong (marks|score|result|grade)|incorrect (marks|score|result)'
+  price: '\bprice|\bpaid\b|payment|subscription|\bcharge|\bcost|expensive'
+  language: '\bhindi\b|\benglish\b|language|translat'
+  support: 'helpline|help desk|helpdesk|customer care|support|complain'

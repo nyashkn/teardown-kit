@@ -20,6 +20,13 @@ claude_data_sources = "teardown_kit.providers.claude_derive_data"
 screens = "teardown_kit.providers.screens"
 video_frames = "teardown_kit.providers.video_frames"
 gemini_decisions = "teardown_kit.providers.gemini_decisions"
+decide_moments = "teardown_kit.providers.decide_moments"
+video_segments = "teardown_kit.providers.video_segments"
+clip_frames = "teardown_kit.providers.clip_frames"
+decide_claims = "teardown_kit.providers.decide_claims"
+stores = "teardown_kit.providers.stores"
+tavily = "teardown_kit.providers.tavily"
+decisions = "teardown_kit.providers.decisions"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6", "import-linter>=2"]

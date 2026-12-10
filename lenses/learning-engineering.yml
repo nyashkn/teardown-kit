@@ -1,0 +1,448 @@
+# Lens = tags, not scores. Evidence notes describe the MECHANISM in the cited literature, never whether a given product works.
+lens: learning-engineering
+title: Learning engineering (designing, measuring and iterating learning products with data)
+version: 1
+as_of: 2026-12-09
+scope: "Tags for how a learning product is instrumented, models mastery, shows data to teachers and learners, and is iterated with experiments and evidence; it is not a score or ranking of products or frameworks, it is not for pedagogical mechanisms (see the learning-science lens), and evidence notes never say whether a given product improves learning."
+frameworks:
+  - id: icicle-process
+    name: "IEEE ICICLE Learning Engineering Process (challenge, creation, implementation, investigation)"
+    citation: "IEEE ICICLE, Learning Engineering Process, web page on sagroups.ieee.org (page dated 2025-05-08)"
+    url: "https://sagroups.ieee.org/icicle/learning-engineering-process/"
+    opened: true
+  - id: goodell-2023
+    name: "Goodell, Kessler and Schatz, Learning Engineering at a Glance"
+    citation: "Goodell, J., Kessler, A., & Schatz, S. (2023). Learning Engineering at a Glance: Based on the iFEST Poster. Journal of Military Learning, Conference Edition 2023 (peer reviewed)"
+    url: "https://www.armyupress.army.mil/Journals/Journal-of-Military-Learning/Journal-of-Military-Learning-Archives/Conference-Edition-2023-Journal-of-Military-Learning/Engineering-at-a-Glance"
+    opened: true
+  - id: bier-2019
+    name: "OLI instrumented courseware and course improvement analytics (Bier, Moore and Van Velsen)"
+    citation: "Bier, N., Moore, S., & Van Velsen, M. (2019). Instrumenting Courseware and Leveraging Data with the Open Learning Initiative (OLI). Companion Proceedings of the 9th International Conference on Learning Analytics & Knowledge (LAK19)"
+    url: "https://stevenjamesmoore.com/assets/papers/lak19_workshop_bier.pdf"
+    opened: true
+  - id: moore-2020
+    name: "Moore et al., human-centered data-driven course improvement with DataShop learning curves"
+    citation: "Moore, S., Stamper, J., Bier, N., & Blink, M. J. (2020). A Human-Centered Approach to Data Driven Iterative Course Improvement. Venue not stated in the PDF (file name REV2020)"
+    url: "https://www.cs.cmu.edu/~hcdl/papers/REV2020_HumanCentered.pdf"
+    opened: true
+  - id: kli-2012
+    name: "Knowledge-Learning-Instruction (KLI) framework (supporting source)"
+    citation: "Koedinger, K. R., Corbett, A. T., & Perfetti, C. (2012). The Knowledge-Learning-Instruction framework: Bridging the science-practice chasm to enhance robust student learning. Cognitive Science, 36(5), 757-798 (author preprint opened; Wiley version returned HTTP 403)"
+    url: "https://pact.cs.cmu.edu/pubs/KLI-KoedingerCorbettPerfetti2012-pre.pdf"
+    opened: true
+  - id: datashop-help
+    name: "PSLC DataShop help: Learning Curve"
+    citation: "Pittsburgh Science of Learning Center DataShop (Carnegie Mellon University), help page 'Learning Curve'"
+    url: "https://pslcdatashop.web.cmu.edu/help?page=learningCurve"
+    opened: true
+  - id: vanlehn-2006
+    name: "VanLehn, the outer loop and inner loop of tutoring systems"
+    citation: "VanLehn, K. (2006). The behavior of tutoring systems. International Journal of Artificial Intelligence in Education, 16(3), 227-265"
+    url: "https://www.cs.uky.edu/~sgware/reading/papers/vanlehn2006behavior.pdf"
+    opened: true
+  - id: pelanek-2018
+    name: "Pelanek and Rihak on mastery learning criteria"
+    citation: "Pelánek, R., & Řihák, J. (2018). Analysis and design of mastery learning criteria. New Review of Hypermedia and Multimedia, 24(3). doi:10.1080/13614568.2018.1476596"
+    url: "https://www.fi.muni.cz/~xpelanek/publications/nrhm-mastery.pdf"
+    opened: true
+  - id: koedinger-2013-aimag
+    name: "Koedinger et al., data-driven intelligent tutoring system development (overview of knowledge tracing and student-model optimization)"
+    citation: "Koedinger, K. R., Brunskill, E., Baker, R. S. J. d., McLaughlin, E. A., & Stamper, J. (2013). New potentials for data-driven intelligent tutoring system development and optimization. AI Magazine, 34(3)"
+    url: "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/download/2484/2377"
+    opened: true
+  - id: corbett-anderson
+    name: "Corbett and Anderson, knowledge tracing (original BKT paper; abstract page only)"
+    citation: "Corbett, A. T., & Anderson, J. R. Knowledge tracing: Modeling the acquisition of procedural knowledge. User Modeling and User-Adapted Interaction, 4(4), 253-278 (cited as 1994 by Pelánek & Řihák and as 1995 by Koedinger et al.)"
+    url: "https://link.springer.com/article/10.1007/BF01099821"
+    opened: false
+  - id: beck-gong-2013
+    name: "Beck and Gong on wheel-spinning"
+    citation: "Beck, J. E., & Gong, Y. (2013). Wheel-spinning: Students who fail to master a skill. In Artificial Intelligence in Education (AIED 2013), LNCS 7926, 431-440. doi:10.1007/978-3-642-39112-5_44 (read through a mirror copy)"
+    url: "https://doczz.net/doc/8323810"
+    opened: true
+  - id: fancsali-2020
+    name: "Fancsali et al. on unproductive struggle and MATHia mastery rules"
+    citation: "Fancsali, S. E., Holstein, K., Sandbothe, M., Ritter, S., McLaren, B. M., & Aleven, V. (2020). Towards practical detection of unproductive struggle. AIED 2020, LNCS 12164, 92-97. doi:10.1007/978-3-030-52240-7_17"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7334700/"
+    opened: true
+  - id: baker-2004
+    name: "Baker et al. on gaming the system in Cognitive Tutor classrooms"
+    citation: "Baker, R. S., Corbett, A. T., Koedinger, K. R., & Wagner, A. Z. (2004). Off-task behavior in the Cognitive Tutor classroom: When students 'game the system'. CHI 2004"
+    url: "https://www.cs.cmu.edu/~rsbaker/p383-baker-rev.pdf"
+    opened: true
+  - id: holstein-2018
+    name: "Holstein, McLaren and Aleven, Lumilo mixed-reality teacher awareness tool (classroom experiment)"
+    citation: "Holstein, K., McLaren, B. M., & Aleven, V. (2018). Student learning benefits of a mixed-reality teacher awareness tool in AI-enhanced classrooms. AIED 2018, pp. 154-168"
+    url: "https://www.cs.cmu.edu/~bmclaren/pubs/HolsteinMcLarenAleven-StudentLearningBenefitsMixedRealityTeacherAwarnessTool-AIED2018.pdf"
+    opened: true
+  - id: holstein-2019
+    name: "Holstein, McLaren and Aleven, co-design of Lumilo with teachers"
+    citation: "Holstein, K., McLaren, B. M., & Aleven, V. (2019). Co-designing a real-time classroom orchestration tool to support teacher-AI complementarity. Journal of Learning Analytics, 6(2), 27-52. doi:10.18608/jla.2019.62.3"
+    url: "https://files.eric.ed.gov/fulltext/EJ1224130.pdf"
+    opened: true
+  - id: bull-kay-2013
+    name: "Bull and Kay on open learner models"
+    citation: "Bull, S., & Kay, J. (2013). Open learner models as drivers for metacognitive processes. In R. Azevedo & V. Aleven (Eds.), International Handbook of Metacognition and Learning Technologies (pp. 349-365). Springer. doi:10.1007/978-1-4419-5546-3_23"
+    url: "https://pure-oai.bham.ac.uk/ws/files/19588792/chap_2013_metacog.pdf"
+    opened: true
+  - id: wise-2014
+    name: "Wise, Zhao and Hausknecht on embedded and extracted analytics"
+    citation: "Wise, A. F., Zhao, Y., & Hausknecht, S. N. (2014). Learning analytics for online discussions: Embedded and extracted approaches. Journal of Learning Analytics, 1(2), 48-71"
+    url: "https://learning-analytics.info/index.php/JLA/article/download/3532/4157"
+    opened: true
+  - id: wise-jung-2019
+    name: "Wise and Jung on how instructors use analytics to decide"
+    citation: "Wise, A. F., & Jung, Y. (2019). Teaching with analytics: Towards a situated model of instructional decision-making. Journal of Learning Analytics, 6(2), 53-69. doi:10.18608/jla.2019.62.4"
+    url: "https://learning-analytics.info/index.php/JLA/article/download/6357/7176"
+    opened: true
+  - id: soller-2005
+    name: "Soller et al., mirroring, metacognitive tools and coaching (collaboration management)"
+    citation: "Soller, A., Martínez, A., Jermann, P., & Muehlenbrock, M. (2005). From mirroring to guiding: A review of state of the art technology for supporting collaborative learning. International Journal of Artificial Intelligence in Education"
+    url: "https://gsic.uva.es/uploads/pdfs/legacy-96.pdf"
+    opened: true
+  - id: kasepalu-2023
+    name: "Kasepalu et al., mirroring versus alerting and guiding teacher dashboard"
+    citation: "Kasepalu, R., Chejara, P., Prieto, L. P., & Ley, T. (2023). Studying teacher withitness in the wild: Comparing a mirroring and an alerting & guiding dashboard for collaborative learning. International Journal of Computer-Supported Collaborative Learning, 18, 575-606"
+    url: "https://link.springer.com/article/10.1007/s11412-023-09414-z"
+    opened: true
+  - id: lockyer-2013
+    name: "Lockyer, Heathcote and Dawson, aligning learning analytics with learning design"
+    citation: "Lockyer, L., Heathcote, E., & Dawson, S. (2013). Informing pedagogical action: Aligning learning analytics with learning design. American Behavioral Scientist, 57(10), 1439-1459. doi:10.1177/0002764213479367"
+    url: "http://linkresearchlab.org/-dgasevic/papers/Lockyer_abs2013.pdf"
+    opened: true
+  - id: van-leeuwen-2022
+    name: "van Leeuwen, Teasley and Wise, teacher and student facing learning analytics (supporting source)"
+    citation: "van Leeuwen, A., Teasley, S. D., & Wise, A. F. (2022). Teacher and student facing learning analytics. In Handbook of Learning Analytics (2nd ed.), chapter 13. doi:10.18608/hla22.013"
+    url: "https://www.solaresearch.org/wp-content/uploads/hla22/HLA22_Chapter_13_VanLeeuwen.pdf"
+    opened: true
+  - id: clow-2012
+    name: "Clow, the learning analytics cycle (supporting source)"
+    citation: "Clow, D. (2012). The learning analytics cycle: Closing the loop effectively. Proceedings of the Learning Analytics and Knowledge conference (LAK12)"
+    url: "https://oro.open.ac.uk/34330/1/LAK12-DougClow-personalcopy.pdf"
+    opened: true
+  - id: koedinger-2013-science
+    name: "Koedinger, Booth and Klahr on instructional complexity and outcome measures"
+    citation: "Koedinger, K. R., Booth, J. L., & Klahr, D. (2013). Instructional complexity and the science to constrain it. Science, 342(6161), 935-937 (final text read through a LearnLab copy)"
+    url: "https://learnlab.org/wp-content/uploads/2025/07/Instructional-Complexity.pdf"
+    opened: true
+  - id: murphy-2026
+    name: "Murphy, classroom-embedded experimentation in a digital learning platform"
+    citation: "Murphy, A. (2026, July). Classroom-Based Experimentation in a Digital Learning Platform. Digital Promise"
+    url: "https://digitalpromise.dspacedirect.org/server/api/core/bitstreams/6e451029-a8ea-4981-a275-c58d25be136b/content"
+    opened: true
+  - id: cowell-2024
+    name: "Cowell et al., content and feature experiments in MATHstream with UpGrade (supporting source)"
+    citation: "Cowell, T., Murphy, A., Mehta, S., Shaibu, U.-O., Bastoni, R., Fancsali, S. E., & Ritter, S. (2024). MATHstream and UpGrade: Using rapid, large-scale experimentation for data-driven improvements in a digital learning tool. ICICLE 2024 Conference Proceedings (EdTech Archives)"
+    url: "https://edtecharchives.org/conference_proceeding/2109/21773"
+    opened: true
+  - id: upgrade-docs
+    name: "UpGrade documentation (open-source A/B testing platform for education software; supporting source)"
+    citation: "Carnegie Learning, UpGrade documentation (GitBook)"
+    url: "https://upgrade-platform.gitbook.io/upgrade-documentation"
+    opened: true
+  - id: levi-matrix
+    name: "LEVI Trialing Hub evidence matrix (research-method levels and outcome-variable types)"
+    citation: "Andres, J. M. A. L., & Whitmer, J. (2025). The LEVI Trialing Hub Evidence Matrix: Providing progressive measures of AI-driven EdTech research & development. Proceedings of Machine Learning Research (iRAISE Workshop at AAAI 2025), 202-211"
+    url: "https://raw.githubusercontent.com/mlresearch/v273/main/assets/andres25a/andres25a.pdf"
+    opened: true
+terms:
+  - id: learning-engineering-process
+    name: "Learning engineering process (challenge, creation, implementation, investigation)"
+    framework: icicle-process
+    definition: "A loop of four parts: define the learner challenge, create and instrument a solution, implement it with real learners, investigate the data, and iterate."
+    ui_signature: "Visible only as traces: a changelog or help note that names a problem, the version tried with real students, what the data showed and what changed; a new feature shown to only some classes; an in-app invitation to join a study."
+    not_this: "Ordinary agile iteration, usability-only redesign or plain instructional design: ICICLE and Goodell et al. build iterative data-informed decisions into the definition, so a change driven only by opinion or a demo does not count."
+    evidence_note: "ICICLE presents the process as a practice framework and Goodell et al. argue that human intuitions about what helps learning are often wrong, but the pages I read describe the method and report no controlled test of the process itself."
+    source_url: "https://sagroups.ieee.org/icicle/learning-engineering-process/"
+    source_checked: primary
+    verified: true
+  - id: instrumentation
+    name: "Instrumentation (data collection built into the product)"
+    framework: goodell-2023
+    definition: "Software and interface 'sensors' that capture learner actions, context and results as stored data, so later analytics can answer design questions."
+    ui_signature: "Step-level interactions that are logged and tagged: each answer, hint request, retry and time on step, visible as per-step skill labels, attempt counters or hint buttons, an analytics or data-export tab, or a vendor screenshot of event logs."
+    not_this: "Generic site analytics (visits, logins, totals): instrumentation here records who did what action, in which activity and context, with what result, at the grain of the learning task; compare checkpoint-vs-process-analytics."
+    evidence_note: "Goodell et al. treat instrumentation plus analytics as the two parts of data-informed decision-making and give no separate outcome evidence for instrumentation, while Bier et al. describe OLI's instrumented courseware as feeding feedback loops for learners, instructors and course improvement."
+    source_url: "https://www.armyupress.army.mil/Journals/Journal-of-Military-Learning/Journal-of-Military-Learning-Archives/Conference-Edition-2023-Journal-of-Military-Learning/Engineering-at-a-Glance"
+    source_checked: primary
+    verified: true
+  - id: in-product-experiment
+    name: "Classroom-embedded experiment (content or feature A/B test inside the platform)"
+    framework: murphy-2026
+    definition: "A randomized test inside the live product: learners or whole classes get different variants at defined decision points, and outcomes come from data the software already logs."
+    ui_signature: "Neighbouring learners or classes seeing different wording, hints, videos or a feature button (for example a rewind control present for only some users); an admin screen listing active experiments with enrollment counts per condition; a variant chosen at login or when a topic is reached."
+    not_this: "A pilot, beta or teacher-chosen 'try A then B' comparison: the defining feature is software-managed random assignment (often by class or school) with outcomes taken from platform logs, not an opt-in trial or a survey."
+    evidence_note: "Carnegie Learning authors report nearly 100 embedded experiments and examples such as a rewind control with no significant learning difference and faster playback with significantly worse results, but these are developer-authored case reports on small design changes, not independent evaluations of whole products."
+    source_url: "https://digitalpromise.dspacedirect.org/server/api/core/bitstreams/6e451029-a8ea-4981-a275-c58d25be136b/content"
+    source_checked: primary
+    verified: true
+  - id: designer-feedback-loop
+    name: "Course improvement analytics (feedback loop to the designer)"
+    framework: bier-2019
+    definition: "Reports for the course designer, not the learner, that flag skills, objectives or items needing revision from design and learner data, so authors can fix and re-check them."
+    ui_signature: "A course-improvement report or authoring view that colour-codes problem spots, shows per-skill averages such as attempts and help need, and flags skills or objectives whose assessment is missing, practice inadequate or practice and assessment misaligned."
+    not_this: "A teacher or learner dashboard: those support decisions about students now, whereas this supports decisions about content for future cohorts; also not a bare engagement report, because it points at specific skills, objectives or items."
+    evidence_note: "OLI authors describe the reports and say they are being embedded in the authoring tool, and Moore et al. report two cases where learning-curve-guided model changes gave better-fitting models, but neither source compares courses revised with and without such reports."
+    source_url: "https://stevenjamesmoore.com/assets/papers/lak19_workshop_bier.pdf"
+    source_checked: primary
+    verified: true
+  - id: kc-model-refinement
+    name: "Skill-model refinement from learning curves (split or merge knowledge components)"
+    framework: moore-2020
+    definition: "Revising which skills the product tracks, splitting a skill whose curve shows no learning or merging thinly used skills, so mastery estimates and task selection fit learner data."
+    ui_signature: "An authoring or analytics tool showing per-skill curve categories such as 'no learning' or 'too little data', with a split or merge action and a before-and-after model-fit comparison (AIC, BIC or prediction error); a skill list that changes between versions."
+    not_this: "Defining the skill list once at design time (the knowledge-component idea in the learning-science lens): here the list is revised from learner data after release; also not edits to individual items or hints."
+    evidence_note: "Moore et al. report two cases where curve-guided changes to the skill model produced better-fitting models and that novice users could make them, but better fit to past data is not by itself evidence that learners learn more."
+    source_url: "https://www.cs.cmu.edu/~hcdl/papers/REV2020_HumanCentered.pdf"
+    source_checked: primary
+    verified: true
+  - id: learning-curve
+    name: "Learning curve (error rate by practice opportunity)"
+    framework: datashop-help
+    definition: "A plot of error rate against successive practice opportunities for one knowledge component; a healthy curve falls, while flat-high or flat-low curves signal modeling or practice problems."
+    ui_signature: "A line chart in an analytics or authoring tool with practice opportunity on the x-axis and percent error on the y-axis, often a smooth predicted line over a jagged observed one, with category labels such as 'low and flat', 'still high' or 'no learning'."
+    not_this: "A student's score-over-time chart: a learning curve usually pools many students on one skill and is indexed by practice opportunity, not by calendar date or one learner's grades."
+    evidence_note: "DataShop and Moore et al. read a falling pooled curve as a sign the system and its content produce learning and a flat or jagged one as a sign of a poor skill model, but in-practice error rates are the immediate performance that the KLI authors treat as weaker evidence than delayed tests."
+    source_url: "https://pslcdatashop.web.cmu.edu/help?page=learningCurve"
+    source_checked: primary
+    verified: true
+  - id: outer-loop-task-selection
+    name: "Outer loop (task selection)"
+    framework: vanlehn-2006
+    definition: "The product's rule for choosing the learner's next whole task: student menu, fixed sequence, mastery-gated units, or macroadaptive selection that targets skills not yet mastered."
+    ui_signature: "An 'up next' tile that differs by learner; locked and unlocked unit tiles; a free-choice problem menu; two classmates receiving different next problems after the same answer."
+    not_this: "Inner-loop help on a single step (hints, step feedback, error messages): the outer loop decides which problem comes next, the inner loop reacts inside a problem; a teacher-built playlist is not outer-loop selection unless the software itself picks."
+    evidence_note: "VanLehn's article is a descriptive taxonomy of how tutoring systems behave and does not rank the four outer-loop designs; he notes that mastery learning is mostly used in self-paced rather than class-paced settings."
+    source_url: "https://www.cs.uky.edu/~sgware/reading/papers/vanlehn2006behavior.pdf"
+    source_checked: primary
+    verified: true
+  - id: mastery-threshold
+    name: "Mastery criterion (mastery threshold)"
+    framework: pelanek-2018
+    definition: "The rule that declares a skill mastered: an estimated probability of knowing it above a cutoff, a streak of correct answers, or a moving average above a threshold."
+    ui_signature: "A visible or implied cutoff: a mastery line or tick marks on a progress bar (for example levels at 50, 80, 95 and 98 percent), a '3 correct in a row to master' prompt, a check mark or level-up when it is crossed, a 'mastered' versus 'in progress' skill status."
+    not_this: "An assessment grade or percent score, and the mastery-learning pedagogy (see the learning-science lens): this is the concrete stopping rule that decides when one skill counts as mastered and triggers 'advance or keep practicing'."
+    evidence_note: "In simulated and real data, Pelánek and Řihák found that the choice of input data and the threshold mattered more than the learner-modeling technique, and that thresholds trade premature 'mastered' decisions against unnecessary practice."
+    source_url: "https://www.fi.muni.cz/~xpelanek/publications/nrhm-mastery.pdf"
+    source_checked: primary
+    verified: true
+  - id: consecutive-correct-streak
+    name: "Consecutive correct answers (N-in-a-row, streak)"
+    framework: pelanek-2018
+    definition: "Mastery is declared after N consecutive correct answers; one wrong answer resets the count, so the visible streak doubles as the progress indicator."
+    ui_signature: "A streak counter or dots such as '2 of 3 correct in a row' on a skill; a counter that drops to zero after one miss; an instruction to get N right in a row to finish the skill."
+    not_this: "A daily-use streak (days in a row) or a high-score streak: this one counts consecutive correct answers on one skill and gates progression, whereas a daily streak counts return visits."
+    evidence_note: "Pelánek and Řihák call it the simplest mastery criterion, warn that a single typo can send the learner back to zero and demotivate, and cite prior work showing the rule is often used in practice and can be successful."
+    source_url: "https://www.fi.muni.cz/~xpelanek/publications/nrhm-mastery.pdf"
+    source_checked: primary
+    verified: true
+  - id: bayesian-knowledge-tracing
+    name: "Bayesian knowledge tracing (BKT)"
+    framework: corbett-anderson
+    definition: "A two-state hidden Markov model that updates, after each answer, the probability a skill is known from initial-knowledge, learning, slip and guess parameters; tutors often declare mastery above 0.95."
+    ui_signature: "A per-skill mastery percentage or bar that jumps up after a correct answer and drops after an error by varying amounts, a skill flipping to 'mastered' when a hidden estimate passes a cutoff, and no visible count of answers still needed."
+    not_this: "An N-in-a-row streak or a percent-correct score: a BKT estimate depends on the whole answer history and on guess and slip assumptions, so the same answer can move it by different amounts, whereas a streak moves in fixed steps."
+    evidence_note: "In Lee and Brunskill's analysis reported by Koedinger et al., generic BKT parameters would give over 20% of students at least twice the practice and would declare mastery for about 17% whose individualized estimate was 60% or lower, so its outputs depend on fitted parameters."
+    source_url: "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/download/2484/2377"
+    source_checked: secondary
+    verified: true
+  - id: when-to-stop-policy
+    name: "'When to stop' instructional policy (move-on or lockout rule)"
+    framework: fancsali-2020
+    definition: "A limit that ends practice on a skill without mastery, such as moving on after about 25 problems or locking the learner out after 10 attempts in a day."
+    ui_signature: "A message or screen change when an attempt or problem ceiling is reached: practice paused until another day, a jump to the next unit with the skill left unmastered, a problem counter with a cap, or a teacher-facing note that a unit ended without mastery."
+    not_this: "A session timer or time-on-task limit: a when-to-stop rule is triggered by the count of attempts or problems on a skill, not by the clock."
+    evidence_note: "Fancsali et al. describe MATHia's 25-problem move-on as a relatively crude way to move along unproductively struggling students and report that about 11% of 2018-19 workspace completions ended without mastery, so such rules shape how much non-mastery a product produces."
+    source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7334700/"
+    source_checked: primary
+    verified: true
+  - id: over-practice
+    name: "Over-practice ('low and flat' learning curve)"
+    framework: datashop-help
+    definition: "Learners keep receiving tasks for a skill they have already mastered, shown by a low, flat error curve; it wastes time and, in voluntary tools, risks lost interest."
+    ui_signature: "A learner repeating near-identical, easy items with the same skill label after many correct answers; a full or near-full progress bar while the same item type keeps appearing; a report showing many attempts on a skill with high accuracy."
+    not_this: "Planned spaced review or overlearning for retention: that is scheduled repetition for durability, whereas over-practice is unplanned repetition caused by a strict mastery rule or a mis-specified skill model; tell them apart by whether the repetition was designed."
+    evidence_note: "DataShop's 'low and flat' flag uses a default 20% error cutoff taken from Bloom's observation that about 20% of students already reach mastery levels without improved learning techniques, and the help page says the cutoff is adjustable, so the label is a heuristic prompt for designers rather than a measured harm."
+    source_url: "https://pslcdatashop.web.cmu.edu/help?page=learningCurve"
+    source_checked: primary
+    verified: true
+  - id: wheel-spinning
+    name: "Wheel-spinning"
+    framework: beck-gong-2013
+    definition: "A learner spends too much time on a skill without reaching mastery, repeatedly meeting problems they cannot solve; ASSISTments data operationalize it as no mastery after 10 problems."
+    ui_signature: "The same skill for many problems in a row with a progress bar that never fills; rising hint use and repeated wrong answers; a 'stuck' or 'struggling' flag on that skill; an automatic hand-off to the teacher or to different practice."
+    not_this: "Gaming the system or productive struggle: wheel-spinning is repeated failure without progress, gaming exploits hints or guessing to advance, and productive struggle ends in learning; the same screen can show any of them, so check the answer and hint pattern."
+    evidence_note: "Beck and Gong found that a student who had failed twenty problems with heavy help had only a 1.4% chance of ever mastering the skill in their data and that their 10-problem rule undercounts the phenomenon, while Fancsali et al. note that mastery and timeliness criteria differ across systems."
+    source_url: "https://doczz.net/doc/8323810"
+    source_checked: primary
+    verified: true
+  - id: gaming-the-system
+    name: "Gaming the system"
+    framework: baker-2004
+    definition: "Trying to advance by exploiting the software's feedback or help instead of thinking about the material, for example rapid repeated hint requests until the answer appears, or systematic guessing."
+    ui_signature: "Very fast successive hint clicks until the last hint reveals the answer; rapid answer entry cycling through options such as 1, 2, 3, 4 or ticking every checkbox; an effort-style meter or a teacher alert for rapid attempts or hint abuse."
+    not_this: "Cheating or ordinary off-task behavior: gaming exploits loopholes in the software's own help and feedback while the learner stays on the task screen, and it differs from wheel-spinning, which is failure without exploitation."
+    evidence_note: "In one classroom observation study gaming took about 3% of observed time and 24% of students were seen doing it at least once, and its frequency correlated negatively with post-test score (r = -0.38; partial r = -0.34 after controlling for pre-test and general achievement), which is correlational."
+    source_url: "https://www.cs.cmu.edu/~rsbaker/p383-baker-rev.pdf"
+    source_checked: primary
+    verified: true
+  - id: open-learner-model
+    name: "Open learner model (skill meters)"
+    framework: bull-kay-2013
+    definition: "A learner-visible display of what the system believes the learner knows, such as skill meters, maps or trees, sometimes also shown to teachers, peers or parents."
+    ui_signature: "A skill panel with coloured meters or a skill map showing known, partly known and uncovered topics; sometimes an expected-level marker beside the learner's level, or a control to challenge the system's rating."
+    not_this: "A gradebook or completion checklist: those report scores or tasks done, whereas an open learner model shows an inferred knowledge state per skill for the learner to reflect on."
+    evidence_note: "The chapter surveys example systems and purposes such as prompting reflection, comparison with an expected level and negotiation of the model; the passages I read describe designs rather than quantified learning effects."
+    source_url: "https://pure-oai.bham.ac.uk/ws/files/19588792/chap_2013_metacog.pdf"
+    source_checked: primary
+    verified: true
+  - id: mastery-progress-bar
+    name: "Progress-toward-mastery visualization (progress bar, skillometer)"
+    framework: pelanek-2018
+    definition: "A bar, skillometer or level marker showing how close a learner is to the mastery criterion on a skill, giving a visible goal and feedback after each answer."
+    ui_signature: "A fill bar per skill that rises after correct answers and stalls or drops after errors, often with tick marks at mastery levels and a badge or full bar when the cutoff is reached."
+    not_this: "A lesson-completion bar (screens or videos finished): that tracks content consumed, whereas a mastery bar tracks estimated skill and should move with answer correctness."
+    evidence_note: "Pelánek and Řihák state design requirements (rise after a correct answer, stagnate or fall after a mistake, avoid demotivating drops for typos) and argue the display makes the mastery decision more transparent, but the passages I read give these as design arguments, not outcome tests."
+    source_url: "https://www.fi.muni.cz/~xpelanek/publications/nrhm-mastery.pdf"
+    source_checked: primary
+    verified: true
+  - id: reference-point
+    name: "Reference point for a displayed metric (frame of reference)"
+    framework: wise-2014
+    definition: "What a shown metric is compared against: the learner's own past, a goal or guideline, or the class average; the choice shapes how learners act on the number."
+    ui_signature: "A metric shown beside a class-average line, a peer band, an expected-level marker, a personal goal or last week's value; 'you versus class' bars; guideline text next to the numbers."
+    not_this: "A leaderboard: a reference point helps interpret one's own metric (it can be own history or a standard), whereas a leaderboard ranks learners against each other."
+    evidence_note: "In Wise et al.'s student study, reference points (own earlier values, others, discussion guidelines) mattered for interpreting metrics, yet class averages risked narrowing behavior and led at least one above-average student to ease off."
+    source_url: "https://learning-analytics.info/index.php/JLA/article/download/3532/4157"
+    source_checked: primary
+    verified: true
+  - id: mirroring-display
+    name: "Mirroring (data shown without interpretation)"
+    framework: soller-2005
+    definition: "A dashboard that shows activity data as it is, such as counts, timelines or participation bars, without comparing it to a desired state or suggesting what to do."
+    ui_signature: "Bar charts, activity feeds, time-on-task tables or per-student grids with no thresholds, flags, ranking or advice text; the teacher must read the numbers and decide what they mean."
+    not_this: "Alerting or guiding: the same chart with red or amber thresholds, a needs-help badge or a suggested action has moved up a step; tell them apart by whether the display itself judges or advises."
+    evidence_note: "In a 24-teacher classroom quasi-experiment the authors report higher situational awareness and more interventions with a mirroring-only dashboard than with none (the intervention difference was not statistically significant, p = 0.06), while the Soller review is a classification that does not itself test effects."
+    source_url: "https://gsic.uva.es/uploads/pdfs/legacy-96.pdf"
+    source_checked: primary
+    verified: true
+  - id: alerting-indicator
+    name: "Alerting (real-time student indicator)"
+    framework: kasepalu-2023
+    definition: "A display element that compares learner state with a desired model and marks departures, such as an icon or colour on a student who is stuck, idle or gaming."
+    ui_signature: "A red or amber icon, badge or highlighted row beside a student or group (stuck, rapid attempts, idle for a while, high error on recent steps); an alert count in a header; a notification naming a student."
+    not_this: "A mirroring chart that merely colours numbers with no stated desired state, or a guiding recommendation: an alert says something is off, not what to do about it."
+    evidence_note: "In a 286-student, 18-class experiment, Lumilo's real-time indicators were followed by learning gains above business-as-usual (r = 0.21) and above glasses-only monitoring (r = 0.11), which itself beat business-as-usual (r = 0.13); Fancsali et al. add that alerts must come early enough to act on."
+    source_url: "https://link.springer.com/article/10.1007/s11412-023-09414-z"
+    source_checked: primary
+    verified: true
+  - id: guiding-recommendation
+    name: "Guiding (action recommendation)"
+    framework: kasepalu-2023
+    definition: "A display element that goes beyond flagging a problem to suggest a specific teacher move, such as a conversation starter, a group to pair or a skill to reteach."
+    ui_signature: "Text under an alert that suggests a question to ask, a grouping or a skill to reteach, sometimes with accept or dismiss controls or a one-click assign-practice button."
+    not_this: "A bare alert (flag only) or an automatic reassignment: a recommendation leaves the decision with the teacher, while auto-assignment removes it; van Leeuwen et al. distinguish teacher dashboards by how much interpretational aid they give."
+    evidence_note: "In a 24-teacher quasi-experiment with a paper-prototype alerting & guiding dashboard, workload scores fell (RTLX 35.6 to 24.4) and teachers did not accept suggestions blindly, but the authors cannot separate the effect of interpretation support from that of guidance."
+    source_url: "https://link.springer.com/article/10.1007/s11412-023-09414-z"
+    source_checked: primary
+    verified: true
+  - id: prioritization-support
+    name: "Prioritization support (know who is truly stuck, help the biggest fires first)"
+    framework: holstein-2019
+    definition: "A view that marks or orders students by current need so a teacher facing many simultaneous requests can decide whom to help first, rather than relying on raised hands."
+    ui_signature: "A who-needs-help-now list or sorted roster with urgency colours; icons over seats or rows; a count of students stuck per skill that updates live during a work session."
+    not_this: "A time-management nudge telling the teacher to spend less time on some students: teachers in the study rejected explicit nudges of that kind; ranking shows need without prescribing how to split time."
+    evidence_note: "In co-design with middle-school math teachers, knowing who is truly stuck was a requested capability, yet teachers rejected explicit time-management nudges and found that choosing among many needy students could be anxiety-inducing; these are qualitative design findings."
+    source_url: "https://files.eric.ed.gov/fulltext/EJ1224130.pdf"
+    source_checked: primary
+    verified: true
+  - id: alert-threshold-control
+    name: "Adjustable alert thresholds"
+    framework: holstein-2019
+    definition: "User-set sensitivity for alerts or mastery cutoffs, such as how many errors trigger a flag or whether 60% or 80% counts as known."
+    ui_signature: "A slider, dropdown or settings panel for sensitivity, 'alert me when' rules or a personal mastery cutoff; toggles that mute some indicator types; a reset-to-default link."
+    not_this: "A fixed vendor-chosen alert rule or a global notifications on/off switch: threshold control changes how sensitive a detector is, not merely whether messages arrive."
+    evidence_note: "Teachers in Holstein et al.'s Replay Enactments proposed dynamically adjustable alert thresholds to manage overload and Lumilo's detectors were built with tunable thresholds, but the paper reports the request and prototype use, not a test that adjustability improves outcomes."
+    source_url: "https://files.eric.ed.gov/fulltext/EJ1224130.pdf"
+    source_checked: primary
+    verified: true
+  - id: alert-explanation-with-raw-evidence
+    name: "Explained alert with raw evidence"
+    framework: holstein-2019
+    definition: "An alert that says why it fired and shows the underlying work, such as the lowest-mastery skills with an example error, so the teacher can verify it before acting."
+    ui_signature: "Opening a flag shows its reason (for example idle 2+ minutes or low mastery on a named skill), the student's recent answers or screen, and the rule's threshold; a legend with plain-language indicator definitions."
+    not_this: "A bare risk score or colour with no stated basis, or a help-page description of the algorithm: this term needs the evidence for this student, at the point of the alert."
+    evidence_note: "Teachers in the Lumilo co-design often monitored raw student activity alongside the indicators and said interpretability mattered most for system-misuse detection while a black-box detector for unproductive persistence was acceptable if it alerted earlier; these are qualitative findings from a design study."
+    source_url: "https://files.eric.ed.gov/fulltext/EJ1224130.pdf"
+    source_checked: primary
+    verified: true
+  - id: analytics-to-action-link
+    name: "Linking analytics to action (closing the 'interesting' to 'actionable' gap)"
+    framework: wise-jung-2019
+    definition: "Design that ties displayed metrics to a concrete next step a teacher or learner can take, so data prompts action instead of only awareness."
+    ui_signature: "Beside a chart or flag, a named next step such as assign practice, regroup, message the student or reteach this skill; metrics grouped under pedagogical questions (who is behind, which item was hard) rather than as raw tables."
+    not_this: "A display-only dashboard (mirroring) or a bare alert: the test is whether a specific next step is offered at the point of the data, not whether charts exist."
+    evidence_note: "Wise and Jung (five instructors) call bridging 'interesting' to 'actionable' the most important gap and Clow argues the cycle is incomplete until metrics drive an intervention, but no source I opened tests whether metrics paired with pre-decided actions change outcomes."
+    source_url: "https://learning-analytics.info/index.php/JLA/article/download/6357/7176"
+    source_checked: primary
+    verified: true
+  - id: flag-and-check-impact
+    name: "Flags for later action and impact checks"
+    framework: wise-jung-2019
+    definition: "Features that let a teacher mark a pattern for later, log the action taken and later see whether the metric moved, instead of relying on memory."
+    ui_signature: "A bookmark, follow-up or snooze control on a flag; a note field on a student; a panel showing a metric before and after an assigned action; a reminder that returns to an earlier alert."
+    not_this: "A gradebook history or generic to-do list: the defining part is checking the effect of a specific action on the same metric that triggered it, not just recording that something was done."
+    evidence_note: "In a five-instructor interview study, impact checking was rare because instructors seldom acted and often adopted a wait-and-see posture, and the authors suggest flags and reminders as design supports without testing them."
+    source_url: "https://learning-analytics.info/index.php/JLA/article/download/6357/7176"
+    source_checked: primary
+    verified: true
+  - id: extracted-vs-embedded-analytics
+    name: "Embedded vs extracted analytics"
+    framework: wise-2014
+    definition: "Embedded analytics sit inside the activity as it happens (for example read/unread colour on posts); extracted analytics are drawn out into a separate view or report for later reflection."
+    ui_signature: "Embedded: in-line cues on the work screen such as a read/unread colour on messages, a live word counter or a skill meter updating in place. Extracted: a separate dashboard tab, summary table or emailed weekly report."
+    not_this: "A real-time versus delayed distinction alone: the split is where the data appear, inside the activity or apart from it; dashboards are the usual extracted form."
+    evidence_note: "Wise et al. report from one initial implementation that the analytics intervention supported changes in students' discussion participation, and note that embedded analytics risk being ignored unless their use is structured in."
+    source_url: "https://learning-analytics.info/index.php/JLA/article/download/3532/4157"
+    source_checked: primary
+    verified: true
+  - id: checkpoint-vs-process-analytics
+    name: "Checkpoint vs process analytics"
+    framework: lockyer-2013
+    definition: "Checkpoint analytics show whether learners accessed prerequisites (logins, downloads, sign-ups); process analytics show how they work within tasks, such as discussion network and content analysis."
+    ui_signature: "Checkpoint: a teacher table of who logged in, opened the reading, joined a group or submitted. Process: a view of student reasoning, attempt sequences, error types or discussion structure."
+    not_this: "A single 'engagement' number: both types can feed one, but Lockyer et al. say checkpoint data alone cannot show how or what students are learning."
+    evidence_note: "Lockyer et al. make a conceptual argument, illustrated with a case-based learning design, that analytics need documented pedagogical intent to be interpreted; the passages I read report no outcome data."
+    source_url: "http://linkresearchlab.org/-dgasevic/papers/Lockyer_abs2013.pdf"
+    source_checked: primary
+    verified: true
+  - id: proximal-metric-vs-robust-outcome
+    name: "Proximal variables vs long-term (robust) learning outcomes"
+    framework: koedinger-2013-science
+    definition: "Easy-to-log measures such as time used or in-session correctness are not the same as long-term learning measured later by retention, transfer or external tests."
+    ui_signature: "A claim or dashboard headline built on minutes of use, problems completed, streak length, badges or in-session accuracy; versus a claim that names a delayed post-test, retention check or external assessment."
+    not_this: "Using engagement data to find usability problems, which is legitimate; the confusion arises only when engagement or in-session accuracy is reported as evidence that learning occurred."
+    evidence_note: "Koedinger, Booth and Klahr state that proximal engagement and local-performance measures are easy to collect but are sometimes unrelated, or even negatively correlated, with desired long-term learning outcomes."
+    source_url: "https://learnlab.org/wp-content/uploads/2025/07/Instructional-Complexity.pdf"
+    source_checked: primary
+    verified: true
+  - id: research-method-tier
+    name: "LEVI research-method level (1 to 5)"
+    framework: levi-matrix
+    definition: "A label for how strong a study's design is: randomized experiment, quasi-experiment, analytic study, qualitative or small-scale study, or modeling and feature-usage study, in LEVI's five ordered levels."
+    ui_signature: "On an efficacy or research page: a claim backed by 'randomized controlled trial', 'quasi-experimental comparison', 'A/B test', 'usage analysis', 'teacher interviews' or 'pilot'; a badge or table naming the study type beside each result."
+    not_this: "The outcome measured: the level describes study design, not what was measured, so a randomized trial of clicks is level 1 on method but weak on learning; also distinct from the ESSA evidence tiers, which LEVI treats as a different scheme."
+    evidence_note: "LEVI's matrix is a program-specific classification from its Trialing Hub, and its authors say the relative value of quasi-experimental designs versus randomized trials still needs work, so it is a tagging aid, not a validated scale."
+    source_url: "https://raw.githubusercontent.com/mlresearch/v273/main/assets/andres25a/andres25a.pdf"
+    source_checked: primary
+    verified: true
+  - id: outcome-variable-type
+    name: "LEVI outcome type (A to E)"
+    framework: levi-matrix
+    definition: "A label for what a study measured: externally validated learning gains (A, B), team-built learning measures (C), platform engagement or activity (D), or model performance such as accuracy (E)."
+    ui_signature: "A results slide or research page naming the measure: a validated external test (A or B), a vendor-built assessment (C), usage logs, time on platform or completion (D), or AUC or accuracy of an AI model (E)."
+    not_this: "The research-method level: a randomized trial can still have a type D outcome (engagement) and a correlational study can have a type A outcome; read the two axes separately."
+    evidence_note: "LEVI orders the outcome types from those closest to learning gains to those closest to product improvement, presenting the ordering as a program tool rather than an empirically validated scale."
+    source_url: "https://raw.githubusercontent.com/mlresearch/v273/main/assets/andres25a/andres25a.pdf"
+    source_checked: primary
+    verified: true

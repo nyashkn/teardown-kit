@@ -7,18 +7,21 @@ thinned). A failed download (YouTube 429) is a gap record with file="", never an
 
 from __future__ import annotations
 
-import re
 import shlex
-import subprocess
 import tempfile
 import time
 from pathlib import Path
 
 from teardown_kit.contracts import Screen, SourceDoc
-from teardown_kit.providers._screen_media import dims, ffmpeg, sha
+from teardown_kit.providers._screen_media import (
+    dims,
+    download,
+    media_stem,
+    pick_frames,
+    sha,
+)
 from teardown_kit.registry import register
 
-PTS = re.compile(r"pts_time:([\d.]+)")
 _sleep = time.sleep  # patched in tests
 
 
@@ -36,13 +39,21 @@ def _thin(items: list, n: int) -> list:
 def video_frames(recs: list[SourceDoc], params: dict) -> list[Screen]:
     """SourceDoc (video) -> Screens. Required: out_dir. Optional: bin (yt-dlp), format, scene (0.3), min_gap (3),
     max_frames (25), vendor_only (true: third-party videos are skipped), timeout (900), pause (seconds between
-    downloads, 0), ffmpeg (binary), keep_video (dir to keep the downloaded files in)."""
+    downloads, 0), ffmpeg (binary), keep_video (dir to keep the downloaded files in), every (seconds: one frame every
+    N seconds instead of scene changes, or `auto` = 6; max_frames then has no default), height (max frame height in px: taller
+    frames are scaled down, others kept; default the video's own, so set `format` too for more than the 480p source)."""
     binary = shlex.split(params.get("bin", "yt-dlp"))
     fmt = params.get("format", "wv*[height>=480]/wv*")
-    scene, gap_s, cap = (
-        float(params.get("scene", 0.3)),
-        float(params.get("min_gap", 3)),
-        int(params.get("max_frames", 25)),
+    scene, gap_s = float(params.get("scene", 0.3)), float(params.get("min_gap", 3))
+    raw = str(params.get("every", "")).lower()
+    # every=auto: one frame every 6 s. Scene changes are too sparse on UI screen recordings (5-6 frames a video), so the
+    # template recipe asks for `every` and `auto` is the obvious default for a caller who does not.
+    every = 6.0 if raw == "auto" else (float(raw) if raw else None)
+    cap = (
+        int(params["max_frames"]) if "max_frames" in params else (None if every else 25)
+    )
+    scale = (
+        f",scale=-2:min(ih\\,{int(params['height'])})" if params.get("height") else ""
     )
     timeout, ff = int(params.get("timeout", 900)), params.get("ffmpeg", "ffmpeg")
     vendor_only = str(params.get("vendor_only", "true")).lower() != "false"
@@ -52,20 +63,10 @@ def video_frames(recs: list[SourceDoc], params: dict) -> list[Screen]:
     for i, d in enumerate(r for r in recs if r.origin == "vendor" or not vendor_only):
         if i and params.get("pause"):
             _sleep(float(params["pause"]))
-        vid = d.url.rsplit("=", 1)[-1]
+        vid = media_stem(d.url)
         with tempfile.TemporaryDirectory() as td:
-            try:
-                r = subprocess.run(
-                    [*binary, "-f", fmt, "--no-playlist", "-o", f"{td}/v.%(ext)s", d.url],
-                    check=False, capture_output=True, text=True, timeout=timeout,
-                )  # fmt: skip
-                err = (r.stderr or r.stdout)[-300:] if r.returncode else None
-            except subprocess.TimeoutExpired:
-                err = f"timeout after {timeout}s"
-            vids = [
-                p for p in Path(td).glob("v.*") if p.suffix not in (".part", ".ytdl")
-            ]
-            if err or not vids:
+            file, err = download(binary, fmt, d.url, td, timeout)
+            if file is None:
                 (out / f"{vid}.block.txt").write_text(
                     f"url: {d.url}\ngap: blocked\nerror: {err}\n"
                 )
@@ -84,25 +85,14 @@ def video_frames(recs: list[SourceDoc], params: dict) -> list[Screen]:
             if params.get("keep_video"):
                 keep = Path(params["keep_video"])
                 keep.mkdir(parents=True, exist_ok=True)
-                (keep / f"{vid}{vids[0].suffix}").write_bytes(vids[0].read_bytes())
-            sel = f"select=eq(n\\,0)+gt(scene\\,{scene})*gte(t-prev_selected_t\\,{gap_s}),showinfo"
-            r = ffmpeg(
-                [
-                    "-i",
-                    str(vids[0]),
-                    "-vf",
-                    sel,
-                    "-fps_mode",
-                    "vfr",
-                    "-q:v",
-                    "3",
-                    f"{td}/f%04d.jpg",
-                ],
-                ff,
+                (keep / f"{vid}{file.suffix}").write_bytes(file.read_bytes())
+            cond = (
+                f"eq(n\\,0)+gte(t-prev_selected_t\\,{every:g})"
+                if every
+                else f"eq(n\\,0)+gt(scene\\,{scene})*gte(t-prev_selected_t\\,{gap_s})"
             )
-            times = [float(t) for t in PTS.findall(r.stderr)]
-            frames = sorted(Path(td).glob("f*.jpg"))
-            for p, t in _thin(list(zip(frames, times, strict=False)), cap):
+            got = pick_frames(file, td, cond, scale, ff)
+            for p, t in got if cap is None else _thin(got, cap):
                 data = p.read_bytes()
                 dest = out / f"{vid}-{int(t * 10):06d}.jpg"
                 dest.write_bytes(data)

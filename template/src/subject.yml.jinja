@@ -1,8 +1,25 @@
 subject: {{ subject_name }}
 slug: {{ subject_slug }}
+homepage: ""        # https://...
+description: ""     # one or two sentences: what the product is and who uses it; every prompt reads this
 segments: []        # customer segments, one teardown lens each
 seeds: []           # vendor URLs to harvest
-third_party: []     # press, investor pages, data-vendor pages (origin: third_party)
-axis: ""            # the single derivation axis, stated verbatim once chosen
-questions: []       # typed questions for the judge stage (noul | choice | score)
+third_party: []     # press, stores, investor pages, data-vendor pages (origin: third_party)
+axis: ""            # the single derivation axis, stated verbatim once chosen (derive needs it non-empty)
+
+# URL rules over the path and query only (the host never matches): the lens decides what is worth a page.
+harvest:
+  include: []       # empty = keep every discovered page; e.g. ['^/product', '^/pricing']
+  exclude: []       # always dropped; e.g. ['^/(blog|events|legal|privacy|terms)(/|$)', '\?']
+
+# One entry per flow a brief is written for: the axis blocks it covers, and the videos that show it.
+# A plain name (no blocks) covers the whole axis.
+flows: []
+#  - {name: onboarding, blocks: [sign-up, first-run], videos: []}
+
+# Where a video's frames and clips come from: vendor (its own recordings) or third_party.
+video_origins: {}
+#  https://www.youtube.com/watch?v=XXXX: third_party
+
+questions: []       # typed questions for the judge stage (a count is a choice band: see teardown-kit questions)
 data_hypotheses: [] # data inputs suspected, grade C until a document states them

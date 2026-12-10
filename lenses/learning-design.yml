@@ -1,0 +1,407 @@
+lens: learning-design
+title: Learning design decisions
+version: 1
+as_of: 2026-12-09
+scope: "Tags for the instructional design decisions a teacher or designer makes that a product screen can show (planning order and alignment, task sequencing, scaffolds and who controls them, assessment design, differentiation and access options); it is not a score or ranking of products or frameworks, it is not a list of learning mechanisms (see the learning-science lens), and evidence notes describe the design principle in the literature, never whether a given product works."
+frameworks:
+  - id: ubd
+    name: "Understanding by Design framework (backward design), Wiggins and McTighe"
+    citation: "McTighe, J., & Wiggins, G. (2012). Understanding by Design Framework (white paper). ASCD. Based on Wiggins, G., & McTighe, J. (2005). Understanding by Design, 2nd ed. ASCD (book not opened)"
+    url: "https://files.ascd.org/staticfiles/ascd/pdf/siteASCD/publications/UbD_WhitePaper0312.pdf"
+    opened: true
+  - id: biggs-ca
+    name: "Constructive alignment, Biggs"
+    citation: "Biggs, J. (2014). Constructive alignment in university teaching. HERDSA Review of Higher Education, 1, 5-22. The original 1996 paper (Higher Education, 32, 347-364) was not opened"
+    url: "https://herdsa.org.au/system/files/HERDSARHE2014v01p05_0.pdf"
+    opened: true
+  - id: krathwohl2002
+    name: "Revised Bloom's taxonomy (Anderson, Krathwohl et al. 2001), as summarised by Krathwohl 2002"
+    citation: "Krathwohl, D. R. (2002). A revision of Bloom's taxonomy: An overview. Theory Into Practice, 41(4), 212-218. doi:10.1207/s15430421tip4104_2. The 2001 book (Anderson & Krathwohl, Eds.) was not opened"
+    url: "https://www.psychology.mcmaster.ca/bennett/psy720/readings/m1/m1r1.pdf"
+    opened: true
+  - id: gagne
+    name: "Gagne's events of instruction (Gagne, Briggs and Wager, chapter 10)"
+    citation: "Gagne, R. M., Briggs, L. J., & Wager, W. W. (1992). Principles of Instructional Design, 4th ed., ch. 10 'The Events of Instruction', pp. 189-199. Harcourt Brace Jovanovich. Internet Archive scan (id principlesofinst00gagn); text layer read"
+    url: "https://dl.icdst.org/pdfs/files4/8d55dbe7357a55dbed3fb770a787270b.pdf"
+    opened: true
+  - id: merrill
+    name: "Merrill's first principles of instruction"
+    citation: "Merrill, M. D. (2002). First principles of instruction. Educational Technology Research and Development, 50(3), 43-59. doi:10.1007/BF02505024; with Merrill, M. D. (2007). A task-centered instructional strategy. Journal of Research on Technology in Education, 40(1), 5-22"
+    url: "https://mdavidmerrill.files.wordpress.com/2019/04/firstprinciplesbymerrill.pdf"
+    opened: true
+  - id: collins
+    name: "Cognitive apprenticeship (Collins, Brown and Holum)"
+    citation: "Collins, A., Brown, J. S., & Holum, A. (1991). Cognitive apprenticeship: Making thinking visible. American Educator, 15(3), 6-11, 38-46"
+    url: "https://www.aft.org/ae/winter1991/collins_brown_holum"
+    opened: true
+  - id: wbr1976
+    name: "Wood, Bruner and Ross on the scaffolding functions of tutoring"
+    citation: "Wood, D., Bruner, J. S., & Ross, G. (1976). The role of tutoring in problem solving. Journal of Child Psychology and Psychiatry, 17(2), 89-100. doi:10.1111/j.1469-7610.1976.tb00381.x. Read from a scanned copy with OCR because the publisher page blocks automated access"
+    url: "https://doi.org/10.1111/j.1469-7610.1976.tb00381.x"
+    opened: true
+  - id: olney2014
+    name: "Olney's critical analysis of scaffolding (summarising Wood's contingency work and Puntambekar and Hubscher)"
+    citation: "Olney, A. M. (2014). Scaffolding made visible. In R. Sottilare, A. Graesser, X. Hu, & B. Goldberg (Eds.), Design Recommendations for Intelligent Tutoring Systems, Vol. 2, ch. 26, pp. 327-340. U.S. Army Research Laboratory. Wood (2003) and Puntambekar and Hubscher (2005) were not opened"
+    url: "https://files.eric.ed.gov/fulltext/ED586984.pdf"
+    opened: true
+  - id: 4cid
+    name: "Four-Component Instructional Design model (4C/ID), van Merrienboer"
+    citation: "van Merrienboer, J. J. G. (2019). The Four-Component Instructional Design Model: An overview of its main design principles. Maastricht University; and the model's site 4cid.org/about. The 2002 Blueprints article (van Merrienboer, Clark, & de Croock, ETR&D 50(2), 39-61) was not opened"
+    url: "https://www.4cid.org/wp-content/uploads/2021/04/vanmerrienboer-4cid-overview-of-main-design-principles-2021.pdf"
+    opened: true
+  - id: mayer-moreno2003
+    name: "Mayer and Moreno, nine ways to reduce cognitive load in multimedia learning"
+    citation: "Mayer, R. E., & Moreno, R. (2003). Nine ways to reduce cognitive load in multimedia learning. Educational Psychologist, 38(1), 43-52"
+    url: "https://faculty.washington.edu/farkas/TC510-Fall2011/MayerMoreno9WaysToReduceCognitiveLoad.pdf"
+    opened: true
+  - id: bloom1968
+    name: "Bloom's Learning for Mastery (1968)"
+    citation: "Bloom, B. S. (1968). Learning for mastery. Evaluation Comment (UCLA Center for the Study of Evaluation of Instructional Programs), 1(2). ERIC ED053419. Read from the Internet Archive OCR text of the ERIC copy"
+    url: "https://archive.org/stream/ed-053419/ED053419_djvu.txt"
+    opened: true
+  - id: guskey-mastery
+    name: "Guskey's accounts of mastery learning (secondary)"
+    citation: "Guskey, T. R. (2007). Closing achievement gaps: Revisiting Benjamin S. Bloom's 'Learning for Mastery'. Journal of Advanced Academics, 19(1), 8-31 (ERIC EJ786608); Guskey, T. R. (2010). Lessons of mastery learning. Educational Leadership, 68(2), 52-57"
+    url: "https://files.eric.ed.gov/fulltext/EJ786608.pdf"
+    opened: true
+  - id: udl3
+    name: "CAST UDL Guidelines 3.0 (released July 2024)"
+    citation: "CAST (2024). Universal Design for Learning Guidelines version 3.0. https://udlguidelines.cast.org. Pages read: home, About the Guidelines 3.0 Update, Research Evidence, and considerations 1.1, 1.2, 5.1, 5.2, 5.3, 6.1, 6.4, 7.1, 8.2"
+    url: "https://udlguidelines.cast.org/"
+    opened: true
+  - id: tomlinson-di
+    name: "Tomlinson on differentiated instruction"
+    citation: "Tomlinson, C. A. (2000). Differentiation of instruction in the elementary grades. ERIC Digest ED443572; and the ASCD reading 'Key elements of differentiated instruction' (Differentiated Instruction: An Introduction, module 4), which cites Tomlinson & Imbeau (2010) and Strickland (2007)"
+    url: "https://files.eric.ed.gov/fulltext/ED443572.pdf"
+    opened: true
+  - id: evidence-belland2017
+    name: "Evidence only: computer-based scaffolding in STEM meta-analysis (Belland et al.; abstract read only)"
+    citation: "Belland, B. R., Walker, A. E., Kim, N. J., & Lefler, M. (2017). Synthesizing results from empirical research on computer-based scaffolding in STEM education: A meta-analysis. Review of Educational Research, 87(2), 309-344. doi:10.3102/0034654316670999"
+    url: "https://pubmed.ncbi.nlm.nih.gov/28344365"
+    opened: true
+  - id: evidence-rey2019
+    name: "Evidence only: segmenting effect meta-analysis (Rey et al.; abstract read only, paywalled)"
+    citation: "Rey, G. D., Beege, M., Nebel, S., Wirzberger, M., Schmitt, T. H., & Schneider, S. (2019). A meta-analysis of the segmenting effect. Educational Psychology Review, 31, 389-419. doi:10.1007/s10648-018-9456-4"
+    url: "https://link.springer.com/article/10.1007/s10648-018-9456-4"
+    opened: true
+  - id: evidence-sundararajan2020
+    name: "Evidence only: seductive details meta-analysis (Sundararajan and Adesope; ERIC abstract read only)"
+    citation: "Sundararajan, N., & Adesope, O. (2020). Keep it coherent: A meta-analysis of the seductive details effect. Educational Psychology Review, 32(3), 707-734. doi:10.1007/s10648-020-09522-4"
+    url: "https://eric.ed.gov/?id=EJ1263249"
+    opened: true
+  - id: evidence-boysen2024
+    name: "Evidence only: critical analysis of the research cited for CAST's UDL guidelines (Boysen; abstract read only, restricted access)"
+    citation: "Boysen, G. A. (2024). A critical analysis of the research evidence behind CAST's universal design for learning guidelines. Policy Futures in Education, 22(7), 1219-1238. doi:10.1177/14782103241255428"
+    url: "https://journals.sagepub.com/doi/10.1177/14782103241255428"
+    opened: true
+  - id: evidence-almeqdad2023
+    name: "Evidence only: UDL systematic review and meta-analysis of 13 studies (Almeqdad et al.; first half of the full text read)"
+    citation: "Almeqdad, Q. I., Alodat, A. M., Alquraan, M. F., Mohaidat, M. A., & Al-Makhzoomy, A. K. (2023). The effectiveness of universal design for learning: A systematic review of the literature and meta-analysis. Cogent Education, 10(1). doi:10.1080/2331186X.2023.2218191"
+    url: "https://www.tandfonline.com/doi/full/10.1080/2331186X.2023.2218191"
+    opened: true
+  - id: evidence-pashler2008
+    name: "Evidence only: learning-styles review (Pashler et al.; abstract read only)"
+    citation: "Pashler, H., McDaniel, M., Rohrer, D., & Bjork, R. (2008). Learning styles: Concepts and evidence. Psychological Science in the Public Interest, 9(3), 105-119. doi:10.1111/j.1539-6053.2009.01038.x"
+    url: "https://pubmed.ncbi.nlm.nih.gov/26162104"
+    opened: true
+terms:
+  - id: backward-design-order
+    name: Backward design order (results, then evidence, then learning plan)
+    framework: ubd
+    definition: "A unit is planned in three ordered stages: first the desired results, then the assessment evidence that would show them, and only then the activities and instruction."
+    ui_signature: "A planner, template or AI lesson generator whose fields run in order: goals or standards and what learners should understand, then 'how will we know' (assessment, rubric), then the activity list; assessment is specified before activities; a closing check that activities and assessment match the goals."
+    not_this: "A planner that lists activities first and attaches a standards code afterwards (activity-oriented planning), or one that only prints objectives at the top. Constructive-alignment is the nearest sibling: it checks that outcomes, activities and assessment match, while this term is about the order in which the designer decides things. Tell apart: in what order does the tool ask for goals, evidence and activities?"
+    evidence_note: "The white paper says the framework draws on cognitive-psychology research and student-achievement studies but states no effect sizes, so in the sources opened it reads as a planning heuristic whose effect on learning is not shown."
+    source_url: "https://files.ascd.org/staticfiles/ascd/pdf/siteASCD/publications/UbD_WhitePaper0312.pdf"
+    source_checked: primary
+    verified: true
+  - id: performance-task
+    name: Performance task (authentic assessment of understanding and transfer)
+    framework: ubd
+    definition: "An assessment in which learners apply what they learned to a new, authentic situation to show understanding and transfer, normally as a culminating unit task rather than a daily exercise."
+    ui_signature: "An end-of-unit project, case, simulation or scenario with a stated audience, product and scoring rubric; learners build an artifact or explanation (report, model, pitch, demonstration) instead of selecting answers; it sits apart from the practice items and is introduced as the unit's target."
+    not_this: "A practice quiz or end-of-lesson multiple-choice check, or a word problem with one correct answer and no authentic situation. Whole-task-first is the nearest sibling: that is a task used to teach, this is a task used as assessment evidence. Tell apart: is the situation new, is the response built by the learner, and is it scored against stated criteria?"
+    evidence_note: "The white paper recommends performance tasks alongside other evidence and says daily lessons should build toward them, but the text opened reports no outcome data for them."
+    source_url: "https://files.ascd.org/staticfiles/ascd/pdf/siteASCD/publications/UbD_WhitePaper0312.pdf"
+    source_checked: primary
+    verified: true
+  - id: constructive-alignment
+    name: Constructive alignment (outcome verb, activity and assessment match)
+    framework: biggs-ca
+    definition: "Intended outcomes are written with a verb of what learners must do; learning activities make learners do that verb; assessment tasks judge that same verb against stated criteria."
+    ui_signature: "An outcomes-to-activities-to-assessment map or matrix in which every learning activity and every assessment item names the outcome it serves; outcome statements start with an action verb (solve, design, explain) and the unit task demands that same verb rather than recall; a coverage view that flags outcomes with no assessment."
+    not_this: "A standards code tagged onto an item with no check that the item demands the verb the outcome names. UbD's backward-design-order is about planning order, and its Stage 1-2-3 alignment is the same coherence idea in other words; revised-bloom-classification only labels the level of a verb. Tell apart: does the assessment make the learner do what the outcome says?"
+    evidence_note: "Biggs's own review says the supporting studies are mostly users' judgments plus a few small or comparison studies, and that larger controlled studies are still needed."
+    source_url: "https://herdsa.org.au/system/files/HERDSARHE2014v01p05_0.pdf"
+    source_checked: primary
+    verified: true
+  - id: criterion-referenced-rubric
+    name: Criterion-referenced rubric (public criteria, whole-performance judgment)
+    framework: biggs-ca
+    definition: "The whole performance is judged against rubrics set and shared before the task, not by summing marks for parts and not by ranking learners against each other."
+    ui_signature: "A rubric shown to learners before they start (criteria in rows, described performance levels in columns) and quoted in feedback; results shown as levels met against criteria rather than a percentile or class rank; a rubric editor in the assignment builder that the teacher can adjust."
+    not_this: "A bare numeric score, an AI-generated grade with no visible criteria, a leaderboard or curve, or an item-by-item marks tally (Biggs allows analytic marks only as formative feedback). A rubric revealed only after marking is not predetermined and public. Tell apart: could the learner read the criteria before doing the work?"
+    evidence_note: "Biggs cites Cohen (1987) calling criterion-referenced assessment a 'magic bullet' for learning, but his review reports no separate effect size for rubrics and treats them as one part of alignment."
+    source_url: "https://herdsa.org.au/system/files/HERDSARHE2014v01p05_0.pdf"
+    source_checked: primary
+    verified: true
+  - id: revised-bloom-classification
+    name: Revised Bloom classification (cognitive process by knowledge type)
+    framework: krathwohl2002
+    definition: "Objectives, activities or items are classified by the cognitive process they demand (remember to create) and by knowledge type (factual, conceptual, procedural, metacognitive)."
+    ui_signature: "A level label, filter or dropdown on objectives, questions or generated activities ('Remember', 'Analyze', 'Create'); a quiz or lesson generator with a Bloom's-level selector; a coverage chart of items per level; action verbs in objectives mapped to levels; sometimes a second axis for fact, concept, procedure or thinking about thinking."
+    not_this: "A difficulty rating (easy, medium, hard), a grade level or a points value, none of which names a cognitive process. Other level schemes, for example depth-of-knowledge labels, are different frameworks not covered here, and UbD's six facets of understanding were, per its authors, never a hierarchy. Tell apart: does the label name what the learner does with the knowledge, as a process verb?"
+    evidence_note: "Krathwohl presents the revision as a classification scheme whose six process categories are less strictly cumulative than in the original, and points to a chapter of the 2001 book (not opened) for empirical support; a higher label does not by itself show that an item teaches more."
+    source_url: "https://www.psychology.mcmaster.ca/bennett/psy720/readings/m1/m1r1.pdf"
+    source_checked: primary
+    verified: true
+  - id: gain-attention
+    name: Gaining attention (lesson opener)
+    framework: gagne
+    definition: "A lesson opens with an event meant to capture attention, such as a change of stimulus, a question tied to learners' interests, or an unexpected demonstration."
+    ui_signature: "The first seconds or screen of a lesson: a surprising question, a short teaser clip or animation, a puzzle or 'did you know' prompt that appears before the objective and the content; a visual or sound change used to draw the eye; a question phrased around a learner interest."
+    not_this: "Engagement devices that run through the whole product (points, badges, streaks, mascots) and product-marketing or onboarding hooks. A content-relevant opener that asks learners to recall what they know is activation-of-prior-knowledge. Merrill cautions that motivational themes unrelated to the content can interfere with learning. Tell apart: is it a one-off opener tied to this lesson's topic that stops once the lesson starts?"
+    evidence_note: "Gagne, Briggs and Wager present it as practical advice tied to an information-processing account (reception of stimuli), and the section opened gives no experimental effect sizes for attention-gaining openers."
+    source_url: "https://dl.icdst.org/pdfs/files4/8d55dbe7357a55dbed3fb770a787270b.pdf"
+    source_checked: primary
+    verified: true
+  - id: inform-learner-of-objective
+    name: Informing the learner of the objective
+    framework: gagne
+    definition: "Before instruction, learners are told, in words they can follow, what performance will show that they have learned, so they know how they will know."
+    ui_signature: "A learner-facing 'Learning goal', 'I can...' or success-criteria line at the start of a lesson or task, written in plain language rather than as a standards code; a checklist of what the finished performance must show; the teacher-side field that feeds it."
+    not_this: "A teacher-only standards tag, or an adult-phrased objective the learner cannot read (Gagne et al. say to translate objectives into words learners understand). Whole-task-first is a rival opener: it shows the finished task instead of stating an abstract objective. Tell apart: does the learner see, before starting, what they will be asked to do?"
+    evidence_note: "Gagne, Briggs and Wager justify it by theory and note that no one has seen objectives stop learners pursuing other goals, while Merrill argues stated objectives are abstractions learners often grasp only after instruction, so the frameworks disagree and neither reports effect sizes in the passages opened."
+    source_url: "https://dl.icdst.org/pdfs/files4/8d55dbe7357a55dbed3fb770a787270b.pdf"
+    source_checked: primary
+    verified: true
+  - id: activation-of-prior-knowledge
+    name: Activation of prior knowledge and structure
+    framework: merrill
+    definition: "Instruction first has learners recall or receive relevant experience and a structure for organizing the new material, so new knowledge has something to attach to."
+    ui_signature: "A warm-up before new content that asks learners to recall, describe or predict from what they already know; a short experience or simulation supplied first when background is thin; an advance organizer, concept map or outline shown at the start; a 'what do you already know about...' prompt."
+    not_this: "An information-oriented pretest on material the learner does not feel they know, or plain fact recall (Merrill says neither activates experience well); an off-topic motivational theme, which Merrill says can activate the wrong mental model. Gagne's stimulating-recall event is the nearest sibling and is narrower, covering prerequisite capabilities only. Tell apart: does the opener connect to what the learner already has, in a form the new material will use?"
+    evidence_note: "Merrill states that the 2002 paper makes no attempt to find empirical support and assumes principles found across several design theories are valid, citing Andre (1997, not opened) for schema-activation and advance-organizer research."
+    source_url: "https://mdavidmerrill.files.wordpress.com/2019/04/firstprinciplesbymerrill.pdf"
+    source_checked: primary
+    verified: true
+  - id: whole-task-first
+    name: Whole task first (problem-centered rather than topic-centered)
+    framework: merrill
+    definition: "Learners meet the complete, realistic task early, shown what they will be able to do, instead of studying isolated topics and operations for later use."
+    ui_signature: "A lesson or course that opens with a finished example of the end task (a solved case, product demo, scenario brief) and is organized around cases, projects or missions rather than a topic list; the first screen shows what the learner will produce; practice happens inside the case."
+    not_this: "A topic-by-topic module sequence that ends with a project (topic-centered instruction, which Merrill contrasts with this). A real-world theme painted onto drill items is not whole-task: Merrill's test is whether learners work at the problem and task level or only on operations. Collins's global-before-local and 4C/ID's whole-task sequencing are the same idea in other vocabularies."
+    evidence_note: "Merrill treats it as a principle shared across theories rather than a tested one; his 2007 paper cites reviews finding minimal guidance often ineffective, calls the data from courses built this way anecdotal, and points to controlled studies it does not detail."
+    source_url: "https://mdavidmerrill.files.wordpress.com/2019/04/firstprinciplesbymerrill.pdf"
+    source_checked: primary
+    verified: true
+  - id: task-progression
+    name: Task progression (simple to complex whole tasks)
+    framework: merrill
+    definition: "Complete tasks are sequenced from simplest to more complex, adding few new components at a time, with varied examples compared with one another."
+    ui_signature: "Levels, missions or 'task classes' labelled by complexity (level 1 simplest case up to the hardest), each reusing the same task type with more components or fewer simplifying conditions; examples that vary in surface features; 'compare with the last problem' prompts; unlock order shown to the learner."
+    not_this: "A difficulty ramp inside a drill set (same operation, harder numbers), which orders practice items rather than whole tasks; a pass-fail gate on unit scores (learning-science lens: mastery-learning); item-difficulty adaptation chosen by a model (see task-selection-control). Tell apart: does each step up change the whole task's complexity while keeping the task type?"
+    evidence_note: "Merrill attributes problem progression to elaboration theory, 4C/ID, scaffolding and understanding-performance models without reporting experiments, and the 4C/ID overview describes simple-to-complex levels with varied tasks as model principles, with no effect sizes in either source."
+    source_url: "https://mdavidmerrill.files.wordpress.com/2019/04/firstprinciplesbymerrill.pdf"
+    source_checked: primary
+    verified: true
+  - id: demonstration-matched-to-content-type
+    name: Demonstration matched to content type
+    framework: merrill
+    definition: "What learners are shown fits what is taught: examples and non-examples for concepts, performed demonstrations for procedures, visualizations for processes, modeling for behavior."
+    ui_signature: "A concept lesson showing labelled examples and non-examples side by side; a procedure lesson with a performed or step-animated walkthrough; a process lesson with an animation or diagram that changes as conditions change; a behavior lesson with a modelled performance; the show-me format differs by type of content."
+    not_this: "Telling alone (definitions and text blocks followed by recall questions, which Merrill calls tell-and-ask) or one video format used for every kind of content; expert-modeling-thinking-visible, which exposes strategy and reasoning rather than fitting the display to the content type; decorative illustrations (see weeding-extraneous-material). Tell apart: does the form of the demonstration fit the type of thing being taught?"
+    evidence_note: "Merrill says the consistency check should come first and cites his 1994 book (not opened) for research that examples beat bare information, but the 2002 paper itself reports no new data."
+    source_url: "https://mdavidmerrill.files.wordpress.com/2019/04/firstprinciplesbymerrill.pdf"
+    source_checked: primary
+    verified: true
+  - id: practice-matched-to-goal
+    name: Practice matched to the learning goal
+    framework: merrill
+    definition: "Practice and test items demand the same kind of performance as the objective: recall, locating parts, classifying new examples, doing the procedure, or predicting a consequence."
+    ui_signature: "Practice screens whose task type follows the objective: sorting or classifying new examples for a concept, doing the steps for a procedure, 'what would happen if...' prediction for a process, finding the fault for an unexpected result; practice that uses cases not shown in the lesson; practice and the final check built the same way."
+    not_this: "Multiple-choice 'remember what you were told' questions attached to a how-to or analysis objective, which Merrill says do little to promote learning. Constructive-alignment is the nearest sibling and works across the whole course, while this term is at the level of the practice item; retrieval practice as a memory mechanism is in the learning-science lens. Tell apart: could a learner pass the practice by recalling text alone while the objective asks for doing?"
+    evidence_note: "Merrill cites his 1994 book (not opened) for research that adding practice to information and examples raises learning, and notes that most design theories require application, but the paper presents no new data."
+    source_url: "https://mdavidmerrill.files.wordpress.com/2019/04/firstprinciplesbymerrill.pdf"
+    source_checked: primary
+    verified: true
+  - id: expert-modeling-thinking-visible
+    name: Expert modeling that makes thinking visible
+    framework: collins
+    definition: "An expert performs a task while saying aloud the strategies and decisions behind it, including false starts, so learners can build a model of the thinking before attempting it."
+    ui_signature: "A narrated solution where the expert voices the reasoning ('I'll try a simple case first... that did not work, so...'); a think-aloud video; an AI tutor that explains how it chose an approach and shows a dead end; a worked example annotated with strategy as well as steps; a short recap that highlights the key decisions afterwards."
+    not_this: "A step-by-step worked solution with no reasoning (steps without strategy), or a polished lecture of a finished proof that hides the search. Demonstration-matched-to-content-type is about display format, and the learning-science lens's explicit-instruction (model, think aloud, guided practice) is the nearest relative; this term is specifically about exposing strategy and false starts. Tell apart: can the learner see why each move was chosen, including abandoned ones?"
+    evidence_note: "Collins, Brown and Holum describe three exemplar programmes (reciprocal teaching, a writing programme, mathematical problem solving) and report gains from pilot studies in reading, but the article is a design framework rather than a meta-analysis and says the model does not suit rote tasks."
+    source_url: "https://www.aft.org/ae/winter1991/collins_brown_holum"
+    source_checked: primary
+    verified: true
+  - id: scaffold-fading-control
+    name: Scaffold fading (support withdrawn on a plan, with a stated trigger)
+    framework: collins
+    definition: "Support given at first is withdrawn step by step until learners perform unaided; the design choice is what triggers withdrawal (task order, performance rule, teacher or learner)."
+    ui_signature: "Support that is present early and absent later: hints or cue cards available at first then removed, a fully worked example followed by a partly completed one and then an empty task, prompts that disappear as the learner succeeds; a visible rule or setting showing who removes the support (system rule, teacher toggle, learner choice)."
+    not_this: "Permanent or blanket support shown to every learner at all times, which Puntambekar and Hubscher (as summarised by Olney) contrast with scaffolding that fades; support withdrawn all at once at a deadline. Contingent-help is the sibling about tuning support to the learner now; the learning-science lens has faded-worked-examples and expertise-reversal-effect as mechanism-level relatives. Tell apart: does the amount of support go down as the learner shows competence?"
+    evidence_note: "Belland et al.'s meta-analysis of 144 computer-based scaffolding studies in STEM found an overall effect of g = 0.46 but no difference by whether scaffolding was faded or added, so fading itself is not shown to be what produces the benefit in that synthesis (abstract read)."
+    source_url: "https://www.aft.org/ae/winter1991/collins_brown_holum"
+    source_checked: primary
+    verified: true
+  - id: reduce-degrees-of-freedom
+    name: Reducing degrees of freedom (task simplification by the tutor or system)
+    framework: wbr1976
+    definition: "The tutor simplifies the task by reducing the number of constituent acts the learner must perform, filling in the rest so the learner perfects the parts they can manage."
+    ui_signature: "A multi-step problem shown with some steps pre-completed or locked ('we set it up, you do the last step'); a task split into sub-goals where the system handles some; constrained responses (templates, sentence starters, limited options) in place of an open box; the share handled by the system visible on screen."
+    not_this: "Making the question shorter or easier, which changes the goal; a hint offered after a failed attempt (learning-science lens: hint-ladder); a full solution shown first (a worked example, which is demonstration in Wood et al.). Completion problems belong here only when the learner still works toward the whole goal. Tell apart: does the system carry part of the work while the learner pursues the full task?"
+    evidence_note: "Wood, Bruner and Ross observed 30 children aged 3 to 5 building a block pyramid with a tutor and derived the six tutor functions from those sessions, so this is a descriptive theory of tutoring rather than a tested intervention."
+    source_url: "https://doi.org/10.1111/j.1469-7610.1976.tb00381.x"
+    source_checked: primary
+    verified: true
+  - id: mark-critical-features
+    name: Marking critical features (pointing out what matters and where the attempt differs)
+    framework: wbr1976
+    definition: "Relevant features of the task are accentuated, and the gap between what the learner produced and a correct production is pointed out and interpreted for the learner."
+    ui_signature: "Highlighting, arrows, bold key terms or colour coding on the part of an explanation or diagram that matters; error feedback that points to the step or element where the learner's answer diverges ('check line 3'); outline headings and a progress map in a lesson; leading questions that direct attention ('what do you notice about the units?')."
+    not_this: "Giving the corrected answer (demonstration); a generic right or wrong mark with no location or interpretation; decorative emphasis with no instructional target (see weeding-extraneous-material); learner-made highlighting of study text (learning-science lens: rereading-and-highlighting). Mayer and Moreno's signaling is the same move applied to multimedia lessons. Tell apart: does the mark tell the learner where to look or where they diverged?"
+    evidence_note: "Mayer and Moreno report a single signaling experiment on a narrated animation (effect size 0.74 on transfer, more research needed), and the Wood et al. function comes from a descriptive tutoring study with no intervention test."
+    source_url: "https://doi.org/10.1111/j.1469-7610.1976.tb00381.x"
+    source_checked: primary
+    verified: true
+  - id: contingent-help
+    name: Contingent help (support tuned to the learner's current state)
+    framework: olney2014
+    definition: "Help is tuned to the learner's current state along three choices: how specific it is, what part of the task it targets, and whether and when it is offered."
+    ui_signature: "Help that differs by learner: hints that get more specific after repeated errors; help given on request in one product and triggered by a delay or error pattern in another; the next problem chosen from the learner's error pattern; a learner model, visible on screen or to the teacher, that drives what the system does; the contrast case is identical tips for everyone."
+    not_this: "Blanket support: the same tool, tip or scaffold shown to every learner at every moment (Puntambekar and Hubscher, as summarised by Olney). A hint ladder (learning-science lens) is one implementation but can ignore the learner's state, and plain item-difficulty adaptation changes the task, not the help. Tell apart: would a different learner, or the same learner later, get different help?"
+    evidence_note: "Olney's summary of two tutoring programs built on Wood's contingency ideas reports that adding domain contingency equalised help seeking across ability levels, and Belland et al.'s meta-analysis of 144 scaffolding studies (g = 0.46) found no difference by whether support changed over time, so the benefit of calibration itself is argued rather than isolated in the sources opened."
+    source_url: "https://files.eric.ed.gov/fulltext/ED586984.pdf"
+    source_checked: secondary
+    verified: true
+  - id: procedural-information-just-in-time
+    name: Just-in-time procedural information
+    framework: 4cid
+    definition: "Step-by-step instructions for routine parts of a task appear the first time they are needed, then fade over later tasks as the routine is learned."
+    ui_signature: "Contextual how-to cards, tooltips or coach marks shown at the step being performed (a software walkthrough, a formula reminder beside the input), absent or collapsed on later tasks; a 'show steps' panel that defaults open early and closed later; an immediate message naming the error, its cause and how to recover."
+    not_this: "A help centre or manual the learner must search; a hint triggered after failure on a non-routine problem; 4C/ID's supportive information (the 'theory': mental models and problem-solving approaches, available throughout). The learning-science lens's step-based-tutoring is feedback on steps already taken, while this is instruction shown before or at the step. Tell apart: is the how-to shown when the routine step is first performed, and does it fade on later tasks?"
+    evidence_note: "The 4C/ID overview calls its design principles evidence-informed and cites supporting studies by author and year, but it reports no effect sizes, and the original 2002 article was not opened."
+    source_url: "https://www.4cid.org/wp-content/uploads/2021/04/vanmerrienboer-4cid-overview-of-main-design-principles-2021.pdf"
+    source_checked: primary
+    verified: true
+  - id: part-task-practice
+    name: Part-task practice (drill of a routine after it appears in a whole task)
+    framework: 4cid
+    definition: "Repetitive practice of a routine sub-skill, added only when very high automaticity is needed and after the learner has met it inside a whole task."
+    ui_signature: "Drill or fluency exercises (times tables, scales, vocabulary flashcards, speed rounds) offered alongside and after project or case tasks; practice that moves from accuracy to speed to doing the routine while handling another task; drills mixed in with whole-task work rather than set as a separate prerequisite course."
+    not_this: "A prerequisite drill sequence that must be finished before any realistic task (the topic-centered pattern 4C/ID moves away from); retrieval or spacing schedules, which are mechanisms in the learning-science lens (practice-testing, distributed-practice), and its fluency-building-practice is the nearest sibling. Tell apart: is the drill tied to a routine the learner has already met in a whole task, and is it optional?"
+    evidence_note: "The 4C/ID overview ties part-task practice to strengthening rules through repetition and treats it as optional, and it states no effect sizes for it."
+    source_url: "https://www.4cid.org/wp-content/uploads/2021/04/vanmerrienboer-4cid-overview-of-main-design-principles-2021.pdf"
+    source_checked: primary
+    verified: true
+  - id: task-selection-control
+    name: Task selection control (system, teacher or learner picks the next task)
+    framework: 4cid
+    definition: "Who picks the next task is a design choice: assessment results set task level and support, or learners choose with advice, with control shifting from teacher to learner over time."
+    ui_signature: "A learning-path screen where the system recommends the next task from earlier results and the learner or teacher can accept or override it; a task menu the learner browses with advice shown; teacher settings for 'assign next' versus 'student picks'; a path that starts teacher-assigned and later opens choice."
+    not_this: "Free navigation with no advice, a single fixed sequence for everyone, or a placement test that sets a start point once. Choice-and-autonomy is the sibling about choices inside a task (tools, topics, formats), though UDL 7.1 also lists sequence or timing among them. Tell apart: is the next task selected by assessment results, by the learner with advice, or by neither?"
+    evidence_note: "The 4C/ID overview presents individualized trajectories and self-directed task selection as design principles and cites studies by author and year (Salden, Paas and van Merrienboer 2006; van Merrienboer and Sluijsmans 2009, not opened) without effect sizes."
+    source_url: "https://www.4cid.org/wp-content/uploads/2021/04/vanmerrienboer-4cid-overview-of-main-design-principles-2021.pdf"
+    source_checked: primary
+    verified: true
+  - id: segmenting
+    name: Segmenting (learner-paced chunks)
+    framework: mayer-moreno2003
+    definition: "A continuous explanation is broken into short chunks with a pause between them, ideally letting the learner move on, so each chunk can be processed before the next arrives."
+    ui_signature: "A video or animation split into short clips or steps with a Continue or Next button; lesson cards that reveal one chunk at a time; a narrated animation that stops every sentence or two until the learner clicks; chapter markers with pauses."
+    not_this: "Many pages made for navigation or ad reasons with no pause for processing, auto-advancing slides, or 'microlearning' defined only by length; the one-to-two-week unit in mastery learning is a different grain, and pretraining (learning component names first) is a separate Mayer method. Tell apart: does the learner control the pace between small coherent chunks?"
+    evidence_note: "Mayer and Moreno report one learner-paced segmenting study (effect size 1.36 on transfer), and a 2019 meta-analysis of 56 investigations found small to medium effects on retention and transfer with larger retention gains for learners with high prior knowledge (abstract read)."
+    source_url: "https://faculty.washington.edu/farkas/TC510-Fall2011/MayerMoreno9WaysToReduceCognitiveLoad.pdf"
+    source_checked: primary
+    verified: true
+  - id: weeding-extraneous-material
+    name: Weeding extraneous material (coherence)
+    framework: mayer-moreno2003
+    definition: "Interesting but unnecessary material, such as background music, decorative clips or tangential facts, is cut so the lesson stays concise and coherent."
+    ui_signature: "A lesson page or animation with only goal-relevant visuals and narration, with no decorative animation, background music, side anecdotes or mascot chatter; the contrast case to flag is embellishment inside an explanation, such as background music, irrelevant fun-fact pop-ups or unrelated video clips."
+    not_this: "Cutting needed detail or examples; captions and transcripts, which are alternative formats (see multiple-ways-to-perceive); game mechanics that are the task itself, as opposed to unrelated decoration; keeping a lesson short for its own sake. Merrill's relevant-media corollary is the nearest sibling. Tell apart: if the element were removed, would the learner lose anything the goal requires?"
+    evidence_note: "Mayer and Moreno report five lab studies on narrated animations (median effect size 0.90 on transfer), and a 2020 meta-analysis concluded that interesting but irrelevant seductive details can hinder learning while finding the size of the effect mixed and moderated by design factors (abstract read)."
+    source_url: "https://faculty.washington.edu/farkas/TC510-Fall2011/MayerMoreno9WaysToReduceCognitiveLoad.pdf"
+    source_checked: primary
+    verified: true
+  - id: ungraded-formative-check
+    name: Ungraded formative check with a specific prescription
+    framework: bloom1968
+    definition: "A brief unit-end test diagnoses what is and is not mastered, is marked mastery or not-yet, and carries specific next steps instead of a grade that counts."
+    ui_signature: "A short end-of-unit 'check your understanding' whose result is shown as mastered or not yet per objective; for each missed item a specific next step (named pages, alternative resources, a paired practice set); no points toward the course grade; a teacher view of which items the class missed."
+    not_this: "A graded quiz that averages into the final mark; a bare percentage with no prescription; a leaderboard; silent adaptive rerouting the learner never sees. The learning-science lens's mastery-learning (the full gate, correct and retest cycle) and formative-assessment-loop (using evidence to adapt teaching) are siblings; this term is only about an ungraded check that comes with a prescription. Tell apart: does the result count toward the grade, and does it say what to do next?"
+    evidence_note: "Bloom (1968) says the no-grades advice rests on limited evidence and reports a test-theory course in which A grades rose from about 20 percent to 80 percent across years under his whole strategy, and Guskey (2010) cites meta-analyses of whole mastery programmes, so the sources show package effects rather than the effect of leaving the check ungraded."
+    source_url: "https://archive.org/stream/ed-053419/ED053419_djvu.txt"
+    source_checked: primary
+    verified: true
+  - id: enrichment-for-the-mastered
+    name: Enrichment for learners who have mastered the unit
+    framework: guskey-mastery
+    definition: "Learners who show mastery on a check get extension work that broadens or deepens learning, rather than simply moving ahead or waiting while others do corrective work."
+    ui_signature: "After a passed check: challenge problems, projects or 'go deeper' topics offered, often self-selected, instead of the next unit; a parallel track for learners who need correctives; a teacher setting that decides whether passing unlocks enrichment or acceleration."
+    not_this: "More of the same problems in larger volume (Guskey calls such busywork inappropriate), skipping ahead (acceleration), remedial practice (correctives), or optional bonus content offered to everyone. Tomlinson's differentiated process and product are related but teacher-assigned by readiness or interest. Tell apart: is the extension work triggered by demonstrated mastery and different in kind from the unit's core tasks?"
+    evidence_note: "Guskey's 2007 review quotes Kulik, Kulik and Bangert-Drowns (1990) calling mastery-learning gains impressive, but that is a whole-programme result and neither Guskey paper isolates enrichment."
+    source_url: "https://tguskey.com/wp-content/uploads/Mastery-Learning-3-Lessons-of-Mastery-Learning.pdf"
+    source_checked: secondary
+    verified: true
+  - id: choice-and-autonomy
+    name: Choice and autonomy tied to the learning goal
+    framework: udl3
+    definition: "Authentic choices that fit the learning goal are built in: what to explore, which tools, how to practice or be assessed, or the order and timing of tasks."
+    ui_signature: "A menu or choice board where the learner picks the topic, tool, response format, practice option or order of tasks before or during a task; settings that let teacher and learner co-set goals; teacher controls that open or restrict the choices; options tied to the learning goal rather than to appearance."
+    not_this: "Cosmetic choices unrelated to the goal (avatar, theme, colour), since UDL says choices should align with the goal; style-matching, where the system assigns a format to a diagnosed 'learning style' (Pashler et al. found no adequate evidence base for it); sheer volume of options, since CAST says choice must be optimized because learners differ in how much they want. Task-selection-control is the sibling about which task comes next. Tell apart: does the choice change how the goal is pursued without changing the goal?"
+    evidence_note: "Boysen (2024) examined studies CAST cites for three guidelines and reported that most did not offer learners a choice or measure learning, judging the cited evidence weak (abstract read; he sampled, so the finding does not cover every guideline)."
+    source_url: "https://udlguidelines.cast.org/engagement/interests-identities/choice-autonomy/"
+    source_checked: primary
+    verified: true
+  - id: customizable-display
+    name: Customizable display of information
+    framework: udl3
+    definition: "Digital materials let the learner or teacher adjust how information looks and sounds: text size, fonts, spacing, colors, contrast, speech rate, media speed and layout."
+    ui_signature: "A display or accessibility settings panel that persists per learner (font size, dyslexia-friendly font, line spacing, colours and contrast, dark theme, speech or reading rate, video playback speed, caption styling, layout density) and reaches the lesson content itself; a class-level default a teacher can set."
+    not_this: "Responsive layout for screen sizes, or a settings panel that does not reach the lesson content (UDL notes that digital does not mean accessible); captions, transcripts and text-to-speech, which add another form of the information (see multiple-ways-to-perceive); personalising by a diagnosed learning style. Tell apart: can the learner change how the same information is displayed?"
+    evidence_note: "CAST's research page for 1.1 was not opened, and a 2023 meta-analysis of 13 UDL studies reports a pooled g of 3.56 with I-squared of 99.8 percent and a funnel-plot gap its authors read as publication bias, which covers UDL as a whole rather than this checkpoint."
+    source_url: "https://udlguidelines.cast.org/representation/perception/customize-display/"
+    source_checked: primary
+    verified: true
+  - id: multiple-ways-to-perceive
+    name: Multiple ways to perceive information
+    framework: udl3
+    definition: "Information is available in more than one perceptual form: image descriptions, captions and transcripts for sound, and text-to-speech for text."
+    ui_signature: "Captions and downloadable transcripts on every video; alt text or spoken descriptions for images and graphs; a read-aloud button on text; audio cues paired with visual changes; visual equivalents for sound alerts; a sign-language video option."
+    not_this: "Appearance settings (customizable-display); always-on duplicate text over a narrated animation forced on everyone, which is what Mayer and Moreno's redundancy effect concerns (see the open questions in the sources note); machine speech-to-text with no quality check, which is not an equivalent alternative. Tell apart: is the same information offered in another sensory form as an option?"
+    evidence_note: "Mayer and Moreno found better transfer from narrated animation alone than from narration plus identical on-screen text (median effect size 0.69 across three studies) and better results with narration plus text when no animation is shown, so the sources opened leave open how always-available captions fit; CAST's research page for 1.2 was not opened."
+    source_url: "https://udlguidelines.cast.org/representation/perception/ways-perceive-information/"
+    source_checked: primary
+    verified: true
+  - id: multiple-means-of-expression
+    name: Multiple means of expression and composition
+    framework: udl3
+    definition: "Learners can show what they know through different media and tools, such as text, speech, drawing, video or assistive software, unless a specific medium is the goal."
+    ui_signature: "A response area offering text, voice recording, drawing or diagram, video or file upload for the same task; built-in tools such as speech-to-text, word prediction, a calculator, an outliner or concept-map tool, sentence starters; an AI writing assistant listed as one composition tool; assignment settings for which response modes are allowed."
+    not_this: "A single response format with an accessibility add-on; a choice of formats that changes what is assessed (UDL says to vary media unless a specific medium is critical to the goal); matching format to a diagnosed learning style; Tomlinson's differentiated products, where the teacher sets or negotiates the product by readiness or interest. Tell apart: can learners show the same understanding through different media or tools?"
+    evidence_note: "Boysen (2024) reports that the studies he sampled from CAST's evidence list mostly supported single effective techniques rather than giving learners multiple means to choose from, and judged the cited evidence weak (abstract read; he sampled three guidelines)."
+    source_url: "https://udlguidelines.cast.org/action-expression/expression-communication/multiple-media/"
+    source_checked: primary
+    verified: true
+  - id: optimize-challenge-and-support
+    name: Optimizing challenge and support (options for complexity and scaffolds)
+    framework: udl3
+    definition: "Options vary the complexity or difficulty of the work and the tools and scaffolds available, so each learner meets challenge with needed support while expectations stay high."
+    ui_signature: "Tiered or leveled versions of the same task that the learner or teacher can select; toggles for scaffolds (word bank, glossary, calculator, hints, sentence frames) that can be switched on or off; a difficulty setting; messages that stress process and progress rather than comparison with others."
+    not_this: "Lowering the standard for some learners; automatic difficulty adaptation chosen by the system with no learner or teacher say (see contingent-help and task-selection-control); one fixed scaffold set for all. Tomlinson's readiness differentiation is the nearest sibling but is teacher-assigned. Tell apart: can the learner or teacher choose the level of challenge or support while the goal stays the same?"
+    evidence_note: "CAST's research page for 8.2 was not opened, and the independent reviews opened are critical or very heterogeneous: Boysen (2024) judged the cited evidence weak, and a 2023 meta-analysis of 13 UDL studies reports a pooled g of 3.56 with I-squared of 99.8 percent and a funnel-plot gap its authors read as publication bias."
+    source_url: "https://udlguidelines.cast.org/engagement/effort-persistence/challenge-support/"
+    source_checked: primary
+    verified: true
+  - id: differentiate-content-process-product
+    name: Differentiating content, process, product or environment by readiness, interest or profile
+    framework: tomlinson-di
+    definition: "A teacher varies content access, activities, final products or the learning environment by learner readiness, interest or profile, keeping the essential learning goals the same."
+    ui_signature: "Teacher tools to assign different versions of a task to groups (leveled readers, tiered activities, alternative products), group learners by readiness, and set varied rubrics or deadlines; a 'make this easier or harder' or 'adapt to reading level' generator; flexible-grouping controls; a dashboard that suggests groups."
+    not_this: "System-initiated per-learner adaptation with no teacher decision (contingent-help, task-selection-control); options built in for every learner by design (the UDL terms), which the sources frame differently: UDL designs options in advance, while differentiation is the teacher responding to diagnosed variance; lowering the goal for some learners, since the ASCD reading says goals should nearly always stay the same; learning-style matching. Tell apart: did a teacher choose a variant of content, process or product for a group or learner?"
+    evidence_note: "Tomlinson's digest asserts ample evidence for responding to readiness, interest and learning profile, citing foundational works, but its learning-profile branch conflicts with Pashler et al.'s review finding no adequate evidence base for matching instruction to learning styles, and the ASCD reading itself cautions against learning-style surveys."
+    source_url: "https://files.eric.ed.gov/fulltext/ED443572.pdf"
+    source_checked: primary
+    verified: true
