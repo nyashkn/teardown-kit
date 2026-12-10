@@ -6,6 +6,7 @@ name = kit layers (upper may import lower)
 type = layers
 layers =
     teardown_kit.cli
+    teardown_kit.cross
     teardown_kit.site
     teardown_kit.gates
     teardown_kit.funnel
@@ -18,6 +19,7 @@ name = core never imports providers (providers plug in, core stays swappable)
 type = forbidden
 source_modules =
     teardown_kit.cli
+    teardown_kit.cross
     teardown_kit.runner
     teardown_kit.registry
     teardown_kit.checks

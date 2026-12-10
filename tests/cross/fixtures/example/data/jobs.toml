@@ -1,0 +1,51 @@
+[[job]]
+id = "J1"
+actor = "teacher"
+name = "Mark a class set quickly"
+situation = "A stack of papers arrives after a test."
+outcome = "Marks are ready the same day."
+f = 5
+f_why = "Every batch of papers."
+p = 3
+p_why = "Hours of work, teachers cope."
+r = 3
+r_why = "Core of Acme."
+ev = [
+  {k = "claim", p = "alpha", r = "a-01", n = "works on a basic phone"},
+  {k = "claim", p = "beta", r = "b-01", n = "a score bar"},
+  {k = "decision", p = "alpha", r = "D01", n = "a coloured score pill"},
+]
+
+[[job]]
+id = "J2"
+actor = "teacher"
+name = "Say why a mark was given"
+situation = "A parent asks about a mark."
+outcome = "A reason is one tap away."
+f = 4
+f_why = "Each returned paper."
+p = 4
+p_why = "A disputed mark costs a meeting."
+r = 2
+r_why = "Needed for adoption."
+ev = [
+  {k = "claim", p = "alpha", r = "a-03", n = "reasons are shown"},
+  {k = "review", p = "alpha", r = "play.jsonl#1", n = "a teacher likes the reasons"},
+  {k = "pattern", p = "alpha", r = "P2"},
+]
+
+[[job]]
+id = "J3"
+actor = "head"
+name = "See which classes are scanned"
+situation = "The head wants a term overview."
+outcome = "A register of scanned classes."
+f = 2
+f_why = "Once or twice a term."
+p = 2
+p_why = "Convenience."
+r = 1
+r_why = "A later channel."
+ev = [
+  {k = "claim", p = "beta", r = "b-02", n = "an empty state"},
+]

@@ -1,0 +1,5 @@
+[[item]]
+id = "F01"
+where = "beta/out/replicate/"
+what = "Beta has no patterns.jsonl, only a brief."
+handling = "Its patterns are derived from the brief and marked as such."

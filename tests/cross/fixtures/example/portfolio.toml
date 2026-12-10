@@ -1,0 +1,55 @@
+[portfolio]
+title = "Two teardowns, one backlog"
+deck = "Which decisions have value for Acme, and what neither product offers."
+audience = "for classroom teachers"
+product_name = "Acme"
+version_key = "acme_version"
+notes_key = "acme"
+headline_measure = "offline"
+lenses = "lenses"
+fit_parts = [
+  { key = "offline", label = "Works offline" },
+  { key = "language", label = "Local language" },
+]
+type_notes = [{ field = "acme_low", key = "low_device", label = "Low-device" }]
+
+[[measure]]
+id = "offline"
+pattern = "offline|signal"
+text = "{n} of {total} claims in the two teardowns mention offline use"
+
+[control."job.r_weight.3"]
+label = "Core job weight"
+
+[[subject]]
+key = "alpha"
+name = "Alpha"
+short = "AL"
+path = "alpha"
+
+[[subject.picture]]
+prefix = "corpus/screens-app/"
+origin = "stated"
+[[subject.picture]]
+prefix = "corpus/screens-3p/"
+origin = "tp"
+[[subject.picture]]
+prefix = "corpus/screens/"
+origin = "mockup"
+
+[[subject]]
+key = "beta"
+name = "Beta"
+short = "BE"
+path = "beta"
+
+[subject.derive_patterns]
+briefs = "briefs"
+section = "UX design choices worth copying or avoiding"
+id_prefix = "bd"
+screens = "corpus/screens"
+flows = { flow = "f" }
+
+[[subject.picture]]
+prefix = "corpus/screens/"
+origin = "mockup"
