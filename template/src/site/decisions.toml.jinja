@@ -1,0 +1,26 @@
+# Design decisions: the micro-level choices on the screens. One [[decision]] per element on one picture:
+# `pic` is a picture key; `box` = [x, y, w, h] in percent, or [] when the choice is seen only in UI text; `term` is
+# "<lens file>:<term id>" from teardown-kit/lenses/*.yml, or `term_new` = "Name: one-line definition".
+# `why` is OUR READ unless `why_claims` list claims that state the reason. `stage` is a block id or the off-axis name.
+
+[[decision]]
+id = "D01"
+pic = "PICTURE-KEY"
+box = [40.0, 30.0, 20.0, 10.0]
+title = "What the element is, in one line"
+element = "badge"
+lens = "product-design-edtech"
+actor = "teacher"
+screen = "feedback"
+seen = "screen"
+what = "What it communicates."
+why = "Why it likely works."
+why_claims = []
+claims = ["CLAIM-ID"]
+term = "product-design-edtech:quality-disclosure"
+term_new = ""
+patterns = ["P01"]
+stage = "STAGE-ID"
+handoffs = [1]
+kuze = "How the reader's product would do it."
+note = ""

@@ -1,0 +1,34 @@
+# Collision cards: the design objects on which two stakeholders want different things. Every part rests on a claim or is
+# marked read = true with a read_note; the quote must be verbatim from its claim. Delete this file (and the "collisions"
+# page) when a subject has no collision.
+intro = "{n} cards where two stakeholders pull on one design object"
+
+[[card]]
+id = "example"
+title = "The object both sides want"
+object = "The design object where they meet"
+left_label = "One side"
+right_label = "The other side"
+involved = ["learner", "teacher"]
+pictures = ["PICTURE-KEY"]
+object_claims = ["CLAIM-ID"]
+
+[[card.left]]
+who = "learner"
+text = "What this side wants."
+claims = ["CLAIM-ID"]
+
+[[card.right]]
+who = "teacher"
+text = "What the other side wants."
+claims = ["CLAIM-ID"]
+
+[card.lever]
+text = "What the design does about it."
+claims = ["CLAIM-ID"]
+read = true
+read_note = "Our reading of the lever, not a claim."
+
+[card.quote]
+claim = "CLAIM-ID"
+text = "A verbatim piece of that claim's quote."
