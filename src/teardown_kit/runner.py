@@ -12,8 +12,8 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from teardown_kit import usage
-from teardown_kit.contracts import Manifest
+from teardown_kit import decisions, usage
+from teardown_kit.contracts import Decision, Manifest
 from teardown_kit.registry import DryRun, Provider, get
 
 
@@ -126,4 +126,8 @@ def run_stage(
 
 def verify(directory: Path, model: type[BaseModel]) -> int:
     """Count records that validate; raises pydantic.ValidationError on the first bad one."""
+    if (
+        model is Decision
+    ):  # `site decisions` writes a legacy row layout; load normalises it
+        return len(decisions.load(directory)) if Path(directory).exists() else 0
     return len(read_records(directory, model))

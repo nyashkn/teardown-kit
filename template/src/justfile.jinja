@@ -1,4 +1,4 @@
-# {{ '{{ subject_name }}' }} teardown. The kit's pipeline, one recipe per stage; each stage reads and writes JSONL under
+# {{ subject_name }} teardown. The kit's pipeline, one recipe per stage; each stage reads and writes JSONL under
 # evidence/ and runs alone. `just --list` lists them; `just ci` checks the contracts.
 # Keys: OPENROUTER_API_KEY (Gemini decisions, claim lens, decision proposals), PARALLEL_API_KEY (web-grounded judge),
 # TAVILY_API_KEY (tvly third-party route), YT_DATA_API_KEY (YouTube). Put them in your shell or a secrets wrapper.
@@ -50,6 +50,10 @@ harvest-3p:
 extract:
     {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_extract run extract --provider claude_extract --in evidence/sources --out evidence/claims --shard-by id --workers 4 --param subject_file=subject.yml --param dropped_dir=evidence/claims-dropped
 
+# the same extraction over what harvest-3p wrote; the site reads claims-3p as the third-party origin
+extract-3p:
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_extract run extract --provider claude_extract --in evidence/sources-3p --out evidence/claims-3p --shard-by id --workers 4 --param subject_file=subject.yml --param dropped_dir=evidence/claims-3p-dropped
+
 # fold claims with the same quote
 dedupe:
     {{ '{{ tk }}' }} dedupe --in evidence/claims --out evidence/claims-dedup
@@ -79,19 +83,19 @@ verdicts:
 
 # the vendor's videos: transcripts, claims, stages (list them in evidence/video-seeds by hand)
 video:
-    {{ '{{ tk }}' }} --plugin teardown_kit.providers.youtube run harvest --provider youtube_transcript --in evidence/video-seeds --out evidence/sources-video --workers 1 --param 'bin={{ yt }}' --param corpus_dir=corpus/video
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.youtube run harvest --provider youtube_transcript --in evidence/video-seeds --out evidence/sources-video --workers 1 --param 'bin={{ '{{ yt }}' }}' --param corpus_dir=corpus/video
     {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_extract run extract --provider claude_extract --in evidence/sources-video --out evidence/claims-video --shard-by id --workers 4 --param subject_file=subject.yml
     {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_assign run assign --provider claude_assign --in evidence/claims-video --out evidence/assign-video --param subject_file=subject.yml --param blocks=evidence/blocks --param model=sonnet
 
 # third-party videos (a teacher's recording, a reviewer's walkthrough): separate dirs, origin third_party
 video-3p:
-    {{ '{{ tk }}' }} --plugin teardown_kit.providers.youtube run harvest --provider youtube_transcript --in evidence/video-seeds-3p --out evidence/sources-video-3p --workers 1 --param 'bin={{ yt }}' --param corpus_dir=corpus/video-3p
+    {{ '{{ tk }}' }} --plugin teardown_kit.providers.youtube run harvest --provider youtube_transcript --in evidence/video-seeds-3p --out evidence/sources-video-3p --workers 1 --param 'bin={{ '{{ yt }}' }}' --param corpus_dir=corpus/video-3p
     {{ '{{ tk }}' }} --plugin teardown_kit.providers.claude_extract run extract --provider claude_extract --in evidence/sources-video-3p --out evidence/claims-video-3p --shard-by id --workers 4 --param subject_file=subject.yml
 
 # page screenshots and video frames; `every=6` because scene changes are too sparse on UI recordings
 screens:
     {{ '{{ tk }}' }} run capture --provider screens --in evidence/harvest-in --out evidence/screens-capture --shard-by id --workers 1 --param out_dir=corpus/screens
-    {{ '{{ tk }}' }} run frames --provider video_frames --in evidence/sources-video --out evidence/screens-video --shard-by id --workers 2 --param 'bin={{ yt }}' --param out_dir=corpus/screens --param every=6
+    {{ '{{ tk }}' }} run frames --provider video_frames --in evidence/sources-video --out evidence/screens-video --shard-by id --workers 2 --param 'bin={{ '{{ yt }}' }}' --param out_dir=corpus/screens --param every=6
 
 # fold captures and frames by sha256 (gap records kept apart), then classify image kind, block and text
 merge-screens:
@@ -110,7 +114,7 @@ moments-src:
 
 # cut every video into clips (yt-dlp + ffmpeg); add --param dry_run=true to price it without downloading
 segment:
-    {{ '{{ tk }}' }} run segment --provider video_segments --in evidence/moments-src --out evidence/clips --param 'bin={{ yt }}' --param out_dir=corpus/clips --param keep_video=corpus/video-full --param vendor_only=false
+    {{ '{{ tk }}' }} run segment --provider video_segments --in evidence/moments-src --out evidence/clips --param 'bin={{ '{{ yt }}' }}' --param out_dir=corpus/clips --param keep_video=corpus/video-full --param vendor_only=false
 
 # first pass: one request per clip carries every question of the bank
 moments send="false":

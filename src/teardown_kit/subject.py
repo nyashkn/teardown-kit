@@ -27,6 +27,25 @@ def seeds_from_subject(text: str) -> list[Seed]:
     return out
 
 
+def segments(meta: dict, params: dict) -> list[str]:
+    """Segment names from `--param segments=a,b`, else subject.yml, where an entry is a name or a mapping."""
+    given = params.get("segments")
+    if isinstance(given, str):
+        return given.split(",")
+    return [
+        str(
+            s.get("id")
+            or s.get("key")
+            or s.get("slug")
+            or s.get("name")
+            or next(iter(s))
+        )
+        if isinstance(s, dict)
+        else str(s)
+        for s in meta.get("segments") or []
+    ]
+
+
 def _part(url: str) -> str:
     """The path and query of a URL: the host is not what a page-type rule matches."""
     u = urlparse(url)

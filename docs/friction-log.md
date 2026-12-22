@@ -58,3 +58,9 @@ Each line was a subject's workaround that is now kit behaviour, with a test that
 - **macOS `sips` thumbnails** (SchoolAI): the site build's image step; owned by the site package.
 - **Two agents on one `/tmp/mob` overwrote each other** (Smart Paper): a run rule, now in `docs/process.md`.
 - **`agent-browser screenshot --full` stitched long pages wrongly** (SchoolAI): a tool limit; scroll then viewport shots.
+
+## Workarounds from the 2026-12-22 subject runs, fixed at the root
+
+| Date | Who | What happened | Where it lives now | Test |
+|---|---|---|---|---|
+| 2026-12-22 | KitFix | `verify --model Decision` rejected the rows `site decisions` writes (string `lens`) and read `patterns.jsonl` as decisions; `just` variables rendered empty under copier (`bin=`); `site build` could not size GIF or WebP; `segments` given as mappings raised `TypeError`; no recipe extracted `sources-3p`; `discover` had no input | `runner.verify` reads decisions through `decisions.load` (skips patterns); template justfile escapes; `site/base.img_size`; `subject.segments`; `extract-3p` recipe; `seeds` writes `evidence/seeds-root` from `homepage` | `tests/test_workarounds.py` |

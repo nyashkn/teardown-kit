@@ -130,6 +130,7 @@ def load(path: Path | str) -> list[Decision]:
     """A JSONL file, or every *.jsonl under a directory, as Decisions (legacy rows are normalised)."""
     p = Path(path)
     files = sorted(p.glob("*.jsonl")) if p.is_dir() else [p]
+    files = [f for f in files if f.name != "patterns.jsonl"]  # shares out/replicate
     return [
         normalise(json.loads(ln))
         for f in files

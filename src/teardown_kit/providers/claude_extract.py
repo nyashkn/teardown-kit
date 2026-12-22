@@ -24,6 +24,7 @@ from teardown_kit import usage
 from teardown_kit.checks import ungrounded
 from teardown_kit.contracts import Claim, DataInput, SourceDoc
 from teardown_kit.registry import register
+from teardown_kit.subject import segments
 
 PROMPT = (Path(__file__).parent.parent / "prompts" / "extract.md").read_text()
 SYSTEM = "You are a precise evidence extractor. Output JSON only."
@@ -199,8 +200,7 @@ def _claim(it, doc: SourceDoc, subject: str, segments: set[str]) -> Claim | None
 def _context(params: dict, doc: SourceDoc) -> tuple[str, list[str]]:
     subj_file = Path(params.get("subject_file", "subject.yml"))
     meta = yaml.safe_load(subj_file.read_text()) if subj_file.exists() else {}
-    segs = params.get("segments")
-    segs = segs.split(",") if isinstance(segs, str) else (meta.get("segments") or [])
+    segs = segments(meta, params)
     return params.get("subject") or meta.get("subject") or urlparse(
         doc.url
     ).netloc, segs

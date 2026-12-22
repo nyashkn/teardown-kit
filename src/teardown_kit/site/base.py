@@ -32,10 +32,21 @@ def pl(n: int, word: str) -> str:
 
 
 def img_size(path: Path) -> tuple[int, int]:
-    """(width, height) of a JPEG or PNG file, read from its header."""
+    """(width, height) of a JPEG, PNG, GIF or WebP file, read from its header."""
     b = Path(path).read_bytes()
     if b[:8] == b"\x89PNG\r\n\x1a\n":
         return struct.unpack(">II", b[16:24])
+    if b[:6] in (b"GIF87a", b"GIF89a"):
+        return struct.unpack("<HH", b[6:10])
+    if b[:4] == b"RIFF" and b[8:12] == b"WEBP":
+        if b[12:16] == b"VP8 ":  # lossy: 14-bit sizes after the frame start code
+            w, h = struct.unpack("<HH", b[26:30])
+            return w & 0x3FFF, h & 0x3FFF
+        if b[12:16] == b"VP8L":  # lossless: two 14-bit fields, each size minus one
+            v = int.from_bytes(b[21:25], "little")
+            return (v & 0x3FFF) + 1, (v >> 14 & 0x3FFF) + 1
+        if b[12:16] == b"VP8X":  # extended: 24-bit canvas size minus one
+            return tuple(int.from_bytes(b[i : i + 3], "little") + 1 for i in (24, 27))
     i = 2
     while i + 9 < len(b):
         if b[i] != 0xFF or b[i + 1] == 0xFF:

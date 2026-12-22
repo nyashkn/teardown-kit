@@ -29,6 +29,7 @@ from teardown_kit import usage
 from teardown_kit.contracts import Claim, DataSource, LineageEdge
 from teardown_kit.registry import register
 from teardown_kit.runner import read_records
+from teardown_kit.subject import segments
 
 PROMPTS = Path(__file__).parent.parent / "prompts"
 SYSTEM = "You are a precise data-lineage analyst. Output JSON only."
@@ -192,8 +193,7 @@ def _line(c: Claim) -> str:
 def _ctx(params: dict) -> tuple[str, list[str]]:
     f = Path(params.get("subject_file", "subject.yml"))
     meta = yaml.safe_load(f.read_text()) if f.exists() else {}
-    segs = params.get("segments")
-    segs = segs.split(",") if isinstance(segs, str) else (meta.get("segments") or [])
+    segs = segments(meta, params)
     return params.get("subject") or meta.get("subject") or "the subject", segs
 
 

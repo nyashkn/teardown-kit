@@ -230,6 +230,12 @@ def main(argv: list[str] | None = None) -> int:
             "".join(s.model_dump_json() + "\n" for s in seeds)
         )
         print(f"{len(seeds)} seeds -> {a.out / 'seeds.jsonl'}")
+        home = subject.context(a.subject.read_text())["homepage"]
+        root = a.out.with_name("seeds-root") / "seeds.jsonl"  # what `discover` maps
+        if home and not root.exists():
+            root.parent.mkdir(exist_ok=True)
+            seed = Seed(id=subject.seed_id(home), url=home)
+            root.write_text(seed.model_dump_json() + "\n")
         return 0
     if a.cmd == "merge-seeds":
         spec = yaml.safe_load(a.subject.read_text()) or {}
