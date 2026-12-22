@@ -1137,6 +1137,75 @@ details.more>summary,
   }
 }
 
+/* ---- money: the flow drawing (its colours come from the theme, so light and dark both read) */
+.money,
+.playbook {
+  margin-bottom: 10px;
+}
+
+.money h3 {
+  margin-top: 10px;
+}
+
+.flow {
+  overflow-x: auto;
+}
+
+.flow svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  max-width: 960px;
+  height: auto;
+  margin: 6px auto;
+  font: 12px var(--sans);
+  fill: var(--ink);
+}
+
+.flow rect {
+  fill: var(--panel-2);
+  stroke: var(--line);
+}
+
+.flow rect.co {
+  fill: var(--brand-soft);
+  stroke: var(--brand);
+  stroke-width: 2;
+}
+
+.flow .amt {
+  font-weight: 700;
+}
+
+.flow .role,
+.flow .rd {
+  fill: var(--muted);
+}
+
+.flow .rd {
+  font-style: italic;
+}
+
+.flow .fa {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.flow .fa.read {
+  stroke: var(--muted);
+  stroke-dasharray: 7 5;
+}
+
+.flow .ah.stated {
+  fill: var(--ink);
+}
+
+.flow .ah.read {
+  fill: var(--panel);
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
 /* ---- phones: tables become cards */
 @media (max-width: 800px) {
   .top {

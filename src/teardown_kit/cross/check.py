@@ -13,6 +13,7 @@ It parses the pages (never the model's rows) and fails, one tagged line per prob
   [count]      a number on the overview or method page disagrees with the evidence files
   [weights]    the Re-weight page's data, controls, presets or engine differ from the scorer, or the engine (run under node or bun) ranks differently
   [pack]       an out/ file is not what the pack would write now
+  [money]      a money rule fails, or money.html or playbooks.html is not what `teardown-kit money build` writes now
   [hygiene]    a banned word, a placeholder or a rendering accident (None, NaN, undefined) in our own prose
 """
 
@@ -30,25 +31,18 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-from teardown_kit.cross import rw
+from teardown_kit.cross import moneypages, rw
 from teardown_kit.cross import site as cs
 from teardown_kit.cross import weights as wt
 from teardown_kit.cross.analysis import Analysis
 from teardown_kit.cross.corpus import norm
 from teardown_kit.cross.pack import Pack
+from teardown_kit.cross.shell import ASSETS, BANNED, RENDER_ACCIDENT, nav_for
 from teardown_kit.site import stamp as st
 from teardown_kit.site.check import Node, parse
 
-BANNED = re.compile(
-    r"\b(seamless(ly)?|leverag(e|es|ed|ing)|robust|delve|game-?changer|cutting-edge|revolutionary|holistic)\b",
-    re.IGNORECASE,
-)
-# a bare `None` is a Python value printed into a page; "None of the products ..." is English prose and passes
-RENDER_ACCIDENT = re.compile(
-    r"\b(None(?!\s+(?:of|are|is|has|have|was|were|can|do|does|did|will|would|could|should)\b)|NaN|undefined|nan|TODO|lorem)\b"
-)
 R2 = lambda x: round(x + 1e-9, 2)
-RW_RUN = cs.ASSETS / "rw_run.js"
+RW_RUN = ASSETS / "rw_run.js"
 
 
 def txt(n: Node) -> str:
@@ -90,6 +84,7 @@ class Checker:
                 cache[key] = parse(h)
             self.T[n] = cache[key]
         self.title = self.p.site_title
+        self.nav = nav_for(self.p)
         self.KINDS = {k: v[0] for k, v in st.KINDS.items()}
         self.share = self.W["job"]["pain_share"]
         self.rweight = {int(k): v for k, v in self.W["job"]["r_weight"].items()}
@@ -99,11 +94,11 @@ class Checker:
 
     # ------------------------------------------------------------------ 1. structure, links, images, accessibility, hygiene
     def structure(self) -> None:
-        if set(self.raw) != set(cs.PAGES):
+        if set(self.raw) != set(self.nav):
             self.bad(
                 "structure",
                 "site",
-                f"pages are {sorted(self.raw)}, expected {sorted(cs.PAGES)}",
+                f"pages are {sorted(self.raw)}, expected {sorted(self.nav)}",
             )
         ids_by_page = {}
         for name, tree in self.T.items():
@@ -121,7 +116,7 @@ class Checker:
                 for t in tree.find("nav", cls="tabs")
                 for a in t.find("a")
             ]
-            if [h for h, _ in links] != [f"{k}.html" for k in cs.PAGES]:
+            if [h for h, _ in links] != [f"{k}.html" for k in self.nav]:
                 self.bad(
                     "structure", name, f"tab bar links are {[h for h, _ in links]}"
                 )
@@ -974,7 +969,7 @@ class Checker:
         )
         if eng is None:
             self.bad("weights", "weights", "the engine script is not inlined")
-        elif eng.strip() != (cs.ASSETS / "engine.js").read_text().strip():
+        elif eng.strip() != (ASSETS / "engine.js").read_text().strip():
             self.bad(
                 "weights",
                 "weights",
@@ -1400,6 +1395,20 @@ class Checker:
                         f"{r['id']} differs from the page: {g} vs {r['scores']['value']} rank {r['scores']['rank']}",
                     )
 
+    # ------------------------------------------------------------------ 10. money pages are what the money files make them
+    def money(self) -> None:
+        try:
+            pages, _ = moneypages.build(self.p)
+        except moneypages.MoneyError as e:
+            for x in e.problems:
+                self.bad("money", "money files", x)
+            return
+        for k, h in pages.items():
+            if self.raw.get(k) != h:
+                self.bad(
+                    "money", k, "is not what `teardown-kit money build` writes now"
+                )
+
     # ------------------------------------------------------------------ run
     def run(self) -> list[str]:
         c = self.c
@@ -1409,6 +1418,7 @@ class Checker:
             return [f"no pages in {self.site}: run `teardown-kit cross site` first"]
         self.structure()
         self.stamps()
+        self.money()
         try:
             jscore = self.jobs()
             gvals = self.grid(jscore)

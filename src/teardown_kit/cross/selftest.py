@@ -266,6 +266,15 @@ def defects(
         r"\1 A seamless view of it.",
         "hygiene",
     )
+    # money and playbooks (only where the portfolio has them)
+    add("a money quote edited", "money", r"(<q>)(.)", r"\1§", "money")
+    add(
+        "a playbook removed from the comparison",
+        "playbooks",
+        r'<tr data-pb="[^"]+">.*?</tr>',
+        "",
+        "money",
+    )
     # the Re-weight page
     add(
         "a Re-weight control removed",

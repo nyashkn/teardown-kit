@@ -1,4 +1,4 @@
-"""The cross-portfolio HTML site: overview, jobs, decision grid, backlog, re-weight, whitespace, method.
+"""The cross-portfolio HTML site: overview, jobs, decision grid, backlog, re-weight, whitespace, method, and money and playbooks when written.
 
 Built from the model (`Analysis.model()`); every number on a page comes from it and every line that is not a source's own sentence carries or sits
 under an OUR READ stamp. The stamps, the page-shell helpers and the picture shrinker are the ones of the subject site (`teardown_kit.site`);
@@ -8,31 +8,20 @@ under an OUR READ stamp. The stamps, the page-shell helpers and the picture shri
 from __future__ import annotations
 
 import hashlib
-import json
 import os
 import re
 import shutil
 from collections import Counter
 from pathlib import Path
 
-from teardown_kit.cross import rw
+from teardown_kit.cross import moneypages, rw
 from teardown_kit.cross.analysis import Analysis
 from teardown_kit.cross.corpus import norm
 from teardown_kit.cross.portfolio import numword
+from teardown_kit.cross.shell import head, nav_for, page_shell
 from teardown_kit.site import stamp as st
-from teardown_kit.site.base import THEME, esc, img_size, minify_css, pl, shrink
+from teardown_kit.site.base import esc, img_size, pl, shrink
 
-ASSETS = Path(__file__).resolve().parent.parent / "site_assets" / "cross"
-NAV = {
-    "index": "Overview",
-    "jobs": "Jobs",
-    "grid": "Decision grid",
-    "backlog": "Backlog",
-    "weights": "Re-weight",
-    "whitespace": "Whitespace",
-    "method": "Method",
-}
-PAGES = tuple(NAV)
 KIND_WORD = {
     "claim": "claim",
     "review": "review",
@@ -97,6 +86,7 @@ class Site:
         self.missing: list[str] = []
         self.P = self.p.product
         self.title = self.p.site_title
+        self.nav = nav_for(self.p)
         self.job = {j["id"]: j for j in self.m["jobs"]}
         self.dec = self.m["decisions"]
         self.pat = {
@@ -115,19 +105,6 @@ class Site:
         return [x["name"] for x in self.m["subjects"] if x["patterns_derived"]]
 
     # ------------------------------------------------------------------ the shell
-    def palette(self) -> str:
-        out = ""
-        for scheme in ("light", "dark"):
-            rows = self.p.cfg.get("palette", {}).get(scheme, {})
-            if rows:
-                out += (
-                    (":root" if scheme == "light" else ':root[data-theme="dark"]')
-                    + "{"
-                    + "".join(f"--{k}:{v};" for k, v in rows.items())
-                    + "}\n"
-                )
-        return out
-
     def shell(
         self,
         key: str,
@@ -138,36 +115,7 @@ class Site:
         body: str = "",
         data=None,
     ) -> str:
-        css = minify_css((ASSETS / "page.css").read_text() + "\n" + self.palette())
-        js = (ASSETS / "page.js").read_text()
-        extra = "".join(
-            f"<script>{(ASSETS / name).read_text()}</script>" for name in scripts
-        )
-        tabs = "".join(
-            f'<a href="{k}.html"{" aria-current=page" if k == key else ""}>{esc(t)}</a>'
-            for k, t in NAV.items()
-        )
-        sk = {"stamps": {k: list(v) for k, v in st.KINDS.items()}}
-        mark = self.p.cfg.get("portfolio", {}).get("mark", "X")
-        drawer = (
-            ""
-            if key == "weights"
-            else '<aside id="side" aria-hidden="true" aria-label="Detail"><header><h2 id="st"></h2><button class="btn" id="sclose" type="button">Close</button></header><div id="sbody"></div></aside><div id="scrim"></div>'
-        )
-        blob = (
-            f"<script>window.RWDATA={json.dumps(data, ensure_ascii=False).replace('</', '<\\/')};</script>"
-            if data is not None
-            else ""
-        )
-        return (
-            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | {esc(self.title)}</title>'
-            f'<meta name="description" content="{esc(desc)[:200]}"><meta name="color-scheme" content="light dark"><script>{THEME}</script><style>{css}</style></head>'
-            f'<body data-page="{key}"><a class="skip" href="#main">Skip to content</a>'
-            f'<header class="top"><a class="brand" href="index.html"><i aria-hidden="true">{esc(mark)}</i>Cross-product teardown</a><nav class="tabs" aria-label="Pages">{tabs}</nav>'
-            f'<div class="tools"><button class="btn" id="theme" type="button" aria-pressed="false">Dark</button></div></header>'
-            f'<main id="main" class="page">{main}</main>{body}{drawer}'
-            f"<script>window.SK={json.dumps(sk, ensure_ascii=False)};</script>{blob}<script>{js}</script>{extra}</body></html>"
-        )
+        return page_shell(self.p, self.nav, key, title, main, desc, scripts, body, data)
 
     # ------------------------------------------------------------------ pictures
     def thumb(self, subject: str, rel: str, maxdim: int = 900) -> tuple[str, int, int]:
@@ -259,9 +207,7 @@ class Site:
             + "</span>"
         )
 
-    @staticmethod
-    def head(title, lede, read=True) -> str:
-        return f'<div class="head"><h1>{esc(title)}</h1><p>{st.stamp("read") + " " if read else ""}{lede}</p></div>'
+    head = staticmethod(head)
 
     def ev_li(self, e) -> str:
         tp = " tp" if e["stamp"] == "tp" else ""
@@ -951,7 +897,9 @@ class Site:
 
     # ------------------------------------------------------------------ build
     def pages(self) -> dict[str, str]:
+        money, _ = moneypages.build(self.p)
         return {
+            **money,
             "index": self.page_index(),
             "jobs": self.page_jobs(),
             "grid": self.page_grid(),
@@ -962,10 +910,10 @@ class Site:
         }
 
     def write(self) -> dict[str, str]:
+        pages = self.pages()  # raises on a money-file problem before a page is removed
         self.out.mkdir(parents=True, exist_ok=True)
         for f in self.out.glob("*.html"):
             f.unlink()
-        pages = self.pages()
         for k, h in pages.items():
             (self.out / f"{k}.html").write_text(h)
         used = {Path(v).name for v in self.figs}

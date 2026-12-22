@@ -81,10 +81,31 @@ Overview (reading, the highest-value rows, counts, converged choices), Jobs, Dec
 (`#det-ID` works with no script), tables becoming cards under 800 px, nothing loaded from outside. Every picture frame and every evidence row carries exactly one of the four stamps (STATED, MOCK-UP, THIRD-PARTY, OUR READ: shape, word and pattern, never colour alone); judgement sections carry OUR READ.
 Pictures are shrunk with `sips` where there is one, else copied; the subjects' originals are never touched. A portfolio can rename a stamp word, the palette, the mark and a control's label in `portfolio.toml`.
 
+## Money and playbooks
+
+How each product makes money, and which of its moves are worth copying. Two judgement files, written by an agent and checked mechanically:
+`<subject>/money/money.toml` (summary, `[[party]]`, `[[flow]]`, `[[fact]]`, `[[gap]]`, `[[lever]]`) and the portfolio's `data/playbooks.toml`
+(`[[playbook]]`, `[[unused]]`). Unknown keys are refused; the keys are the models in `cross/money.py`.
+
+```
+teardown-kit money check --subject DIR       # one teardown's money.toml
+teardown-kit money check --portfolio DIR     # every money.toml and data/playbooks.toml; exit 1 on any problem, a missing file included
+teardown-kit money build --portfolio DIR     # money.html and playbooks.html into the site folder
+```
+
+The rules: every cited claim is in that subject's `evidence/claims*` (dropped sets excluded) and its quote is in its `source_file`; every party named by a flow is declared (`company` is implicit);
+every number in a flow's `amount` or a fact's `value` is in a cited quote (separators ignored) unless `calc` says how we computed it; flows, facts and levers cite a claim; `outcome` and `outcome_claims` come together;
+every lever of every subject is in exactly one playbook or in `[[unused]]`; a playbook names a lever `<subject folder>:<lever id>`.
+
+Evidence strength is computed, never typed: **independent result** (an outcome claim from someone other than the company), **company says it worked**, **seen, no result shown**.
+A claim is independent when its host is not one of `vendor_domains`; on a host anyone can publish on (video, app stores, social posts, press-release wires) the host says nothing about who speaks, so it counts only when the claim sits in a third-party set (`claims*3p*`).
+
+Once any subject has a `money.toml`, the site gets a Money tab (and a Playbooks tab when `data/playbooks.toml` exists): `cross site` builds both pages, and `cross check` fails on a broken money rule or a page that is not what the files now produce. A rule failure builds nothing; a missing file is reported and the other pages still build.
+
 ## The gates
 
 `cross check` parses the built pages (not the model) and recomputes every score from the weights and what the pages show. It fails, one tagged line per problem, on: `[structure]`, `[anchor]`, `[a11y]`, `[stamp]`, `[evidence]` (a cited claim, review, decision, pattern or gap that is not in the subject's file or is quoted inexactly),
-`[picture]`, `[score]`, `[grid]`, `[backlog]`, `[count]`, `[weights]` (the page's data, controls, presets or engine differ from the scorer), `[pack]` (an `out/` file is not what the pack writes now) and `[hygiene]` (a banned word, a placeholder or a printed `None`/`NaN`/`undefined` in our own prose).
+`[picture]`, `[score]`, `[grid]`, `[backlog]`, `[count]`, `[weights]` (the page's data, controls, presets or engine differ from the scorer), `[money]`, `[pack]` (an `out/` file is not what the pack writes now) and `[hygiene]` (a banned word, a placeholder or a printed `None`/`NaN`/`undefined` in our own prose).
 `cross selftest` generates defects from the pages as they are (a stamp word changed, a score bumped, an evidence quote altered, a link broken, a control removed, the engine altered ...), applies them to copies one at a time and requires the check to report each; a defect whose target is gone from the pages fails the run (STALE), so the gate cannot shrink unnoticed.
 
 ## What stays per portfolio

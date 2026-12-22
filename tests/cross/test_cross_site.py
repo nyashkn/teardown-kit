@@ -16,7 +16,8 @@ from teardown_kit.cross.analysis import Analysis
 from teardown_kit.cross.pack import Pack
 from teardown_kit.cross.portfolio import Portfolio
 from teardown_kit.cross.selftest import defects, selftest
-from teardown_kit.cross.site import PAGES, Site
+from teardown_kit.cross.shell import PAGES
+from teardown_kit.cross.site import Site
 
 RUNTIME = cc.js_runtime()
 needs_js = pytest.mark.skipif(
