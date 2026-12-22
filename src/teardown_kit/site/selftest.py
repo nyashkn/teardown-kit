@@ -114,7 +114,9 @@ def defects(raw: dict[str, str]) -> list[tuple[str, str, str, Any]]:
         foreign = f' <a class="chip tp" href="evidence.html#ev-{tp_id}" data-ev="{tp_id}">3P {tp_id.rsplit("-", 1)[0][:4]}-{tp_id.rsplit("-", 1)[1]}</a>'
         for page, text in raw.items():
             stmt = _first(
-                r'<span class="cgroup" data-kind="stated">.*?</span></span>', text
+                # stamp and chips only, stopping before the group's own close, so the foreign chip lands inside it
+                r'<span class="cgroup" data-kind="stated">(?:<span class="stamp[^>]*>[^<]*</span>|<a [^>]*>[^<]*</a>| )*(?=</span>)',
+                text,
             )
             if stmt:
                 out.append(

@@ -236,7 +236,7 @@ def video_info() -> dict:
                 "title": title or sn.get("title", vid),
                 "channel": g("channel") or sn.get("channelTitle", ""),
                 "date": g("date") or sn.get("publishedAt", "")[:10],
-                "views": int(g("views") or 0),
+                "views": int(v) if (v := g("views")).isdigit() else 0,
                 "gap": s.get("gap"),
             }
     return out
