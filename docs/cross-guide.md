@@ -80,6 +80,7 @@ the presets of `presets.toml` (each a sparse weight set, shown in full so it can
 Overview (reading, the highest-value rows, counts, converged choices), Jobs, Decision grid, Backlog, Re-weight, Whitespace, Method (rubric, labels, presets). One tab bar, light and dark, about 1.5 screens a page at 1440 x 900 with long lists scrolling in a pane, rows opening in a side drawer
 (`#det-ID` works with no script), tables becoming cards under 800 px, nothing loaded from outside. Every picture frame and every evidence row carries exactly one of the four stamps (STATED, MOCK-UP, THIRD-PARTY, OUR READ: shape, word and pattern, never colour alone); judgement sections carry OUR READ.
 Pictures are shrunk with `sips` where there is one, else copied; the subjects' originals are never touched. A portfolio can rename a stamp word, the palette, the mark and a control's label in `portfolio.toml`.
+`[[link]]` tables in `portfolio.toml` add overview cards to pages built by others (href relative to the site folder; the check fails when the file is missing).
 
 ## Money and playbooks
 

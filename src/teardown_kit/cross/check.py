@@ -189,11 +189,14 @@ class Checker:
                             f"external link {h[:60]} lacks target=_blank rel=noopener",
                         )
                     continue
-                page, _, frag = h.partition("#")
+                path, _, frag = h.partition("#")
+                # a `[[link]]` page built by others sits outside the site folder: it must exist, seen from the configured one
+                if "/" in path and (self.p.site / path).is_file():
+                    continue
                 page = (
-                    page[:-5]
-                    if page.endswith(".html")
-                    else (name if not page else None)
+                    path[:-5]
+                    if path.endswith(".html")
+                    else (name if not path else None)
                 )
                 if page not in ids_by_page:
                     self.bad(

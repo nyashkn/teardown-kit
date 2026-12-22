@@ -793,6 +793,10 @@ class Site:
             f'<a class="card" href="{k_}.html"><span class="n">{n}</span><b>{esc(t)}</b><br><span class="small muted">{esc(d)}</span></a>'
             for k_, t, n, d in doors
         )
+        nav += "".join(
+            f'<a class="card" href="{esc(x["href"])}"><span class="n" aria-hidden="true">&rarr;</span><b>{esc(x["title"])}</b><br><span class="small muted">{esc(x["blurb"])}</span></a>'
+            for x in p.cfg.get("link", [])
+        )
         fit_th = '<th class="n hs">Fit</th>' if fit_on else ""
         main = (f'{self.head(p.title, p.deck, read=False)}'
                 f'<div class="cols"><section class="card verdict c12"><h2>Reading {st.stamp("read")}</h2>{verdict}</section>'

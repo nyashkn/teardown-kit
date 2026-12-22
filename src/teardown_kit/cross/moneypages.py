@@ -1,10 +1,11 @@
-"""`money.html` (per product: summary, money-flow diagram, flows, facts, levers, gaps) and `playbooks.html`, from the checked money files.
-
+"""`money.html` (a product list beside one product at a time: summary, how it charges, money flow, facts, levers, gaps; and a
+side-by-side overview) and `playbooks.html`, from the checked money files.
 The pages are a pure function of the files, so `cross check` can require the built ones to equal what this writes now.
 """
 
 from __future__ import annotations
 
+import re
 import textwrap
 from types import SimpleNamespace
 
@@ -172,22 +173,26 @@ def _lever(sm: mn.SubjectMoney, v: mn.Lever, place: str) -> str:
     steps = "".join(f"<li>{esc(s)}</li>" for s in v.steps)
     level = sm.strength(v)
     result = (
-        f"<p><b>Result.</b> {esc(v.outcome)} <span class='tag'>{mn.STRENGTH[level]}</span></p>{evidence(sm, v.outcome_claims)}"
+        f"<p><b>Result.</b> {esc(v.outcome)}</p>{evidence(sm, v.outcome_claims)}"
         if v.outcome
-        else f"<p><b>Result.</b> <span class='tag off'>{mn.STRENGTH[0]}</span></p>"
+        else ""
     )
     return (
-        f'<article class="card lever" id="lv-{sm.folder}-{v.id}"><h4>{esc(v.name)} <span class="tag">{v.stage}</span></h4>{place}'
-        f"<ol>{steps}</ol><p><b>Needs.</b> {esc(v.needs)}</p><p class='small'><b>Shows they do it.</b></p>{evidence(sm, v.claims)}{result}</article>"
+        f'<details class="card lever" id="lv-{sm.folder}-{v.id}"><summary><h4>{esc(v.name)}</h4> <span class="tag">{v.stage}</span> '
+        f'<span class="tag{"" if level else " off"}">{mn.STRENGTH[level]}</span></summary>{place}'
+        f"<ol>{steps}</ol><p><b>Needs.</b> {esc(v.needs)}</p><p class='small'><b>Shows they do it.</b></p>{evidence(sm, v.claims)}{result}</details>"
     )
 
 
 def _subject(sm: mn.SubjectMoney, name: str, places: dict[str, str]) -> str:
-    opening = f'<section class="card money" id="m-{sm.folder}"><h2>{esc(name)}</h2>'
+    key = f"m-{sm.folder}"
+    opening = (
+        f'<section class="view money" id="{key}" data-name="{esc(name)}" tabindex="-1">'
+    )
     m = sm.money
     if m is None:
-        return f'{opening}<p class="muted">No <code>money/money.toml</code> yet: a gap in this comparison, not a finding about the product.</p></section>'
-    who = {x.id: x.name for x in m.party} | {"company": name}
+        return f'{opening}<div class="phead"><h2>{esc(name)}</h2></div><p class="muted">No <code>money/money.toml</code> yet: a gap in this comparison, not a finding about the product.</p></section>'
+    who = _names(m, name)
     flows = [
         [
             str(n),
@@ -199,31 +204,16 @@ def _subject(sm: mn.SubjectMoney, name: str, places: dict[str, str]) -> str:
         ]
         for n, f in enumerate(m.flow, 1)
     ]
-    facts = [
-        [
-            f.kind,
-            esc(f.when) or '<span class="muted">undated</span>',
-            esc(f.value) + _calc(f),
-            esc(f.text),
-            evidence(sm, f.claims),
-        ]
-        for f in m.fact
-    ]
-    levers = "".join(
-        _lever(sm, v, places.get(f"{sm.folder}:{v.id}", "")) for v in m.lever
-    )
-    gaps = "".join(
-        f'<li>{esc(g.what)} <span class="muted">(searched: {esc(g.tried)})</span></li>'
-        for g in m.gap
-    )
-    parts = [
-        f"{opening}<p>{st.stamp('read')} {esc(m.summary)}</p>",
-        diagram(sm, name)
-        + "<h3>Flows</h3>"
+    facts = [f for f in m.fact if f.kind != "price"]
+    body = {
+        "summary": f"<p class='lead'>{st.stamp('read')} {esc(m.summary)}</p><h4>Who pays, and the headline price</h4>{_prices(headline(m, name))}"
+        f'<p><a href="#{key}-charge">Every charge, free offer and price on record</a></p>',
+        "charge": _charge(sm, name),
+        "flow": diagram(sm, name)
         + _table(["#", "From and to", "What", "Amount", "Basis", "Evidence"], flows)
         if flows
         else '<p class="muted">No money flow recorded.</p>',
-        "<h3>Facts</h3>" + _table(["Kind", "When", "Value", "Fact", "Evidence"], facts)
+        "facts": _facts(sm, facts, False)
         if facts
         else "",
         f'<h3>Levers ({len(m.lever)})</h3><div class="wgrid">{levers}</div>'
@@ -245,15 +235,15 @@ def money_page(p: Portfolio, nav: dict, r: mn.Report) -> str:
         for u in r.playbooks.unused:
             places[u.lever] = f'<p class="small muted">In no playbook: {esc(u.why)}</p>'
     pairs = [(sm, s.name) for sm, s in zip(r.subjects, p.subjects, strict=True)]
-    jump = " ".join(
-        f'<a class="chip" href="#m-{sm.folder}">{esc(n)}</a>' for sm, n in pairs
-    )
     lede = f"How the {p.count_word} products make money, from their teardowns' claims. Every summary is OUR READ; open a claim count for the quote and its source."
     main = (
-        f"{head('How each product makes money', esc(lede), read=False)}<p>{jump}</p>"
+        f'<div class="mapp">{_side(pairs)}<div class="mmain">'
+        '<div class="mbar"><button class="btn" id="mpick" type="button" aria-controls="mside" aria-expanded="false">Products</button><span id="mwhere"></span></div>'
+        f'<div class="views"><section class="view" id="overview" tabindex="-1">{head("How each product makes money", esc(lede), read=False)}{_overview(pairs)}</section>'
         + "".join(_subject(sm, n, places) for sm, n in pairs)
+        + '</div></div></div><div class="mscrim" id="mscrim"></div>'
     )
-    return page_shell(p, nav, "money", "Money", main, lede)
+    return page_shell(p, nav, "money", "Money", main, lede, scripts=("money.js",))
 
 
 # ------------------------------------------------------------------ playbooks.html
