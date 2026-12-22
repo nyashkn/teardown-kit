@@ -184,6 +184,151 @@ def _lever(sm: mn.SubjectMoney, v: mn.Lever, place: str) -> str:
     )
 
 
+# ------------------------------------------------------------------ how a product charges, read from its flows and price facts
+NOT_STATED = '<span class="muted">not stated</span>'
+PERIODS = (
+    ("monthly", re.compile(r"a month|per month|/month|monthly", re.IGNORECASE)),
+    ("yearly", re.compile(r"a year|per year|/year|\byearly\b|\bannual", re.IGNORECASE)),
+    ("one-off", re.compile(r"one-off|up[- ]?front", re.IGNORECASE)),
+    ("in instalments", re.compile(r"\d+x |instal?ment", re.IGNORECASE)),
+    (
+        "per use",
+        re.compile(r"(per|a) (class|session|paper|pack|manuscript)\b", re.IGNORECASE),
+    ),
+)
+FREE = re.compile(
+    r"\bfree\b|\btrial\b|no charge|no licen[cs]e fee|\$0\b|₹0", re.IGNORECASE
+)
+SECTIONS = {
+    "summary": "Summary",
+    "charge": "How they charge",
+    "flow": "Money flow",
+    "facts": "Money facts",
+    "levers": "Growth levers",
+    "gaps": "Gaps",
+}
+
+
+def _names(m: mn.Money, company: str) -> dict[str, str]:
+    return {x.id: x.name for x in m.party} | {"company": company}
+
+
+def charges(m: mn.Money) -> list[mn.Flow]:
+    """Flows into the company from those who buy it, and from users where an amount is named (their other flows are data or referrals)."""
+    role = {x.id: x.role for x in m.party}
+    return [
+        f
+        for f in m.flow
+        if f.to == "company"
+        and (role.get(f.src) == "payer" or (role.get(f.src) == "user" and f.amount))
+    ]
+
+
+def free_offers(m: mn.Money) -> list[mn.Flow]:
+    role = {x.id: x.role for x in m.party}
+    return [
+        f
+        for f in m.flow
+        if f.src == "company"
+        and role.get(f.to) in ("payer", "user")
+        and FREE.search(f"{f.what} {f.amount}")
+    ]
+
+
+def headline(m: mn.Money, company: str) -> list[tuple[str, str]]:
+    """(who pays, their first amount with a figure in it, or '') in the money file's order."""
+    who, out = _names(m, company), {}
+    for f in charges(m):
+        if not out.get(f.src):
+            out[f.src] = f.amount if re.search(r"\d", f.amount) else ""
+    return [(who[k], v) for k, v in out.items()]
+
+
+def _prices(rows: list[tuple[str, str]]) -> str:
+    if not rows:
+        return '<span class="muted">no paying customer recorded</span>'
+    return f'<ul class="pays">{"".join(map(_payer, rows))}</ul>'
+
+
+def _payer(row: tuple[str, str]) -> str:
+    who, amount = row
+    return f"<li><b>{esc(who)}</b> {esc(amount) or '<span class=muted>price not public</span>'}</li>"
+
+
+def _billed(f: mn.Flow) -> str:
+    got = [name for name, rx in PERIODS if rx.search(f"{f.amount} {f.what}")]
+    return ", ".join(got) or NOT_STATED
+
+
+def _amount(f: mn.Flow, missing: str = "no public amount") -> str:
+    shown = esc(f.amount) or f'<span class="muted">{missing}</span>'
+    read = f" {st.stamp('read')}" if f.basis == "read" else ""
+    return shown + read + _calc(f)
+
+
+def _facts(sm: mn.SubjectMoney, facts: list[mn.Fact], price: bool) -> str:
+    rows = [
+        ([] if price else [f.kind])
+        + [
+            esc(f.when) or '<span class="muted">undated</span>',
+            esc(f.value) + _calc(f),
+            esc(f.text),
+            evidence(sm, f.claims),
+        ]
+        for f in facts
+    ]
+    heads = (["When", "Price"] if price else ["Kind", "When", "Value"]) + [
+        "Fact",
+        "Evidence",
+    ]
+    return _table(heads, rows)
+
+
+def _charge(sm: mn.SubjectMoney, company: str) -> str:
+    m = sm.money
+    who = _names(m, company)
+    paid = [
+        [
+            esc(who[f.src]),
+            esc(f.what),
+            _amount(f, "price not public"),
+            _billed(f),
+            evidence(sm, f.claims),
+        ]
+        for f in charges(m)
+    ]
+    free = [
+        [esc(who[f.to]), esc(f.what), _amount(f, "no charge"), evidence(sm, f.claims)]
+        for f in free_offers(m)
+    ]
+    prices = [f for f in m.fact if f.kind == "price"]
+    return (
+        '<p class="small muted">Money from those who buy or use it; funding and partner money are under Money flow. "Billed" is read off the wording.</p>'
+        "<h4>Who pays, for what</h4>"
+        + (
+            _table(["Who pays", "For what", "Amount", "Billed", "Evidence"], paid)
+            if paid
+            else '<p class="muted">No paying customer recorded; no public price.</p>'
+        )
+        + "<h4>Free tier or trial</h4>"
+        + (
+            _table(["Who gets it", "What", "Terms", "Evidence"], free)
+            if free
+            else '<p class="muted">Nothing recorded.</p>'
+        )
+        + "<h4>Prices on record</h4>"
+        + (
+            _facts(sm, prices, True)
+            if prices
+            else '<p class="muted">No public price recorded.</p>'
+        )
+    )
+
+
+def _first_sentence(s: str) -> str:
+    return re.split(r"(?<=\.)\s+(?=[A-Z])", s, maxsplit=1)[0]
+
+
 def _subject(sm: mn.SubjectMoney, name: str, places: dict[str, str]) -> str:
     key = f"m-{sm.folder}"
     opening = (
@@ -215,13 +360,82 @@ def _subject(sm: mn.SubjectMoney, name: str, places: dict[str, str]) -> str:
         else '<p class="muted">No money flow recorded.</p>',
         "facts": _facts(sm, facts, False)
         if facts
-        else "",
-        f'<h3>Levers ({len(m.lever)})</h3><div class="wgrid">{levers}</div>'
-        if levers
-        else "",
-        f'<h3>Gaps</h3><ul class="small">{gaps}</ul>' if gaps else "",
-    ]
-    return "".join(parts) + "</section>"
+        else '<p class="muted">No money fact recorded beyond prices.</p>',
+        "levers": "".join(
+            _lever(sm, v, places.get(f"{sm.folder}:{v.id}", "")) for v in m.lever
+        )
+        or '<p class="muted">No growth lever recorded.</p>',
+        "gaps": f"<ul>{''.join(f'<li>{esc(g.what)} <span class=muted>(searched: {esc(g.tried)})</span></li>' for g in m.gap)}</ul>"
+        if m.gap
+        else '<p class="muted">No gap recorded.</p>',
+    }
+    count = {
+        "flow": len(m.flow),
+        "facts": len(facts),
+        "levers": len(m.lever),
+        "gaps": len(m.gap),
+    }
+    nav = "".join(
+        f'<a href="#{key}-{k}">{t}{f" <span>{count[k]}</span>" if k in count else ""}</a>'
+        for k, t in SECTIONS.items()
+    )
+    head_ = (
+        f'<div class="phead"><h2>{esc(name)}</h2><p>{esc(_first_sentence(m.summary))}</p>'
+        f'<nav class="secnav" aria-label="{esc(name)}: sections">{nav}</nav></div>'
+    )
+    secs = "".join(
+        f'<section class="sec" id="{key}-{k}"><h3>{t}</h3>{body[k]}</section>'
+        for k, t in SECTIONS.items()
+    )
+    return f"{opening}{head_}{secs}</section>"
+
+
+def _overview(pairs: list[tuple[mn.SubjectMoney, str]]) -> str:
+    rows = []
+    for sm, name in pairs:
+        link = f'<a class="rowlink" href="#m-{sm.folder}">{esc(name)}</a>'
+        m = sm.money
+        if m is None:
+            rows.append([link] + ['<span class="muted">no money file yet</span>'] * 3)
+            continue
+        free = "".join(f"<li>{esc(f.what)}</li>" for f in free_offers(m))
+        rows.append(
+            [
+                link,
+                _prices(headline(m, name)),
+                f'<ul class="pays">{free}</ul>'
+                if free
+                else '<span class="muted">none recorded</span>',
+                esc(_first_sentence(m.summary)),
+            ]
+        )
+    return _table(
+        [
+            "Product",
+            "Who pays, and the headline price",
+            "Free tier or trial",
+            "Model (our read)",
+        ],
+        rows,
+    )
+
+
+def _side(pairs: list[tuple[mn.SubjectMoney, str]]) -> str:
+    items = []
+    for sm, name in pairs:
+        line, find = "No money file yet.", name
+        if sm.money:
+            line = _first_sentence(sm.money.summary)
+            find = f"{name} {sm.money.summary} {' '.join(x.name for x in sm.money.party)}"  # fmt: skip
+        items.append(
+            f'<li data-find="{esc(find.lower())}"><a href="#m-{sm.folder}"><b>{esc(name)}</b><span>{esc(line)}</span></a></li>'
+        )
+    return (
+        '<aside class="mside" id="mside" aria-label="Products">'
+        '<input type="search" id="mq" placeholder="Filter products" aria-label="Filter products" autocomplete="off">'
+        f'<nav aria-label="Products"><a class="all" href="#overview">All products compared</a><ul>{"".join(items)}</ul></nav>'
+        '<p class="small muted" id="mnone" role="status" hidden>No product matches.</p></aside>'
+    )
 
 
 def money_page(p: Portfolio, nav: dict, r: mn.Report) -> str:
