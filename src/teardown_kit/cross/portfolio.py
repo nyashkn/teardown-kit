@@ -17,7 +17,7 @@ lenses = "../lenses"                         # lens yml folder (default: the kit
 data = "data"   out = "out"   site = "out/site"   findings = "docs/findings.md"
 
 [[link]]                                     # a page built by others, shown on the overview; href is relative to the site folder
-href = "../../feedback/feedback.html"   title = "User feedback"   blurb = "One line"
+href = "../../feedback/feedback.html"   title = "User feedback"   blurb = "One line"   tab = "Comments"   # tab: also in the tab bar
 
 [[measure]]                                  # a count anyone can re-run over every subject's claims
 id = "id"   pattern = "regex"   text = "{n} of {total} claims in the {count} teardowns say ..."

@@ -29,13 +29,14 @@
       if (a.getAttribute("href") === "#" + key) { a.setAttribute("aria-current", "true"); a.scrollIntoView({ inline: "nearest", block: "nearest" }); } else a.removeAttribute("aria-current");
     });
     /* picking another product keeps the section being read, so two products compare like with like */
-    var part = sec ? key.slice(view.id.length) : null;
+    var part = sec && key.indexOf(view.id) === 0 ? key.slice(view.id.length) : null;
     links.forEach(function (a) {
       var base = a.dataset.base || (a.dataset.base = a.getAttribute("href").slice(1));
-      if (part !== null && base !== "overview") a.setAttribute("href", "#" + base + (part === "-summary" ? "" : part));
+      if (part !== null && base !== "overview") a.setAttribute("href", "#" + (part !== "-summary" && document.getElementById(base + part) ? base + part : base));
       if (base === view.id) { a.setAttribute("aria-current", "page"); a.scrollIntoView({ block: "nearest" }); } else a.removeAttribute("aria-current");
     });
-    $("#mwhere").textContent = name ? name + " \u00b7 " + $("h3", sec || view).textContent : "All products";
+    var h3 = $("h3", sec || view);
+    $("#mwhere").textContent = name ? name + (h3 ? " \u00b7 " + h3.textContent : "") : overview.dataset.where || "All products";
     document.title = name ? name + " \u00b7 " + title : title;
     if (el && el !== view && el !== sec && view.contains(el)) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({ block: "start" }); }
   }

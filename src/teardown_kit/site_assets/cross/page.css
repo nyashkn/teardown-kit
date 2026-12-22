@@ -1202,7 +1202,7 @@ details.more>summary,
 }
 
 /* ---- money: a product list beside one product at a time (money.js adds .mjs); without script it is one long page with the list as contents */
-body[data-page="money"] .page { padding: 0; }
+.page:has(> .mapp) { padding: 0; }
 .mapp { display: grid; grid-template-columns: 264px minmax(0, 1fr); align-items: start; }
 .mmain { min-width: 0; }
 .mside { position: sticky; top: 40px; display: flex; flex-direction: column; max-height: calc(100vh - 40px); padding: 8px; background: var(--panel); border-right: 1px solid var(--line); }
@@ -1214,6 +1214,7 @@ body[data-page="money"] .page { padding: 0; }
 .mside a:hover { background: var(--panel-2); }
 .mside a[aria-current] { background: var(--brand-soft); box-shadow: inset 0 0 0 1px var(--brand); }
 .mside a.all { font-weight: 700; margin-bottom: 4px; }
+.mside li.grp > a { margin-top: 8px; font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .mside a span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; line-height: 1.35; color: var(--muted); }
 .mbar, .mscrim { display: none; }
 .view { padding: 10px 14px 24px; }

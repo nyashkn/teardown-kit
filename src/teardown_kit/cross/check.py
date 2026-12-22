@@ -37,7 +37,7 @@ from teardown_kit.cross import weights as wt
 from teardown_kit.cross.analysis import Analysis
 from teardown_kit.cross.corpus import norm
 from teardown_kit.cross.pack import Pack
-from teardown_kit.cross.shell import ASSETS, BANNED, RENDER_ACCIDENT, nav_for
+from teardown_kit.cross.shell import ASSETS, BANNED, RENDER_ACCIDENT, nav_for, tabs
 from teardown_kit.site import stamp as st
 from teardown_kit.site.check import Node, parse
 
@@ -116,7 +116,7 @@ class Checker:
                 for t in tree.find("nav", cls="tabs")
                 for a in t.find("a")
             ]
-            if [h for h, _ in links] != [f"{k}.html" for k in self.nav]:
+            if [h for h, _ in links] != [h for _, h, _ in tabs(self.p, self.nav)]:
                 self.bad(
                     "structure", name, f"tab bar links are {[h for h, _ in links]}"
                 )

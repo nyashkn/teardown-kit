@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
 from teardown_kit.cross.portfolio import Portfolio
 from teardown_kit.site import stamp as st
-from teardown_kit.site.base import THEME, esc, minify_css
+from teardown_kit.site.base import esc, minify_css
 
 ASSETS = Path(__file__).resolve().parent.parent / "site_assets" / "cross"
 NAV = {
@@ -21,6 +22,8 @@ NAV = {
     "method": "Method",
 }
 PAGES = tuple(NAV)
+# light unless the reader chose dark (the subject sites follow the system; these pages do not)
+THEME = "try{if(localStorage.getItem('tk-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}"
 
 BANNED = re.compile(
     r"\b(seamless(ly)?|leverag(e|es|ed|ing)|robust|delve|game-?changer|cutting-edge|revolutionary|holistic)\b",
@@ -52,6 +55,24 @@ def nav_for(p: Portfolio) -> dict[str, str]:
     return nav
 
 
+def tabs(p: Portfolio, nav: dict[str, str], at: Path | None = None) -> list[tuple[str, str, str]]:
+    """(key, href, label) for the tab bar of a page in folder `at` (default: the site folder). Every `[[link]]` with a `tab`
+    word is a tab too, before Method; its key is the linked file's name, so a page built by others can mark itself current."""
+    at = p.site if at is None else at
+
+    def rel(href: str) -> str:
+        return Path(os.path.relpath(p.site / href, at)).as_posix()
+
+    out = [(k, rel(f"{k}.html"), t) for k, t in nav.items()]
+    links = [
+        (Path(x["href"]).stem, rel(x["href"]), x["tab"])
+        for x in p.cfg.get("link", [])
+        if x.get("tab")
+    ]
+    out[-1:-1] = links
+    return out
+
+
 def head(title: str, lede: str, read: bool = True) -> str:
     return f'<div class="head"><h1>{esc(title)}</h1><p>{st.stamp("read") + " " if read else ""}{lede}</p></div>'
 
@@ -80,16 +101,21 @@ def page_shell(
     scripts=(),
     body: str = "",
     data=None,
+    css: str = "",
+    at: Path | None = None,
 ) -> str:
-    css = minify_css((ASSETS / "page.css").read_text() + "\n" + _palette(p))
+    """One page. A page built by others passes its own `css` and `at`, the folder it lives in, so the tab links stay relative."""
+    css = minify_css((ASSETS / "page.css").read_text() + "\n" + _palette(p) + css)
     js = (ASSETS / "page.js").read_text()
     extra = "".join(
         f"<script>{(ASSETS / name).read_text()}</script>" for name in scripts
     )
-    tabs = "".join(
-        f'<a href="{k}.html"{" aria-current=page" if k == key else ""}>{esc(t)}</a>'
-        for k, t in nav.items()
+    bar = tabs(p, nav, at)
+    links = "".join(
+        f'<a href="{esc(h)}"{" aria-current=page" if k == key else ""}>{esc(t)}</a>'
+        for k, h, t in bar
     )
+    home = bar[0][1]
     sk = {"stamps": {k: list(v) for k, v in st.KINDS.items()}}
     mark = p.cfg.get("portfolio", {}).get("mark", "X")
     drawer = (
@@ -104,9 +130,9 @@ def page_shell(
     )
     return (
         f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | {esc(p.site_title)}</title>'
-        f'<meta name="description" content="{esc(desc)[:200]}"><meta name="color-scheme" content="light dark"><script>{THEME}</script><style>{css}</style></head>'
+        f'<meta name="description" content="{esc(desc)[:200]}"><meta name="color-scheme" content="light"><script>{THEME}</script><style>{css}</style></head>'
         f'<body data-page="{key}"><a class="skip" href="#main">Skip to content</a>'
-        f'<header class="top"><a class="brand" href="index.html"><i aria-hidden="true">{esc(mark)}</i>Cross-product teardown</a><nav class="tabs" aria-label="Pages">{tabs}</nav>'
+        f'<header class="top"><a class="brand" href="{esc(home)}"><i aria-hidden="true">{esc(mark)}</i>Cross-product teardown</a><nav class="tabs" aria-label="Pages">{links}</nav>'
         f'<div class="tools"><button class="btn" id="theme" type="button" aria-pressed="false">Dark</button></div></header>'
         f'<main id="main" class="page">{main}</main>{body}{drawer}'
         f"<script>window.SK={json.dumps(sk, ensure_ascii=False)};</script>{blob}<script>{js}</script>{extra}</body></html>"
