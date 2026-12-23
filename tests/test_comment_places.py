@@ -28,3 +28,12 @@ def test_a_comment_counts_once_per_row_in_up_to_three_places():
     got = tree.tally([row], tree.by_area)
     assert got["admin.billing", "complaint"] == {"a1": 1, "a3": 1, "s1": 1, "s3": 1}
     assert got["quality.reliability", "complaint"] == {"a3": 1, "s3": 1}
+
+
+def test_a_year_holds_its_dated_comments_over_the_last_eight_years():
+    rows = [
+        {"date": d} for d in ("2026-03-01", "2019-12", "2018-01-01", "9mo ago", None)
+    ]
+    got = tree.years(rows)
+    assert list(got) == [str(y) for y in range(2019, 2027)]
+    assert {y: len(v) for y, v in got.items() if v} == {"2019": 1, "2026": 1}

@@ -4,6 +4,7 @@ the comments about that branch, area or feature, beside what vendors ship there 
 from __future__ import annotations
 
 import os
+import re
 from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
@@ -16,6 +17,9 @@ from . import place
 OTHER = "Not about one part"
 KINDS = ("complaint", "praise", "request")
 MIN_COMMENTS = 5  # a feature gets its own row from this many comments
+YEARS = 8  # the trend graph shows this many years, ending with the newest comment's
+MIN_YEAR = 10  # a year's mix is drawn from this many comments
+DATED = re.compile(r"(\d{4})-\d\d")
 
 
 def tally(rows, node) -> dict[tuple[str, str], Counter]:
@@ -34,6 +38,16 @@ def tally(rows, node) -> dict[tuple[str, str], Counter]:
                 if i == 0:
                     c[n, k][s + "1"] += 1
     return c
+
+
+def years(rows) -> dict[str, list]:
+    """year -> its comments, for the last YEARS years; a comment without a full date is in none."""
+    got = defaultdict(list)
+    for r in rows:
+        if m := DATED.match(str(r.get("date") or "")):
+            got[m[1]].append(r)
+    last = int(max(got, default="0"))
+    return {str(y): got.get(str(y), []) for y in range(last - YEARS + 1, last + 1)}
 
 
 def by_area(a, _):
@@ -64,9 +78,9 @@ def shipped(portfolio) -> tuple[dict[str, list[str]], Counter]:
     return products, backlog
 
 
-def features(portfolio, rows) -> dict[str, dict[str, list[tuple]]]:
-    """area -> topic (as on the Feature tree page) -> [(label, state, {kind: counter})] for features with enough
-    comments, most complaints first."""
+def features(portfolio, rows, shown) -> dict[str, dict[str, list[tuple]]]:
+    """area -> topic (as on the Feature tree page) -> [(label, state, {kind: counter}, [{kind: counter} per year of
+    `shown`])] for features with enough comments, most complaints first."""
     filed = treepage.filing(portfolio)
     out: dict = defaultdict(lambda: defaultdict(list))
     by_product = defaultdict(list)
@@ -80,13 +94,22 @@ def features(portfolio, rows) -> dict[str, dict[str, list[tuple]]]:
         p, states = have
         names = {f["key"]: f["name"] for f in p.features}
         c = tally(rs, lambda _, f: f or None)
+        yearly = [
+            tally([r for r in ys if r["product"] == product], lambda _, f: f or None)
+            for ys in shown.values()
+        ]
         for f in {f for f, _ in c}:
             counts = {k: c.get((f, k), Counter()) for k in KINDS}
             if sum(v["a3"] for v in counts.values()) >= MIN_COMMENTS:
                 b, a = area(f).split(".")
                 _, t = filed.get(f"{p.slug}:{f}", ("", ""))
                 out[area(f)][treepage.TOPICS[b][a][t] if t else "Not filed"].append(
-                    (f"{p.name} · {names[f]}", states[f], counts)
+                    (
+                        f"{p.name} · {names[f]}",
+                        states[f],
+                        counts,
+                        [at(y, f) for y in yearly],
+                    )
                 )
     for topics in out.values():
         for rowset in topics.values():
@@ -94,18 +117,28 @@ def features(portfolio, rows) -> dict[str, dict[str, list[tuple]]]:
     return out
 
 
-def table(portfolio, here: Path, rows, cell) -> str:
+def at(c, node) -> dict[str, Counter]:
+    return {k: c.get((node, k), Counter()) for k in KINDS}
+
+
+def table(portfolio, here: Path, rows, cell, vals) -> str:
     """One row per branch, area and feature: comment counts, who ships there, backlog items there."""
     products, backlog = shipped(portfolio)
     link = Path(os.path.relpath(portfolio.site / "tree.html", here)).as_posix()
     areas, whole = tally(rows, by_area), tally(rows, by_branch)
-    feats = features(portfolio, rows)
+    shown = years(rows)
+    feats = features(portfolio, rows, shown)
+    area_years = [tally(ys, by_area) for ys in shown.values()]
+    branch_years = [tally(ys, by_branch) for ys in shown.values()]
+    undated = sum(1 for r in rows if not DATED.match(str(r.get("date") or "")))
+    first, last = min(shown), max(shown)
 
     def counts(c) -> str:
         return "".join(cell(c.get(k, {}), bar=k) for k in KINDS)
 
-    def at(c, node):
-        return {k: c.get((node, k), Counter()) for k in KINDS}
+    def trend(series) -> str:
+        data = ";".join(",".join(vals(y[k]) for k in KINDS) for y in series)
+        return f'<td class="trend" data-t="{data}"></td>'
 
     def beside(keys) -> str:
         who = sorted({p for a in keys for p in products.get(a, [])})
@@ -118,27 +151,33 @@ def table(portfolio, here: Path, rows, cell) -> str:
     out = []
     for branch, items in branches().items():
         out.append(
-            f'<tr class="tb"><th>{escape(branch)}</th>{counts(at(whole, branch))}{beside([a for a, _ in items])}</tr>'
+            f'<tr class="tb"><th>{escape(branch)}</th>{counts(at(whole, branch))}{trend([at(y, branch) for y in branch_years])}{beside([a for a, _ in items])}</tr>'
         )
         for a, label in items:
             out.append(
-                f'<tr class="ta"><th>{escape(label)}</th>{counts(at(areas, a))}{beside([a])}</tr>'
+                f'<tr class="ta"><th>{escape(label)}</th>{counts(at(areas, a))}{trend([at(y, a) for y in area_years])}{beside([a])}</tr>'
             )
             for topic, rowset in sorted(feats.get(a, {}).items()):
                 out.append(
-                    f'<tr class="tp"><th>{escape(topic)}</th><td colspan="5"></td></tr>'
+                    f'<tr class="tp"><th>{escape(topic)}</th><td colspan="6"></td></tr>'
                 )
                 out += [
-                    f'<tr class="tt"><th>{escape(name)}</th>{counts(c)}<td class="m">{escape(state)}</td><td></td></tr>'
-                    for name, state, c in rowset
+                    f'<tr class="tt"><th>{escape(name)}</th>{counts(c)}{trend(series)}<td class="m">{escape(state)}</td><td></td></tr>'
+                    for name, state, c, series in rowset
                 ]
     out.append(
-        f'<tr class="tb"><th>{OTHER}</th>{counts(at(whole, OTHER))}<td></td><td></td></tr>'
+        f'<tr class="tb"><th>{OTHER}</th>{counts(at(whole, OTHER))}{trend([at(y, OTHER) for y in branch_years])}<td></td><td></td></tr>'
     )
     return (
-        '<div class="scroll"><table class="counts themes tree"><tr><th>Branch, area, topic, feature</th><th>Complaints</th>'
-        "<th>Praise</th><th>Requests</th><th>Products shipping</th><th>Our backlog</th></tr>"
+        f'<div class="scroll"><table class="counts themes tree" data-years="{",".join(shown)}" data-min="{MIN_YEAR}">'
+        "<tr><th>Branch, area, topic, feature</th><th>Complaints</th><th>Praise</th><th>Requests</th>"
+        f'<th class="yr">Mix by year<span><i>{first}</i><i>{last}</i></span></th><th>Products shipping</th><th>Our backlog</th></tr>'
         f'{"".join(out)}</table></div><p class="note">Each point of each comment was placed by a decision model, on an '
         f"area and, for the products whose releases we read, on a feature (its row shows from {MIN_COMMENTS} comments, "
         f'with its release state). <a href="{escape(link)}">The feature tree</a> has the features and backlog items.</p>'
+        f'<p class="note">Each column of a graph is one year\'s mix for that row: <i class="complaint">complaints</i> at '
+        f'the bottom, then <i class="praise">praise</i>, then <i class="request">requests</i>. It shows shares, not volume; '
+        f"point at a column for the numbers. A year with fewer than {MIN_YEAR} comments is a flat mark. {undated:,} "
+        "comments have no full date and are left out. The products and sources we collected differ from year to year, so "
+        "open the quotes before calling a change a trend.</p>"
     )
