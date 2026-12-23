@@ -875,6 +875,8 @@ Translations are Claude Haiku's. Apple has no link per review, so those links op
         f"{src_counted['s']:,} from app stores and {src_counted['w']:,} from elsewhere, sorted into {len(tax)} topics as praise, complaint "
         'or request. A count is a number of collected comments, never a share of users. <a href="#method">How it was built</a>.'
     )
+    if placed:
+        lede += ' <a href="#tree">See the comments on the feature tree</a>.'
     do_tabs = "".join(f'<a href="#overview-{k}">{t}</a>' for k, t, _ in do_secs)
     overview = (
         f'<section class="view" id="overview" data-where="What {product} should do" tabindex="-1"><span id="do"></span>'
@@ -950,7 +952,6 @@ Translations are Claude Haiku's. Apple has no link per review, so those links op
         *actor_items,
         group("themes", "Themes across products"),
         *theme_items,
-        *([group("tree", "On the feature tree")] if placed else []),
         group("matrix", "Complaints by product"),
         group("products", "By product", " ".join(names.values())),
         *product_items,
@@ -960,7 +961,8 @@ Translations are Claude Haiku's. Apple has no link per review, so those links op
     main_html = (
         '<div class="mapp" data-src="a" data-mode="1"><aside class="mside" id="mside" aria-label="Sections">'
         '<input type="search" id="mq" placeholder="Filter products and themes" aria-label="Filter products and themes" autocomplete="off">'
-        f'<nav aria-label="Sections"><a class="all" href="#overview">What {product} should do</a><ul>{"".join(side)}</ul></nav>'
+        f'<nav aria-label="Sections"><a class="all" href="#overview">What {product} should do</a>'
+        f"{'<a class="all" href="#tree">Comments on the feature tree</a>' if placed else ''}<ul>{''.join(side)}</ul></nav>"
         '<p class="small muted" id="mnone" role="status" hidden>Nothing matches.</p></aside><div class="mmain">'
         '<div class="mbar"><button class="btn" id="mpick" type="button" aria-controls="mside" aria-expanded="false">Sections</button><span id="mwhere"></span></div>'
         f'{controls}<div class="views">{"".join(views)}</div></div></div><div class="mscrim" id="mscrim"></div>'
