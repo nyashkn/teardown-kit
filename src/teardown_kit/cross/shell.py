@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 
 from teardown_kit.cross.portfolio import Portfolio
+from teardown_kit.releases.data import graphs
 from teardown_kit.site import stamp as st
 from teardown_kit.site.base import esc, minify_css
 
@@ -44,18 +45,23 @@ def playbooks_file(p: Portfolio) -> Path:
 
 
 def nav_for(p: Portfolio) -> dict[str, str]:
-    """The tabs of this portfolio: Money once any subject has `money/money.toml`, Playbooks once `data/playbooks.toml` is also there."""
+    """The tabs of this portfolio: Money once any subject has `money/money.toml`, Playbooks once `data/playbooks.toml` is also there,
+    Releases once any teardown beside the portfolio has a built change log."""
     nav = dict(NAV)
     method = nav.pop("method")
     if any(money_file(s.path).is_file() for s in p.subjects):
         nav["money"] = "Money"
         if playbooks_file(p).is_file():
             nav["playbooks"] = "Playbooks"
+    if graphs(p.root.parent, [s.path for s in p.subjects]):
+        nav["releases"] = "Releases"
     nav["method"] = method
     return nav
 
 
-def tabs(p: Portfolio, nav: dict[str, str], at: Path | None = None) -> list[tuple[str, str, str]]:
+def tabs(
+    p: Portfolio, nav: dict[str, str], at: Path | None = None
+) -> list[tuple[str, str, str]]:
     """(key, href, label) for the tab bar of a page in folder `at` (default: the site folder). Every `[[link]]` with a `tab`
     word is a tab too, before Method; its key is the linked file's name, so a page built by others can mark itself current."""
     at = p.site if at is None else at

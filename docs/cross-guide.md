@@ -103,6 +103,33 @@ A claim is independent when its host is not one of `vendor_domains`; on a host a
 
 Once any subject has a `money.toml`, the site gets a Money tab (and a Playbooks tab when `data/playbooks.toml` exists): `cross site` builds both pages, and `cross check` fails on a broken money rule or a page that is not what the files now produce. A rule failure builds nothing; a missing file is reported and the other pages still build.
 
+## Comments and learning pages
+
+Two pages a portfolio may add, each built from data in its own folder. The code is in the kit (`cross/comments/`,
+`cross/learning.py`); link each with a `[[link]]` in `portfolio.toml`.
+
+```
+teardown-kit cross comments collect apps|search|pages|video [product ...]   # network; writes feedback/raw
+teardown-kit cross comments judge run|kinds [--dry]                         # OpenRouter, costs money; cached, capped by CAP_USD
+teardown-kit cross comments check [draw|judge]                              # score hand.tsv -> method.toml, agreement.json
+teardown-kit cross comments build                                           # corpus, rows.jsonl, search_log.tsv, feedback.html
+teardown-kit cross comments selftest
+teardown-kit cross learning build [--relock] | check                        # learning.html and lock.json
+```
+
+Extra packages for the network steps come from `uv run --with`: `google-play-scraper` (collect apps), `yt-dlp[default]` and
+`bgutil-ytdlp-pot-provider` (collect video, with node and the PO-token server), `httpx` (judge, `check judge`).
+`collect search|pages` need the `parallel-cli` and `firecrawl` CLIs; quotes and page extraction use the `claude` CLI.
+
+`feedback/` holds `sources.toml` (`storefronts`, `actions`, `hand_reader`, `[actor_by_app]`, `[actor_by_community]`,
+`[vendor_forums]`, and `[[product]]`: `key`, `name`, `about`, `term`, `langs`, `match`, `search`, `youtube`, `trustpilot`, `vendor`,
+`hn`, `play`, `ios`, `play_langs`, `stored`, `stored_youtube_thread`, `files`, `note`), `taxonomy.md`, `web_urls.tsv`, `hand.tsv`,
+`hand_draw.jsonl`, `method.toml`, `raw/` and the actions file (`[[do]]`: `actor`, `title`, `detail`, `themes`).
+`learning/` holds `moves.toml` (`[page]`, `[[topic]]`, `[[move]]`, `[[idea]]`) and `lock.json`. `learning check` builds in
+memory and fails if the files on disk differ. Learning needs `cwebp` (brew install webp).
+
+The speakers, search angles and tie-breaks are written for education products; change them in the kit for another field.
+
 ## The gates
 
 `cross check` parses the built pages (not the model) and recomputes every score from the weights and what the pages show. It fails, one tagged line per problem, on: `[structure]`, `[anchor]`, `[a11y]`, `[stamp]`, `[evidence]` (a cited claim, review, decision, pattern or gap that is not in the subject's file or is quoted inexactly),

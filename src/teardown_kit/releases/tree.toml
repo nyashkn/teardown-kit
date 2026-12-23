@@ -1,0 +1,84 @@
+# The shared feature tree: every product's release lines hang from these nodes, so products can be compared branch by
+# branch. Ids are dotted: branch.area[.leaf]. Branch and area are fixed here; a product adds only leaves (depth 3).
+# Names follow the e-assessment lifecycle (author, deliver, score, report; 1EdTech QTI), 1EdTech OneRoster and LTI for
+# rostering and integrations, and ISO/IEC 25010 for the cross-cutting qualities.
+# MECE rule: a line goes under quality.* only when it names no capability. A translation, phone layout or speed-up of a
+# named capability stays under that capability.
+
+[author]
+name = "Authoring"
+"item" = ["Items", "Questions and item banks: writing, editing, generating them"]
+"test" = ["Test assembly", "Building an exam, quiz, assignment or activity from items"]
+"rubric" = ["Rubrics", "Rubrics, marking schemes, answer keys"]
+
+[learn]
+name = "Teaching and learning"
+"plan" = ["Planning", "Lesson, unit and course planning, curriculum and standards"]
+"content" = ["Teaching content", "Slides, worksheets, video, resource and activity libraries, including AI generators whose output is teaching material"]
+"create" = ["Student creation", "Student work tools and portfolios: drawing, recording, journals"]
+"practice" = ["Practice and tutoring", "Practice, quizzes for learning, AI tutor, study aids"]
+"live" = ["Live teaching", "Live lessons, presenting, classroom sessions and the teacher's live view of them"]
+
+[deliver]
+name = "Delivery"
+"assign" = ["Assigning", "Publishing, scheduling, deadlines, accommodations"]
+"session" = ["Sitting and submitting", "The student's session, saving, uploads and hand-in"]
+"paper" = ["Paper capture", "Printing, page codes, scanning and uploading paper work"]
+
+[integrity]
+name = "Integrity"
+"proctor" = ["Proctoring", "Camera, lock-down, randomising, anti-cheating in the session"]
+"similarity" = ["Similarity and AI detection", "Plagiarism matching, AI-writing detection, authorship"]
+
+[score]
+name = "Scoring"
+"auto" = ["Automated scoring", "Machine or AI marking: accuracy, modes, grouping, batch runs"]
+"human" = ["Marking and moderation", "A person marks, reviews, overrides, moderates, regrades"]
+"feedback" = ["Feedback", "Comments and feedback given to learners"]
+
+[report]
+name = "Reporting"
+"results" = ["Results and gradebook", "Scores learners and staff see, release, gradebook, exports"]
+"analytics" = ["Analytics", "Charts and insight about items, learners, classes, use"]
+
+[roster]
+name = "Rostering and access"
+"class" = ["Classes and enrolment", "Courses, classes, rosters, enrolment, co-teachers"]
+"account" = ["Accounts and sign-in", "Sign-up, login, passwords, onboarding"]
+
+[integrate]
+name = "Integrations"
+"lms" = ["LMS, SIS and tools", "LTI, grade passback, Google Classroom, SIS sync, APIs, extensions"]
+
+[engage]
+name = "Communication"
+"family" = ["Families", "Parent and family views and messaging"]
+"message" = ["Messages and notifications", "Messaging, announcements, email and push"]
+"support" = ["Help and training", "Help, support, tutorials, community, training"]
+
+[assist]
+name = "AI assistant"
+"agent" = ["Assistant", "A chat or agent that works across the product"]
+"tools" = ["Teacher AI tools", "Stand-alone AI generators for tasks that do not produce teaching material, such as emails and admin"]
+
+[admin]
+name = "Administration"
+"org" = ["Institution admin", "School, district or university administration, roles, controls, branding"]
+"billing" = ["Plans and billing", "Prices, plans, payments, usage limits"]
+"safety" = ["Student safety", "Safety and wellbeing alerts, content filters and moderation that protect learners"]
+
+[quality]
+name = "Cross-cutting qualities"
+"localisation" = ["Languages", "Translation and localisation not tied to one capability"]
+"usability" = ["Usability and accessibility", "Design, navigation, accessibility, phone layout in general"]
+"reliability" = ["Performance and reliability", "Speed, stability, backend work"]
+"security" = ["Security and privacy", "Data protection, access control, compliance"]
+
+[vendor]
+name = "Vendor's own"
+"public" = ["Public website", "Marketing site, pricing pages, public demo, content"]
+"internal" = ["Internal tools", "Tools for the vendor's own staff"]
+
+[other]
+name = "Adjacent products"
+"adjacent" = ["Adjacent products", "A separate product under the same name, such as interviews"]

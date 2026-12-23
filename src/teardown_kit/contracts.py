@@ -73,6 +73,26 @@ class Verdict(BaseModel):
     refusal: bool = False  # answer-or-refusal: never a silent guess
 
 
+class DecisionRequest(BaseModel):
+    """One Decisions API call: `body` is sent as is, `meta` is stored with the answer."""
+
+    meta: dict[str, str]
+    body: dict
+
+
+class DecisionRow(BaseModel):
+    """One cached answer of a decision model."""
+
+    product: str
+    id: str
+    qset: str
+    key: str  # sha1 of the request body
+    model: str
+    cost: float = 0
+    tokens: int | None = None
+    answers: dict
+
+
 class Block(BaseModel):
     id: str
     name: str

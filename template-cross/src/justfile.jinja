@@ -37,6 +37,14 @@ check:
 selftest:
     {{ '{{ tk }}' }} cross selftest
 
+# what users say: the offline page from feedback/ (collect and judge first; see docs/cross-guide.md in the kit)
+comments:
+    {{ '{{ tk }}' }} cross comments build
+
+# the learning page from learning/moves.toml
+learning:
+    {{ '{{ tk }}' }} cross learning build
+
 # score, write the pack, build the site, then the gate
 rebuild: score pack site check
 

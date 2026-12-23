@@ -2,6 +2,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+import pytest
 import yaml
 
 from teardown_kit import reviews, runner
@@ -33,6 +34,8 @@ def seed(tmp_path, url, name="in"):
 
 def test_itunes_reviews_reads_the_public_feed_and_drops_names(tmp_path):
     def fetch(url, timeout):
+        if "/lookup?" in url:
+            return 200, json.dumps({"results": [{"trackId": 123}]}).encode()
         if "country=ke" in url or "/ke/" in url:
             return 403, b"nope"
         return 200, json.dumps({"feed": {"entry": [RSS_ENTRY]}}).encode()
@@ -126,12 +129,57 @@ def test_play_reviews_sweeps_languages_and_a_refusal_is_a_gap(tmp_path):
         "play",
         d,
         tmp_path / "o",
-        params={"scraper": FakePlay(fail_lang="hi"), "langs": "en,hi", "pause": 0},
+        params={
+            "scraper": FakePlay(fail_lang="hi"),
+            "fetch": lambda url, timeout: (200, b""),
+            "langs": "en,hi",
+            "pause": 0,
+        },
     )
     got = runner.read_records(tmp_path / "o", Review)
     assert got[0].id == "p1" and got[0].gap is None and got[0].script == "latin"
     assert got[1].gap == "blocked" and got[1].app == "com.x"
     assert "Reviewer" not in json.dumps([r.model_dump() for r in got])
+
+
+@pytest.mark.parametrize(
+    ("provider", "url", "answer"),
+    [
+        ("play", "https://play.google.com/store/apps/details?id=com.gone", (404, b"")),
+        (
+            "itunes",
+            "https://apps.apple.com/us/app/x/id404",
+            (200, b'{"resultCount": 0, "results": []}'),
+        ),
+    ],
+)
+def test_a_delisted_app_is_a_gap_record_and_no_reviews(tmp_path, provider, url, answer):
+    asked = []
+
+    def fetch(looked_up, timeout):
+        asked.append(looked_up)
+        return answer
+
+    class StillServes(FakePlay):  # Play hands out reviews for delisted packages
+        def reviews(self, *a, **kw):
+            raise AssertionError("reviews pulled for a delisted app")
+
+    d = seed(tmp_path, url)
+    runner.run_stage(
+        "reviews",
+        provider,
+        d,
+        tmp_path / "o",
+        params={
+            "fetch": fetch,
+            "scraper": StillServes(fail_lang=None),
+            "storefronts": "us,ke",
+            "pause": 0,
+        },
+    )
+    got = runner.read_records(tmp_path / "o", Review)
+    assert [(r.gap, r.rating) for r in got] == [("absent", None)]
+    assert not any("rss/customerreviews" in u for u in asked)
 
 
 def test_play_listing_writes_a_text_view_and_a_gap(tmp_path):

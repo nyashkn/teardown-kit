@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What they shipped</title>
+  <script>try{if(localStorage.getItem('tk-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <style>
+    :root {
+      --paper: #f6f3ea;
+      --card: #fffefa;
+      --tint: #ece8da;
+      --ink: #1d2230;
+      --ink2: #394156;
+      --muted: #586075;
+      --line: #d6d0bd;
+      --red: #c0272d;
+      --link: #1a4fa0;
+      --new: #1c5bbd;
+      --better: #1b7a46;
+      --fix: #9a5a00;
+      --routine: #a8a292;
+      --heat: 28, 91, 189;
+      --s-retired: #b3262b;
+      --s-new: #1c5bbd;
+      --s-investing: #1b7a46;
+      --s-maintaining: #4c6578;
+      --s-dormant: #94520a
+    }
+
+    :root[data-theme=dark] {
+      --paper: #12151c;
+      --card: #1a1e29;
+      --tint: #1c212c;
+      --ink: #e9ebf1;
+      --ink2: #c7ccda;
+      --muted: #a2a9bb;
+      --line: #313849;
+      --red: #ff7a72;
+      --link: #8db6ff;
+      --new: #7fb0ff;
+      --better: #6fd093;
+      --fix: #f0b45a;
+      --routine: #5d6578;
+      --heat: 127, 176, 255;
+      --s-retired: #ff7a72;
+      --s-new: #7fb0ff;
+      --s-investing: #6fd093;
+      --s-maintaining: #9ab4c6;
+      --s-dormant: #f0b45a
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 13.5px/1.45 system-ui, sans-serif
+    }
+
+    h1,
+    h2,
+    h3,
+    q {
+      font-family: Charter, "Iowan Old Style", Georgia, serif;
+      text-wrap: balance
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 2px
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 4px
+    }
+
+    h3 {
+      font-size: 15px;
+      margin: 12px 0 4px
+    }
+
+    a {
+      color: var(--link)
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: left
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 1px
+    }
+
+    header {
+      padding: 16px 20px 0
+    }
+
+    .sub {
+      color: var(--muted);
+      max-width: 95ch
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      display: flex;
+      gap: 4px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 6px 20px 0;
+      overflow-x: auto
+    }
+
+    nav button {
+      padding: 6px 12px;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap
+    }
+
+    nav button[aria-current=true] {
+      border-color: var(--red);
+      font-weight: 600
+    }
+
+    nav .theme {
+      margin-left: auto;
+      color: var(--muted)
+    }
+
+    main {
+      padding: 16px 20px 40px
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+
+    .chip {
+      display: inline-block;
+      font-size: 11px;
+      border: 1px solid var(--line);
+      padding: 0 6px;
+      margin: 0 4px 2px 0;
+      color: var(--ink2);
+      white-space: nowrap
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em
+    }
+
+    .new {
+      color: var(--new)
+    }
+
+    .better {
+      color: var(--better)
+    }
+
+    .fix {
+      color: var(--fix)
+    }
+
+    .s-retired {
+      --s: var(--s-retired)
+    }
+
+    .s-new {
+      --s: var(--s-new)
+    }
+
+    .s-investing {
+      --s: var(--s-investing)
+    }
+
+    .s-maintaining {
+      --s: var(--s-maintaining)
+    }
+
+    .s-dormant {
+      --s: var(--s-dormant)
+    }
+
+    .state {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--s);
+      border: 1px solid var(--s);
+      padding: 0 6px;
+      white-space: nowrap
+    }
+
+    .filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 12px
+    }
+
+    .filter button {
+      border: 1px solid var(--line);
+      padding: 3px 10px
+    }
+
+    .filter button[aria-current=true] {
+      border-color: var(--red);
+      background: var(--card);
+      font-weight: 600
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+      text-align: left;
+      font-weight: 600
+    }
+
+    td,
+    th {
+      padding: 4px 10px 4px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top
+    }
+
+    .n {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap
+    }
+
+    .f {
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--line);
+      text-underline-offset: 3px
+    }
+
+    .f:hover {
+      text-decoration-color: var(--red)
+    }
+
+    .half {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 26px;
+      width: max(96px, calc(var(--bars) * 9px))
+    }
+
+    .half b {
+      flex: 1;
+      background: var(--s);
+      min-height: 1px
+    }
+
+    .tree {
+      min-width: 980px;
+      border-top: 2px solid var(--ink)
+    }
+
+    .tr {
+      display: grid;
+      grid-template-columns: minmax(280px, 2.2fr) minmax(170px, 1fr) max(110px, calc(var(--bars) * 9px)) 90px minmax(140px, 1fr) 96px;
+      gap: 10px;
+      align-items: center;
+      padding: 3px 4px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .tree summary {
+      cursor: pointer;
+      list-style: none
+    }
+
+    .tree summary::-webkit-details-marker {
+      display: none
+    }
+
+    .tree summary>span:first-child::before {
+      content: "▸";
+      display: inline-block;
+      width: 14px;
+      color: var(--muted)
+    }
+
+    .tree details[open]>summary>span:first-child::before {
+      content: "▾"
+    }
+
+    .d1 {
+      background: var(--tint);
+      font-weight: 700
+    }
+
+    .d2 {
+      font-weight: 600
+    }
+
+    .d2>span:first-child {
+      padding-left: 20px
+    }
+
+    .d3 {
+      font-weight: 400
+    }
+
+    .d3>span:first-child {
+      padding-left: 54px
+    }
+
+    div.d2>span:first-child {
+      padding-left: 34px
+    }
+
+    .id {
+      font: 11px ui-monospace, Menlo, monospace;
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 6px
+    }
+
+    .mix .state {
+      margin-right: 3px
+    }
+
+    .head-row {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted)
+    }
+
+    .group {
+      margin: 0 0 26px
+    }
+
+    .group h2 span {
+      font: 13px system-ui, sans-serif;
+      color: var(--muted);
+      margin-left: 10px
+    }
+
+    .mx {
+      display: grid;
+      grid-template-columns: 130px repeat(var(--users), minmax(150px, 1fr));
+      gap: 4px;
+      min-width: calc(130px + var(--users) * 162px)
+    }
+
+    .mx>div {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 6px 8px
+    }
+
+    .mx>.h0 {
+      background: none;
+      border-color: transparent;
+      font-weight: 600
+    }
+
+    .mx .i {
+      display: block;
+      width: 100%;
+      padding: 1px 0
+    }
+
+    .map {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(var(--stages), minmax(148px, 1fr));
+      gap: 0 26px;
+      min-width: calc(var(--stages) * 174px);
+      align-items: start
+    }
+
+    .map svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible
+    }
+
+    .map path {
+      fill: none;
+      stroke: var(--muted);
+      stroke-width: 1;
+      opacity: .35
+    }
+
+    .map path.on {
+      stroke: var(--red);
+      stroke-width: 2;
+      opacity: 1
+    }
+
+    .map.sel path:not(.on) {
+      opacity: .08
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .col h3 {
+      font: 600 11px system-ui, sans-serif;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin: 0 0 2px;
+      min-height: 32px
+    }
+
+    .node {
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border: 1px solid var(--s);
+      border-left-width: 6px;
+      padding: 3px 7px;
+      width: 100%;
+      line-height: 1.25
+    }
+
+    .node small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .map.sel .node:not(.on) {
+      opacity: .3
+    }
+
+    .node.on {
+      outline: 2px solid var(--red)
+    }
+
+    .era {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 18px;
+      border-top: 2px solid var(--ink);
+      padding: 12px 0 22px
+    }
+
+    .era .when {
+      font-variant-numeric: tabular-nums;
+      color: var(--red);
+      font-weight: 600
+    }
+
+    .era p {
+      margin: 6px 0;
+      color: var(--ink2)
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 8px;
+      align-content: start
+    }
+
+    .m {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      display: block;
+      width: 100%
+    }
+
+    .m:hover,
+    .m:focus-visible {
+      border-color: var(--red)
+    }
+
+    .m small {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums
+    }
+
+    .m span.t {
+      display: block;
+      margin: 2px 0 4px
+    }
+
+    .key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      margin: 0 0 12px
+    }
+
+    .key i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 5px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 230px repeat(var(--n), minmax(34px, 1fr));
+      gap: 2px;
+      min-width: 1050px;
+      align-items: center
+    }
+
+    .grid .h {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums
+    }
+
+    .grid .lab {
+      padding-right: 8px;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .c {
+      height: 26px;
+      text-align: center;
+      font-size: 11px;
+      position: relative;
+      font-variant-numeric: tabular-nums;
+      width: 100%
+    }
+
+    button.c {
+      text-align: center
+    }
+
+    .c.star::after {
+      content: "★";
+      position: absolute;
+      top: -4px;
+      right: 1px;
+      color: var(--red);
+      font-size: 10px
+    }
+
+    .c.on {
+      outline: 2px solid var(--red)
+    }
+
+    .bars {
+      height: 110px;
+      display: flex;
+      flex-direction: column-reverse;
+      align-self: end
+    }
+
+    .bars b {
+      display: block;
+      width: 100%
+    }
+
+    aside {
+      position: fixed;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: min(460px, 100%);
+      background: var(--card);
+      border-left: 2px solid var(--red);
+      padding: 14px 16px;
+      overflow: auto;
+      z-index: 5
+    }
+
+    aside .x {
+      float: right;
+      font-size: 18px
+    }
+
+    aside article {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 0
+    }
+
+    aside q {
+      display: block;
+      font-size: 14px
+    }
+
+    aside ul {
+      padding-left: 18px;
+      margin: 4px 0
+    }
+
+    @media (max-width:800px) {
+      .era {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1 id="title">What they shipped</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+  <aside id="panel" hidden aria-live="polite"></aside>
+  <script>
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    const RAW = /*DATA*/null;
+    // every string from the data files is escaped once here; bullet text is escaped where it is quoted
+    const deep = v => typeof v === 'string' ? esc(v) : Array.isArray(v) ? v.map(deep) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) : v;
+    const D = deep({...RAW, bullets: []});
+    const B = RAW.bullets.map(([id, date, precision, cap, persona, type, feature, move, text]) => ({id, date, precision, cap, persona, type, feature, move, text}));
+    const byId = Object.fromEntries(B.map(b => [b.id, b]));
+    const F = Object.fromEntries(D.features.map(f => [f.key, f]));
+    const USERS = D.users;
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const day = b => `${b.precision === 'month' ? '' : +b.date.slice(8, 10) + ' '}${MON[+b.date.slice(5, 7) - 1]} ${b.date.slice(0, 4)}`;
+    const within = (b, p) => b.date >= p.from && b.date < p.to;
+    const name = t => D.caps[t];
+    const $ = id => document.getElementById(id);
+    const count = (list, f) => list.reduce((o, x) => (o[f(x)] = (o[f(x)] || 0) + 1, o), {});
+    const rank = Object.keys(D.states);
+    const byState = (a, b) => rank.indexOf(a.state) - rank.indexOf(b.state) || b.ids.length - a.ids.length;
+    const badge = k => `<span class="state s-${k}">${D.states[k][0]}</span>`;
+    const mid = id => `<span class="id">${id}</span>`;
+    const fbtn = (f, cls = 'f') => `<button class="${cls}" data-feature="${f.key}">${f.name}</button>`;
+    const users = f => f.users.map(u => `<span class="chip">${USERS[u]}</span>`).join('');
+    const halves = f => D.periods.map(p => f.ids.filter(i => within(byId[i], p)).length);
+    const spark = f => {const h = halves(f), top = Math.max(...h); return `<div class="half s-${f.state}" style="--bars:${h.length}" title="${D.periods.map((x, i) => x.label + ': ' + h[i]).join(', ')}">${h.map(n => `<b style="height:${n / top * 100}%"></b>`).join('')}</div>`;};
+    const lately = f => f.ids.filter(i => byId[i].date >= D.since).length;
+    const CHANGES = ['extended', 'improved', 'fixed', 'removed'];
+    const moves = f => CHANGES.map(k => [k, f.ids.filter(i => byId[i].move === k).length]).filter(x => x[1]).map(([k, n]) => `${n} ${D.moves[k][0].toLowerCase()}`).join(' · ');
+    const jobLink = j => `<a href="${D.links.jobs}#det-${j}" target="_blank">${j}</a> ${D.jobs[j][1]} <span class="chip">${D.jobs[j][0]}</span>`;
+    const itemLink = i => `<a href="${D.links.backlog}#det-${i}" target="_blank">${i}</a> ${D.items[i]}`;
+    const caps = Object.keys(D.caps).map(t => {
+      const all = B.filter(b => b.cap === t && b.move !== 'routine');
+      return {t, all: B.filter(b => b.cap === t), ms: D.miles.filter(m => m.cap === t), first: (all[0] || {date: '9999'}).date};
+    }).filter(x => x.all.length && x.first !== '9999').sort((a, b) => a.first.localeCompare(b.first));
+    const card = (m, i) => `<button class="m" data-mile="${i}"><small><span>${day(m)}</span><span>${name(m.cap)}</span></small><span class="t">${m.title}</span></button>`;
+    const quote = (b, label) => `<article><time>${day(b)}</time> <span class="chip">${label}</span><q>${esc(b.text)}</q></article>`;
+
+    function open_(html) {const p = $('panel'); p.hidden = false; p.innerHTML = '<button class="x" aria-label="Close">✕</button>' + html; p.scrollTop = 0;}
+    const panel = (title, list) => open_(`<h2>${title}</h2><p class="sub">${list.length} release-note bullet${list.length === 1 ? '' : 's'}, in their words</p>${list.map(b => quote(b, D.moves[b.move][0])).join('')}`);
+
+    function feature(k) {
+      const f = F[k], rel = D.edges.filter(e => e.from === k || e.to === k), h = halves(f);
+      const bs = f.ids.map(i => byId[i]), wide = bs.filter(b => b.move === 'extended');
+      open_(`<h2>${f.name}${mid(f.key)}</h2><p class="sub">${D.branches.find(x => f.key.startsWith(x.id + '.')).name} › ${D.caps[f.cap]}</p><p>${badge(f.state)} <span class="sub">${D.states[f.state][1]}</span></p><p class="sub">${f.what}.</p><p>${users(f)}</p>${spark(f)}
+    <p class="sub">${D.periods.map((x, i) => `${x.label}: ${h[i]}`).join(' · ')}<br>First ${day(bs[0])}, last ${day(bs.at(-1))}${moves(f) ? '. ' + moves(f) : ''}</p>
+    <h3>Connected to</h3>${rel.length ? `<ul>${rel.map(e => e.from === k ? `<li>${e.rel} ${fbtn(F[e.to])}</li>` : `<li>${fbtn(F[e.from])} ${e.rel} this</li>`).join('')}</ul>` : '<p class="sub">Nothing else in the product, as far as the notes show.</p>'}
+    ${f.jobs.length ? `<h3>${D.reader} jobs it serves</h3><ul>${f.jobs.map(j => `<li>${jobLink(j)}</li>`).join('')}</ul>` : ''}
+    ${f.backlog.length ? `<h3>${D.reader} backlog items near it</h3><ul>${f.backlog.map(i => `<li>${itemLink(i)}</li>`).join('')}</ul>` : ''}
+    ${wide.length ? `<h3>How it was extended</h3>${wide.map(b => quote(b, D.moves[b.move][0])).join('')}` : ''}
+    <h3>Whole history</h3>${bs.map(b => quote(b, D.moves[b.move][0])).join('')}`);
+    }
+
+    function drawMap() {
+      const map = document.querySelector('.map'); if (!map) return;
+      const svg = map.querySelector('svg'), o = map.getBoundingClientRect();
+      svg.innerHTML = D.edges.map(e => {
+        const [a, b] = [e.from, e.to].map(k => map.querySelector(`[data-feature="${k}"]`).getBoundingClientRect());
+        const same = Math.abs(a.left - b.left) < 5, right = b.left > a.left;
+        const x1 = (same || right ? a.right : a.left) - o.left, x2 = (same ? b.right : right ? b.left : b.right) - o.left;
+        const y1 = a.top + a.height / 2 - o.top, y2 = b.top + b.height / 2 - o.top, dx = same ? 22 : (x2 - x1) / 2;
+        return `<path data-e="${e.from} ${e.to}" d="M${x1} ${y1}C${x1 + dx} ${y1} ${same ? x2 + dx : x2 - dx} ${y2} ${x2} ${y2}"/>`;
+      }).join('');
+    }
+    function pick(k) {
+      const map = document.querySelector('.map'); if (!map) return;
+      const near = new Set([k]);
+      map.querySelectorAll('path').forEach(p => {const [a, b] = p.dataset.e.split(' '); const hit = a === k || b === k; p.classList.toggle('on', hit); if (hit) near.add(a).add(b);});
+      map.querySelectorAll('.node').forEach(n => n.classList.toggle('on', near.has(n.dataset.feature)));
+      map.classList.add('sel');
+    }
+    function close_() {$('panel').hidden = true; document.querySelector('.map')?.classList.remove('sel'); document.querySelectorAll('.map .on, .c.on').forEach(n => n.classList.remove('on'));}
+
+    const views = {
+      tree: ['Feature tree', sel => {
+        const mine = D.features.filter(f => !sel || f.users.includes(sel));
+        const under = id => mine.filter(f => f.key === id || f.key.startsWith(id + '.')).sort((a, b) => a.key.localeCompare(b.key));
+        const bars = (fs, cls) => {const h = D.periods.map(p => fs.reduce((n, f) => n + f.ids.filter(i => within(byId[i], p)).length, 0)), top = Math.max(1, ...h); return `<div class="half ${cls}" title="${D.periods.map((x, i) => x.label + ': ' + h[i]).join(', ')}">${h.map(n => `<b style="height:${n / top * 100}%"></b>`).join('')}</div>`;};
+        const total = fs => `${fs.reduce((n, f) => n + lately(f), 0)} / ${fs.reduce((n, f) => n + f.ids.length, 0)}`;
+        const last = fs => day(fs.map(f => byId[f.ids.at(-1)]).sort((a, b) => b.date.localeCompare(a.date))[0]);
+        const mix = fs => rank.map(k => [k, fs.filter(f => f.state === k).length]).filter(x => x[1]).map(([k, n]) => `<span class="state s-${k}" title="${D.states[k][0]}">${n} ${D.states[k][0].toLowerCase()}</span>`).join('');
+        const rollup = (tag, depth, name, id, fs) => `<${tag} class="tr d${depth}"><span>${name}${mid(id)}</span><span class="mix">${mix(fs)}</span><span>${bars(fs, 's-maintaining')}</span><span class="n">${total(fs)}</span><span class="sub">${fs.length} feature${fs.length === 1 ? '' : 's'}</span><span class="n">${last(fs)}</span></${tag}>`;
+        const leaf = (f, depth) => `<div class="tr d${depth} s-${f.state}"><span>${fbtn(f)}${mid(f.key)}</span><span>${badge(f.state)}</span><span>${spark(f)}</span><span class="n">${lately(f)} / ${f.ids.length}</span><span>${users(f)}</span><span class="n">${day(byId[f.ids.at(-1)])}</span></div>`;
+        const node = a => {
+          const fs = under(a.id);
+          if (!fs.length) return '';
+          if (fs.length === 1 && fs[0].key === a.id) return leaf(fs[0], 2);
+          return `<details open>${rollup('summary', 2, a.name, a.id, fs)}${fs.map(f => leaf(f, 3)).join('')}</details>`;
+        };
+        return `<div class="filter">${[['', 'Everyone'], ...Object.entries(USERS)].map(([k, v]) => `<button data-go="tree${k ? '/' + k : ''}" aria-current="${k === (sel || '')}">${v}</button>`).join('')}</div>
+    <p class="sub">Every feature the notes name, filed on the tree all products share, each in one state as of ${D.asof}. "Lately" means ${D.lately}. Dormant can mean finished, not abandoned. Press a name for its history and links.</p>
+    <p>${rank.map(k => `${badge(k)} <b>${mine.filter(f => f.state === k).length}</b>`).join(' &nbsp; ')}</p>
+    <div class="scroll"><div class="tree" style="--bars:${D.periods.length}"><div class="tr head-row"><span>Branch, area, feature</span><span>State</span><span>By ${D.long ? 'quarter' : 'half-year'}, ${D.periods[0].label} → ${D.periods.at(-1).label}</span><span>Lately / all</span><span>Users / size</span><span>Last change</span></div>
+    ${D.branches.map(b => {const fs = under(b.id); return fs.length ? `<details open>${rollup('summary', 1, b.name, b.id, fs)}${b.areas.map(node).join('')}</details>` : '';}).join('')}</div></div>`;
+      }],
+
+      users: ['By user', () => {
+        const cols = Object.entries(USERS), mine = u => D.features.filter(f => f.users.includes(u));
+        return `<p class="sub">For each kind of user, every feature they use, sorted into one state. A feature two kinds of user share appears under both. The bottom row counts what was done to their features.</p>
+    <div class="scroll"><div class="mx" style="--users:${cols.length}"><div class="h0"></div>${cols.map(([u, n]) => `<div class="h0">${n} <span class="sub">${mine(u).length} features</span></div>`).join('')}
+    ${rank.map(k => `<div class="h0">${badge(k)}</div>` + cols.map(([u]) => `<div>${mine(u).filter(f => f.state === k).sort(byState).map(f => fbtn(f, 'i')).join('')}</div>`).join('')).join('')}
+    <div class="h0">What was done</div>${cols.map(([u]) => {const ids = mine(u).flatMap(f => f.ids); return `<div class="n">${['added', ...CHANGES].map(m => `${D.moves[m][0]} <b>${ids.filter(i => byId[i].move === m).length}</b>`).join('<br>')}</div>`;}).join('')}
+    </div></div>`;
+      }],
+
+      map: ['Feature map', () => `<p class="sub">How features hand work to each other, one column per branch of the tree. Colour is the state and the number is changes. Press a feature to light up what it connects to. The links are our reading of what the notes describe.</p>
+    <p>${rank.map(badge).join(' ')}</p><div class="scroll"><div class="map" style="--stages:${D.branches.filter(b => D.features.some(f => f.key.startsWith(b.id + '.'))).length}"><svg aria-hidden="true"></svg>${D.branches.filter(b => D.features.some(f => f.key.startsWith(b.id + '.'))).map(b => `<div class="col"><h3>${b.name}</h3>${D.features.filter(f => f.key.startsWith(b.id + '.')).map(f => `<button class="node s-${f.state}" data-feature="${f.key}">${f.name}<small>${D.states[f.state][0]} · ${f.ids.length}</small></button>`).join('')}</div>`).join('')}</div></div>`],
+
+      jobs: [`${D.reader} jobs and backlog`, () => {
+        const rows = Object.keys(D.jobs).map(j => ({j, fs: D.features.filter(f => f.jobs.includes(j)).sort(byState)}));
+        const items = Object.keys(D.items).map(i => ({i, fs: D.features.filter(f => f.backlog.includes(i)).sort(byState)})).filter(x => x.fs.length)
+          .sort((a, b) => rank.indexOf(a.fs[0].state) - rank.indexOf(b.fs[0].state) || a.i.localeCompare(b.i, undefined, {numeric: true}));
+        const list = fs => fs.map(f => `${fbtn(f)} ${badge(f.state)}`).join(' &nbsp; ');
+        const pushing = r => r.fs.some(f => f.state === 'investing' || f.state === 'new');
+        const P = D.product;
+        return `<p class="sub">Where ${P}'s work meets our <a href="${D.links.jobs}" target="_blank">jobs to be done</a> and <a href="${D.links.backlog}" target="_blank">backlog</a>. The matching is our reading.</p>
+    <h2>All ${rows.length} jobs</h2><p class="sub">${rows.filter(pushing).length} have something ${P} is pushing on, ${rows.filter(r => r.fs.length && !pushing(r)).length} only features it is keeping up or has left, ${rows.filter(r => !r.fs.length).length} nothing from ${P}.</p>
+    <table><tr><th style="width:45%">Job</th><th>${P} features and their state</th></tr>${rows.map(r => `<tr><td>${jobLink(r.j)}</td><td>${list(r.fs) || `<span class="sub">Nothing from ${P}</span>`}</td></tr>`).join('')}</table>
+    <h2 style="margin-top:26px">${items.length} backlog items with a ${P} counterpart</h2><p class="sub">The other ${Object.keys(D.items).length - items.length} of ${Object.keys(D.items).length} have none. Items where ${P} is pushing come first.</p>
+    <table><tr><th style="width:45%">Backlog item</th><th>${P} features and their state</th></tr>${items.map(x => `<tr><td>${itemLink(x.i)}</td><td>${list(x.fs)}</td></tr>`).join('')}</table>`;
+      }],
+
+      story: ['The story', () => (D.eras.length ? D.eras : [{from: '0000', to: '9999', name: 'Milestones'}]).map(e => {
+        const inEra = x => x.date >= e.from && x.date <= e.to;
+        const c = count(B.filter(inEra), b => b.move);
+        const commits = Object.entries(D.commits).reduce((s, [m, n]) => s + (m >= e.from.slice(0, 7) && m <= e.to.slice(0, 7) ? n : 0), 0);
+        const when = d => `${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+        return `<section class="era"><div>${D.eras.length ? `<div class="when">${when(e.from)} – ${when(e.to)}</div>` : ''}<h2>${e.name}</h2><p>${e.about || ''}</p>
+      <p class="sub">${['added', 'extended', 'improved', 'fixed'].map(k => `${c[k] || 0} ${D.moves[k][0].toLowerCase()}`).join(' · ')}${commits ? `<br>${commits.toLocaleString('en')} commits reported` : ''}</p></div>
+      <div class="cards">${D.miles.map((m, i) => inEra(m) ? card(m, i) : '').join('')}</div></section>`;
+      }).join('')],
+
+      time: [D.long ? 'Quarter by quarter' : 'Month by month', () => {
+        const colour = {added: '--new', extended: '--fix', improved: '--better', fixed: '--red', removed: '--ink', routine: '--routine'};
+        const perC = D.cols.map(c => count(B.filter(b => within(b, c)), b => b.move));
+        const top = Math.max(...perC.map(c => Object.values(c).reduce((a, b) => a + b, 0)));
+        const full = D.long ? 42 : 14, unit = D.long ? 'quarter' : 'month';
+        const commits = D.cols.map(c => Object.entries(D.commits).reduce((s, [m, n]) => s + (m + '-01' >= c.from && m + '-01' < c.to ? n : 0), 0));
+        const cells = caps.map(x => `<div class="lab" title="${x.t}">${name(x.t)}</div>` + D.cols.map((col, i) => {
+          const list = x.all.filter(b => within(b, col));
+          if (!list.length) return `<div class="c" style="background:var(--tint)"></div>`;
+          const a = Math.min(1, .14 + list.length / full), star = x.ms.some(s => within(s, col));
+          return `<button class="c${star ? ' star' : ''}" style="background:rgba(var(--heat),${a});${a > .55 ? 'color:var(--card)' : ''}" data-cell="${x.t}|${i}" aria-label="${name(x.t)}, ${col.label}: ${list.length} changes">${list.length}</button>`;
+        }).join('')).join('');
+        return `<p class="key">${Object.entries(D.moves).map(([k, v]) => `<span><i style="background:var(${colour[k]})"></i>${v[0]}</span>`).join('')}${D.miles.length ? '<span><span style="color:var(--red)">★</span> milestone</span>' : ''}</p>
+    <p class="sub">Rows are capabilities in the order each first appeared, so the staircase is the order the product grew. Press a cell to read that ${unit}'s lines.</p>
+    <div class="scroll"><div class="grid" style="--n:${D.cols.length}">
+      <div class="lab">All changes</div>${perC.map((c, i) => `<div class="bars" title="${D.cols[i].label}: ${Object.entries(c).map(([k, v]) => v + ' ' + D.moves[k][0]).join(', ')}">${Object.keys(D.moves).map(k => `<b style="height:${(c[k] || 0) / top * 110}px;background:var(${colour[k]})"></b>`).join('')}</div>`).join('')}
+      ${Object.keys(D.commits).length ? `<div class="lab">Commits reported</div>${commits.map(n => `<div class="h">${n}</div>`).join('')}` : ''}
+      <div></div>${RAW.cols.map(c => `<div class="h">${c.head}</div>`).join('')}
+      ${cells}</div></div>`;
+      }],
+
+      method: ['How this was made', () => `<div style="max-width:70ch">
+    <h2>Source</h2><p>${D.source.about} The log used here has ${D.entries} dated entries and ${B.length} release-note bullets, ${D.range}. It is the vendor's own description. Nothing here was checked against the product.</p>
+    <h2>Labels</h2><p>${D.agreement}</p>
+    <h2>The tree</h2><p>Every product's lines are filed on one shared tree: branch, area, and where needed a feature under an area (the dotted ids). The judges choose among the areas; a line goes under Cross-cutting qualities only when it names no capability.</p>
+    <h2>States</h2><p>Decided from the dates of a feature's changes (routine lines aside), in this order; the first rule that fits is the state. "The last six months" means ${D.lately}.</p><ol>${rank.map(k => `<li>${badge(k)} ${D.states[k][1]}.</li>`).join('')}</ol>
+    <h2>Changes</h2><p>Every bullet is one of:</p><ul>${Object.values(D.moves).map(([n, what]) => `<li><b>${n}</b>: ${what}.</li>`).join('')}</ul>
+    <p>Users per feature, links between features, and the matches to our jobs and backlog are our reading. The whole graph is in <code>graph.json</code> beside this page.</p>
+    <h2>Read with care</h2><ul><li>A count is bullets, not effort; one launch can be one bullet.</li><li>Release notes rarely say something was removed, so a removed feature would look quiet.</li>${D.source.caveats.map(c => `<li>${c}</li>`).join('')}<li>Feature names, milestones and period names are our reading of the log.</li></ul></div>`],
+    };
+
+    // a tab with no data is not shown
+    if (!D.eras.length && !D.miles.length) delete views.story;
+    if (!D.edges.length) delete views.map;
+    if (!Object.keys(D.jobs).length) delete views.jobs;
+
+    function show() {
+      const [v, sel] = location.hash.slice(1).split('/');
+      const view = views[v] ? v : 'tree';
+      $('nav').innerHTML = Object.entries(views).map(([k, [label]]) => `<button data-go="${k}" aria-current="${k === view}">${label}</button>`).join('') + '<button class="theme">Light / dark</button>';
+      $('main').innerHTML = views[view][1](sel);
+      close_();
+      drawMap();
+    }
+    document.addEventListener('click', e => {
+      const t = e.target.closest('button'); if (!t) return;
+      const d = t.dataset;
+      if (d.feature) {pick(d.feature); feature(d.feature);}
+      else if (d.go) location.hash = d.go;
+      else if (d.mile) {const m = D.miles[d.mile]; panel(m.title, m.ids.map(i => byId[i]));}
+      else if (d.cell) {const [th, i] = d.cell.split('|'); close_(); t.classList.add('on'); panel(`${name(th)}, ${D.cols[i].label}`, B.filter(b => b.cap === th && within(b, D.cols[i])));}
+      else if (t.classList.contains('x')) close_();
+      else if (t.classList.contains('theme')) {const r = document.documentElement, next = r.dataset.theme === 'dark' ? 'light' : 'dark'; r.dataset.theme = next; try {localStorage.setItem('tk-theme', next);} catch (e) {}}
+    });
+    addEventListener('keydown', e => {if (e.key === 'Escape') close_();});
+    addEventListener('hashchange', () => {show(); scrollTo(0, 0);});
+    addEventListener('resize', drawMap);
+    const total = Object.values(RAW.commits).reduce((a, b) => a + b, 0);
+    document.title = `${RAW.product}: what they shipped`;
+    $('title').textContent = `${RAW.product}: what they shipped, and for whom`;
+    $('sub').textContent = `From ${RAW.source.short}: ${B.length} changes over ${D.months} months (${RAW.range})${total ? `, ${total.toLocaleString('en')} commits reported` : ''}. Press any feature, card or cell to read the source lines.`;
+    show();
+  </script>
+</body>
+
+</html>

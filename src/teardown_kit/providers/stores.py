@@ -3,8 +3,10 @@
 Public pages and public endpoints only: no login, no install, nothing posted, nobody contacted. Reviewer names and
 avatars are never stored (text, rating, date, version, helpful count and the developer's reply only). A store or
 storefront that refuses (403/429/402/5xx, a refusal page, an empty parse) becomes a gap record, never an absence; every
-request is paced by `pause`, so one store's rate limit does not become a block. A `google_play_scraper` import is
-deferred, so the other providers work without the dependency.
+request is paced by `pause`, so one store's rate limit does not become a block. Before any review pull the listing is
+looked up: Google Play goes on serving reviews for a delisted package, so an app that is not listed (or whose lookup is
+refused) yields one gap record and no reviews. A `google_play_scraper` import is deferred, so the other providers work
+without the dependency.
 
 Params are per function in its docstring; `fetch` (tests) and `scraper` (tests) replace the network and the library.
 """
@@ -21,7 +23,7 @@ import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
 
-from teardown_kit.contracts import Review, Seed, SourceDoc
+from teardown_kit.contracts import Gap, Review, Seed, SourceDoc
 from teardown_kit.registry import register
 from teardown_kit.reviews import rules, script_of, tag
 from teardown_kit.subject import seed_id
@@ -63,7 +65,7 @@ def app_of(url: str, fallback: str | None = None) -> tuple[str, str]:
     return "", fallback or ""
 
 
-def _gap(store: str, app: str, url: str, why: str) -> Review:
+def _gap(store: str, app: str, url: str, why: str, gap: Gap = "blocked") -> Review:
     return Review(
         id=f"{app}:{hashlib.sha1(url.encode()).hexdigest()[:8]}:gap",
         source="google_play" if store == "google_play" else "app_store",
@@ -71,8 +73,45 @@ def _gap(store: str, app: str, url: str, why: str) -> Review:
         url=url,
         country_basis=GAP_BASIS,
         text=f"gap: {why}"[:500],
-        gap="blocked",
+        gap=gap,
     )
+
+
+def _unlisted(
+    store: str, app: str, ccs: list[str], fetch, timeout: int, pause: float
+) -> Review | None:
+    """The gap record that replaces a review pull when the listing cannot be found; None when it is live. Play: the
+    public page in the first storefront (404 = delisted). App Store: the lookup API, storefront by storefront until
+    one lists the app."""
+    if store == "google_play":
+        url = f"{PLAY_URL.format(app=app)}&gl={ccs[0].upper()}"
+        status, _ = fetch(url, timeout)
+        if status == 200:
+            return None
+        if status == 404:
+            why = "listing not found (HTTP 404): delisted or wrong package"
+            return _gap(store, app, url, why, "absent")
+        why = f"listing lookup HTTP {status}; reviews not pulled"
+        return _gap(store, app, url, why)
+    refused, url = [], ""
+    for i, cc in enumerate(ccs):
+        if i and pause:
+            _sleep(pause)
+        url = LOOKUP.format(app=app, cc=cc.strip())
+        status, body = fetch(url, timeout)
+        try:
+            results = json.loads(body).get("results") if status == 200 else None
+        except ValueError:
+            results = None
+        if results:
+            return None
+        if results is None:
+            refused.append(f"{cc}: HTTP {status}")
+    if refused:
+        why = f"listing lookup refused ({', '.join(refused)}); reviews not pulled"
+        return _gap(store, app, url, why)
+    why = f"not listed in {', '.join(ccs)}: delisted or wrong id"
+    return _gap(store, app, url, why, "absent")
 
 
 # ---------------------------------------------------------------- iTunes (App Store): lookup + RSS, stdlib only
@@ -98,7 +137,7 @@ def _entry(e: dict, app: str, cc: str) -> Review | None:
         return None
 
 
-@register("reviews", "itunes", inp=Seed, out=Review, version="1")
+@register("reviews", "itunes", inp=Seed, out=Review, version="2")
 def itunes_reviews(recs: list[Seed], params: dict) -> list[Review]:
     """App Store reviews from the public RSS feeds, one per storefront. Params: storefronts (comma list, default
     us,gb,ke,ng,gh,in,za,ca,au), timeout (30), pause (0.5 s), fetch (tests). A refused storefront is a gap record.
@@ -110,6 +149,9 @@ def itunes_reviews(recs: list[Seed], params: dict) -> list[Review]:
     for s in recs:
         store, app = app_of(s.url, params.get("app"))
         if store != "app_store" or not app:
+            continue
+        if gone := _unlisted(store, app, ccs, fetch, timeout, pause):
+            out.append(gone)
             continue
         for i, cc in enumerate(ccs):
             if i and pause:
@@ -222,12 +264,13 @@ def _play_row(r: dict, app: str, lang: str, cc: str) -> Review:
     )
 
 
-@register("reviews", "play", inp=Seed, out=Review, version="1")
+@register("reviews", "play", inp=Seed, out=Review, version="2")
 def play_reviews(recs: list[Seed], params: dict) -> list[Review]:
     """Google Play reviews, swept over the interface languages the listing serves (Play filters by language, so a
     single-language pull misses reviews). Params: langs (default en,hi), country (us), pages (3), count (100),
-    timeout (60 once, via the library), pause (0.5 s), scraper (tests: an object with `reviews(...)` and Sort-like
-    constants), review_sort ('newest'). A failed pull is a gap record per (app, language), never an empty result."""
+    timeout (30, the listing lookup), pause (0.5 s), fetch (tests, the listing lookup), scraper (tests: an object with
+    `reviews(...)` and Sort-like constants), review_sort ('newest'). A delisted package is one gap record; a failed pull
+    is a gap record per (app, language), never an empty result."""
     scraper = params.get("scraper")
     if scraper is None:
         try:
@@ -249,10 +292,14 @@ def play_reviews(recs: list[Seed], params: dict) -> list[Review]:
     cc = str(params.get("country", "us"))
     pages, count = int(params.get("pages", 3)), int(params.get("count", 100))
     pause = float(params.get("pause", 0.5))
+    timeout, fetch = int(params.get("timeout", 30)), params.get("fetch") or _get
     out: list[Review] = []
     for s in recs:
         store, app = app_of(s.url, params.get("app"))
         if store != "google_play" or not app:
+            continue
+        if gone := _unlisted(store, app, [cc], fetch, timeout, pause):
+            out.append(gone)
             continue
         for lang in (x.strip() for x in langs):
             seen: dict[str, Review] = {}

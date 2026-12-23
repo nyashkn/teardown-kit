@@ -53,10 +53,35 @@ Do this by default; briefs forget apps. `just reviews` pulls the public reviews 
 (App Store via the public RSS feeds over a storefront list; Play via the public endpoint swept across interface languages,
 because Play serves reviews per language). `just store-listings` stores the listing text (installs, versions, permissions,
 what's new) as SourceDocs. `just themes` tags the reviews from `reviews.yml`: the themes are OUR READ, counts are keyword
-hits, and a page must say so and show the number read. A store or storefront that refuses is a gap record.
+hits, and a page must say so and show the number read. A store or storefront that refuses is a gap record. `just reviews`
+looks each listing up first: a delisted package or app id yields one gap record and no reviews (Google Play still serves
+reviews for delisted packages), so fix the URL in `subject.yml` to the listing the vendor ships now.
 
 Also check: links in the vendor's own JS bundle (an iOS app was found only there), APK mirrors, third-party videos, and
 the state/partner app when the product rides one.
+
+## 3b. Signed-in walks and onboarding emails (agent/manual, no command)
+
+Only with the owner's permission for the account: free sign-up, no payment or card trial, made-up class data. Drive the
+product in a browser (or a cloud phone for Android) and write:
+
+- `inside/walkthrough.md`: what was reached and what was not, then tables of `screen | what it shows`;
+- `inside/screens/<nn-name>.webp`: one picture per row, other people's names blurred;
+- `inside/emails.md`: every product mail to the sign-up address: minutes from the first mail, sender, subject, what it asks
+  (observed) and the move it shows (OUR READ).
+
+The learning page cites a screen as `subject:w:<stem>`: the stem needs a walkthrough table row naming `` `<stem>.webp` ``.
+A product that could not be entered is a recorded gap, never "no such feature".
+
+## 3c. Release logs (command + agent/manual)
+
+What the vendor shipped over time. Agent/manual: fetch the public change log into `releases/raw/`, write
+`releases/harvest.py`, `log.jsonl` (one change per line, the vendor's words) and `source.md`. Command:
+`teardown-kit releases init|label|diff|graph|build|check`, and `releases cross` across products; the feature, edge and
+override files are agent/manual. Guide: `docs/releases-guide.md`.
+
+App-store version notes: `just store-listings` keeps only the current version's "What's new" / "Recent changes"; no command
+collects their history, so a history is manual and belongs in `releases/`.
 
 ## 4. The decisions catalogue
 
@@ -86,6 +111,37 @@ decisions, the picks and the evidence, and its checks re-read the pages. Rebuild
 When two or more subjects are done, `teardown-kit cross init` scaffolds a portfolio folder (`portfolio.toml`, the rubric, empty judgement files) that reads them
 read-only: jobs to be done, a decision grid, a merged backlog, a whitespace list, a site with a re-weighting page, each gated. The agent writes the judgement files,
 the kit computes and checks. See `docs/cross-guide.md`.
+
+## 6c. Money (command + agent/manual)
+
+Agent/manual: `<subject>/money/money.toml` (parties, flows, facts, levers, gaps, each citing claims) for every subject, and the
+portfolio's `data/playbooks.toml`. Command: `teardown-kit money check`, then `money build`. Check numbers in lever outcome
+text by hand, and whether an "independent" result is really a founder or company interview: the gate cannot tell.
+Rules and evidence strength: `docs/cross-guide.md`.
+
+## 6d. Customer comments (command + agent/manual)
+
+What teachers, learners, parents and leaders say, from app stores and everywhere else. The portfolio's `feedback/` folder
+holds only data.
+
+| Step | Command (`teardown-kit cross comments ...`) or agent/manual |
+|---|---|
+| Products, app ids, search terms, vendor patterns, single-role apps, forums a vendor runs | agent/manual: `sources.toml` |
+| Topics and tie-breaks shown to the judges | agent/manual: `taxonomy.md` |
+| Gather | `collect apps`, `collect search`, `collect pages`, `collect video` (network; `web_urls.tsv` is edited by hand between search and pages) |
+| Dedupe | `build` writes `corpus.jsonl` first |
+| Label | `judge run`, `judge kinds` (OpenRouter, costs money, cached, capped by `CAP_USD`) |
+| Pick the judge | `check draw`; agent/manual: a second reader writes `hand.tsv` from the printed text alone; `check judge`; `check` |
+| "What the product should do" | agent/manual: the actions file named in `sources.toml` |
+| Page | `build` (offline; a Claude Haiku call only for a quote not yet cached), `selftest` |
+
+Before collecting, check that each app id is the listing the vendor ships now: `collect apps` does not look the listing up.
+
+## 6e. Learning page (command + agent/manual)
+
+Agent/manual: the portfolio's `learning/moves.toml`: topics, moves (each citing decisions, claims or walk screens), ideas and
+the `[page]` prose. Command: `teardown-kit cross learning build`, `cross learning check`. A cited decision whose title changed
+fails the build; re-read the line, then `build --relock`.
 
 ## 7. Running several products in parallel
 

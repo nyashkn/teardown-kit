@@ -33,6 +33,7 @@ source_modules =
     teardown_kit.flows
     teardown_kit.briefs
     teardown_kit.questions
+    teardown_kit.releases
     teardown_kit.contracts
 forbidden_modules =
     teardown_kit.providers

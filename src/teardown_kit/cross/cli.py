@@ -1,4 +1,4 @@
-"""`teardown-kit cross` commands: init | score | pack | site | check | selftest.
+"""`teardown-kit cross` commands: init | score | pack | site | check | selftest | comments | learning.
 
   init      scaffold a portfolio folder from the kit's `template-cross/` (copier)
   score     the ranking: write out/backlog.jsonl, or rank under another weights file or preset (nothing is written)
@@ -6,6 +6,8 @@
   site      build the HTML site (overview, jobs, grid, backlog, re-weight, whitespace, method)
   check     data, pack and pages: every reference resolves, every score recomputes, the engine ranks as the scorer does
   selftest  break copies of the pages one defect at a time and require the check to notice each
+  comments  what users say: collect | judge | build | check | selftest (see pages_cli.py)
+  learning  the learning-science page: build | check
 
 `score`, `pack` and `site` write nothing while the judgement files have a problem. See docs/cross-guide.md.
 """
@@ -125,6 +127,10 @@ def register(sub) -> None:
     t.add_argument("--site", type=Path)
     t.add_argument("--skip-parity", action="store_true")
     t.set_defaults(func=run)
+
+    from teardown_kit.cross import pages_cli
+
+    pages_cli.register(sp, folder)
 
 
 def _load(a):
