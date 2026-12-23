@@ -45,6 +45,10 @@ comments:
 learning:
     {{ '{{ tk }}' }} cross learning build
 
+# the combined view of every product's releases/graph.json (`site` includes it)
+releases:
+    {{ '{{ tk }}' }} releases cross --portfolio .
+
 # score, write the pack, build the site, then the gate
 rebuild: score pack site check
 

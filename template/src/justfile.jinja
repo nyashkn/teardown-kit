@@ -201,6 +201,22 @@ pipeline: seeds discover merge-seeds harvest extract dedupe derive assign gate d
 # everything a teardown needs except the briefs and the site
 all: pipeline verdicts video video-3p screens merge-screens classify flows lens gates reviews themes store-listings decisions
 
+# ---------------------------------------------------------------- releases: the vendor's change log, feature by feature over time
+# (docs/releases-guide.md in the kit; write releases/harvest.py -> releases/log.jsonl first)
+
+# starter releases/config.toml and features.tsv
+releases-init:
+    {{ '{{ tk }}' }} releases init --subject .
+
+# paid (OpenRouter), cached, hard spend cap
+releases-label cap="0.30":
+    {{ '{{ tk }}' }} releases label --subject . --cap {{ '{{ cap }}' }}
+
+# verbatim check, then releases/releases.html and graph.json
+releases:
+    {{ '{{ tk }}' }} releases check --subject .
+    {{ '{{ tk }}' }} releases build --subject .
+
 # ---------------------------------------------------------------- the site
 
 # build the HTML site from evidence/ and <subject>/site/*.toml (writes out/site and out/data.json)
