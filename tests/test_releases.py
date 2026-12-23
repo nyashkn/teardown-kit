@@ -131,7 +131,8 @@ def test_ids_survive_an_earlier_line(tmp_path):
         ("2025-01 2026-07 2026-07 2026-07 2026-07", "investing"),
         ("2025-01 " * 9 + "2026-07 2026-07 2026-07 2026-07", "maintaining"),  # 4 lately, but a smaller share
         ("2025-01 2026-07", "maintaining"),
-        ("2025-01 2025-01 2025-01", "dormant"),
+        ("2025-01 2025-01 2025-01 2025-01 2025-01", "dormant"),  # a steady rhythm, then nothing
+        ("2025-01", "occasional"),  # one mention shows no rhythm to break
     ],
 )  # fmt: skip
 def test_state_rules(mine, expected):

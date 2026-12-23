@@ -51,8 +51,13 @@ STATES = {
         "Older, 4 or more changes in the last six months and a bigger share of all changes than before",
     ],
     "maintaining": ["Maintaining", "Older, with a change in the last six months"],
-    "dormant": ["Dormant", "No change in the last six months"],
+    "dormant": ["Dormant", "No change in the last six months, a silence too long for its usual rhythm to be chance"],
+    "occasional": ["Occasional", "No change in the last six months, but it gets so few lines that this is normal"],
 }
+# intensity: a change counts 1 on its day and half as much every HALF_LIFE days after
+HALF_LIFE = 90
+# dormant: the chance that the feature's usual share of lines would leave this silence is below ALPHA
+ALPHA = 0.05
 KEY = re.compile(r"[a-z0-9_-]+(\.[a-z0-9_-]+){1,2}")
 
 

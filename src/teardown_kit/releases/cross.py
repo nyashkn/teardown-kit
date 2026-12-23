@@ -22,12 +22,12 @@ from teardown_kit.releases.data import (
 from teardown_kit.site.base import esc
 
 MONTHS = list(calendar.month_abbr)[1:]
-ACTIVE = ["new", "investing", "maintaining", "dormant", "retired"]  # most active first
+ACTIVE = ["new", "investing", "maintaining", "occasional", "dormant", "retired"]  # most active first
 CSS = """
 .rs{display:inline-block;font:700 11px var(--sans);border:1px solid currentColor;border-radius:4px;padding:0 5px;white-space:nowrap}
-.rs-retired{color:#b3262b}.rs-new{color:#1c5bbd}.rs-investing{color:#1b7a46}.rs-maintaining{color:#4c6578}.rs-dormant{color:#94520a}
+.rs-retired{color:#b3262b}.rs-new{color:#1c5bbd}.rs-investing{color:#1b7a46}.rs-maintaining{color:#4c6578}.rs-dormant{color:#94520a}.rs-occasional{color:#77736a}
 :root[data-theme="dark"] .rs-retired{color:#ff7a72}:root[data-theme="dark"] .rs-new{color:#8fb4ff}:root[data-theme="dark"] .rs-investing{color:#6fd093}
-:root[data-theme="dark"] .rs-maintaining{color:#9ab4c6}:root[data-theme="dark"] .rs-dormant{color:#f0b45a}
+:root[data-theme="dark"] .rs-maintaining{color:#9ab4c6}:root[data-theme="dark"] .rs-dormant{color:#f0b45a}:root[data-theme="dark"] .rs-occasional{color:#a8a292}
 .t tbody th.branch{font-weight:700;background:var(--panel-2)}
 .findings{max-width:110ch}.findings h2{margin:10px 0 4px}.findings ul,.findings ol{margin-bottom:6px}
 .rel summary{cursor:pointer}.rel ul{margin:4px 0;padding-left:16px}.rel{margin-bottom:12px}

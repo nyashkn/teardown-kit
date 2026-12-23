@@ -5,9 +5,12 @@ from __future__ import annotations
 import gzip
 import json
 from collections import defaultdict
+from datetime import date, timedelta
 
 from teardown_kit.releases.data import (
+    ALPHA,
     AREAS,
+    HALF_LIFE,
     TYPES,
     Product,
     ReleasesError,
@@ -162,10 +165,42 @@ def state_of(changes: list[tuple[str, str]], everything: list[str], start: str) 
         return "new" if changes[0][1] == "added" else "maintaining"
     lately = sum(d >= start for d, _ in changes)
     if not lately:
-        return "dormant"
+        # measured on the log's own clock (lines written since), so a vendor who writes rarely is not read as quitting
+        share = len(changes) / sum(d >= first for d in everything)
+        silent = sum(d > last for d in everything)
+        return "dormant" if (1 - share) ** silent < ALPHA else "occasional"
     share_now = lately / sum(d >= start for d in everything)
     share_before = (len(changes) - lately) / sum(first <= d < start for d in everything)
     return "investing" if lately >= 4 and share_now > share_before else "maintaining"
+
+
+def decayed(dates: list[str], at: date) -> float:
+    """Changes up to `at`, each worth half as much for every HALF_LIFE days of age."""
+    ages = (at - date.fromisoformat(d) for d in dates)
+    return sum(2 ** (-a.days / HALF_LIFE) for a in ages if a.days >= 0)
+
+
+def month_ends(first: str, last: str) -> list[date]:
+    """The last day of every month from `first` to `last`, the final one cut at `last`."""
+    out, d, end = [], date.fromisoformat(first).replace(day=1), date.fromisoformat(last)
+    while d <= end:
+        d = (d + timedelta(days=32)).replace(day=1)
+        out.append(min(d - timedelta(days=1), end))
+    return out
+
+
+def measures(dates: list[str], everything: list[str], months: list[date], start: str) -> dict:
+    """How hard a feature is being worked, and how fast that is fading. `trend` compares its share of recent-weighted
+    changes now with its share of all changes since it first appeared (above 1 is heating up); not given while new."""
+    end = months[-1]
+    now = decayed(dates, end)
+    share_life = len(dates) / sum(d >= dates[0] for d in everything)
+    return {
+        "intensity": round(now, 1),
+        "trend": None if dates[0] >= start else round(now / decayed(everything, end) / share_life, 1),
+        "silent": (end - date.fromisoformat(dates[-1])).days,
+        "curve": [round(decayed(dates, m), 2) for m in months],
+    }
 
 
 def graph(p: Product) -> dict:
@@ -173,6 +208,7 @@ def graph(p: Product) -> dict:
     bs = labelled(p)
     start = since(p.bullets[-1]["date"])
     everything = [x["date"] for x in bs if x["move"] != "routine"]
+    months = month_ends(p.bullets[0]["date"], p.bullets[-1]["date"])
     feats, empty = [], []
     for f in p.features:
         mine = [x for x in bs if x["feature"] == f["key"]]
@@ -181,6 +217,7 @@ def graph(p: Product) -> dict:
             continue
         feats.append(
             f
+            | measures([x["date"] for x in mine], everything, months, start)
             | {
                 "state": state_of(
                     [(x["date"], x["move"]) for x in mine], everything, start

@@ -26,7 +26,8 @@
       --s-new: #1c5bbd;
       --s-investing: #1b7a46;
       --s-maintaining: #4c6578;
-      --s-dormant: #94520a
+      --s-dormant: #94520a;
+      --s-occasional: #77736a
     }
 
     :root[data-theme=dark] {
@@ -48,7 +49,8 @@
       --s-new: #7fb0ff;
       --s-investing: #6fd093;
       --s-maintaining: #9ab4c6;
-      --s-dormant: #f0b45a
+      --s-dormant: #f0b45a;
+      --s-occasional: #a8a292
     }
 
     * {
@@ -196,6 +198,10 @@
       --s: var(--s-maintaining)
     }
 
+    .s-occasional {
+      --s: var(--s-occasional)
+    }
+
     .s-dormant {
       --s: var(--s-dormant)
     }
@@ -265,6 +271,32 @@
       text-decoration-color: var(--red)
     }
 
+    .curve {
+      width: 100%;
+      max-width: 160px;
+      height: 26px;
+      display: block;
+      overflow: visible
+    }
+
+    .curve path {
+      fill: color-mix(in srgb, var(--s) 22%, transparent);
+      stroke: var(--s);
+      stroke-width: 1.3;
+      vector-effect: non-scaling-stroke
+    }
+
+    .heat {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
+      margin: 0 0 20px
+    }
+
+    .heat td:last-child {
+      text-align: right
+    }
+
     .half {
       display: flex;
       align-items: flex-end;
@@ -286,7 +318,7 @@
 
     .tr {
       display: grid;
-      grid-template-columns: minmax(280px, 2.2fr) minmax(170px, 1fr) max(110px, calc(var(--bars) * 9px)) 90px minmax(140px, 1fr) 96px;
+      grid-template-columns: minmax(280px, 2.2fr) minmax(170px, 1fr) 170px 56px 62px 62px 90px minmax(120px, 1fr) 96px;
       gap: 10px;
       align-items: center;
       padding: 3px 4px;
@@ -669,6 +701,14 @@
     const halves = f => D.periods.map(p => f.ids.filter(i => within(byId[i], p)).length);
     const spark = f => {const h = halves(f), top = Math.max(...h); return `<div class="half s-${f.state}" style="--bars:${h.length}" title="${D.periods.map((x, i) => x.label + ': ' + h[i]).join(', ')}">${h.map(n => `<b style="height:${n / top * 100}%"></b>`).join('')}</div>`;};
     const lately = f => f.ids.filter(i => byId[i].date >= D.since).length;
+    // decayed changes month by month, scaled to the line's own peak
+    const curve = (fs, cls) => {
+      const c = fs[0].curve.map((_, i) => fs.reduce((n, f) => n + f.curve[i], 0)), top = Math.max(1e-9, ...c), w = Math.max(1, c.length - 1);
+      return `<svg class="curve ${cls}" viewBox="0 0 ${w} 1" preserveAspectRatio="none" role="img" aria-label="intensity over time, now ${c.at(-1).toFixed(1)}"><title>Intensity over time; peak ${top.toFixed(1)}, now ${c.at(-1).toFixed(1)}</title><path d="M0 1${c.map((v, i) => `L${i} ${1 - v / top}`).join('')}L${w} 1Z"/></svg>`;
+    };
+    const heat = fs => fs.reduce((n, f) => n + f.intensity, 0).toFixed(1);
+    const trend = f => f.trend === null ? '–' : `${f.trend >= 1.25 ? '▲' : f.trend <= 0.8 ? '▼' : '■'} ${f.trend.toFixed(1)}×`;
+    const silent = d => d < 60 ? `${d} d` : `${Math.round(d / 30.4)} mo`;
     const CHANGES = ['extended', 'improved', 'fixed', 'removed'];
     const moves = f => CHANGES.map(k => [k, f.ids.filter(i => byId[i].move === k).length]).filter(x => x[1]).map(([k, n]) => `${n} ${D.moves[k][0].toLowerCase()}`).join(' · ');
     const jobLink = j => `<a href="${D.links.jobs}#det-${j}" target="_blank">${j}</a> ${D.jobs[j][1]} <span class="chip">${D.jobs[j][0]}</span>`;
@@ -723,18 +763,21 @@
         const total = fs => `${fs.reduce((n, f) => n + lately(f), 0)} / ${fs.reduce((n, f) => n + f.ids.length, 0)}`;
         const last = fs => day(fs.map(f => byId[f.ids.at(-1)]).sort((a, b) => b.date.localeCompare(a.date))[0]);
         const mix = fs => rank.map(k => [k, fs.filter(f => f.state === k).length]).filter(x => x[1]).map(([k, n]) => `<span class="state s-${k}" title="${D.states[k][0]}">${n} ${D.states[k][0].toLowerCase()}</span>`).join('');
-        const rollup = (tag, depth, name, id, fs) => `<${tag} class="tr d${depth}"><span>${name}${mid(id)}</span><span class="mix">${mix(fs)}</span><span>${bars(fs, 's-maintaining')}</span><span class="n">${total(fs)}</span><span class="sub">${fs.length} feature${fs.length === 1 ? '' : 's'}</span><span class="n">${last(fs)}</span></${tag}>`;
-        const leaf = (f, depth) => `<div class="tr d${depth} s-${f.state}"><span>${fbtn(f)}${mid(f.key)}</span><span>${badge(f.state)}</span><span>${spark(f)}</span><span class="n">${lately(f)} / ${f.ids.length}</span><span>${users(f)}</span><span class="n">${day(byId[f.ids.at(-1)])}</span></div>`;
+        const rollup = (tag, depth, name, id, fs) => `<${tag} class="tr d${depth}"><span>${name}${mid(id)}</span><span class="mix">${mix(fs)}</span><span>${curve(fs, 's-maintaining')}</span><span class="n">${heat(fs)}</span><span></span><span class="n">${silent(Math.min(...fs.map(f => f.silent)))}</span><span class="n">${total(fs)}</span><span class="sub">${fs.length} feature${fs.length === 1 ? '' : 's'}</span><span class="n">${last(fs)}</span></${tag}>`;
+        const leaf = (f, depth) => `<div class="tr d${depth} s-${f.state}"><span>${fbtn(f)}${mid(f.key)}</span><span>${badge(f.state)}</span><span>${curve([f], 's-' + f.state)}</span><span class="n">${f.intensity.toFixed(1)}</span><span class="n">${trend(f)}</span><span class="n">${silent(f.silent)}</span><span class="n">${lately(f)} / ${f.ids.length}</span><span>${users(f)}</span><span class="n">${day(byId[f.ids.at(-1)])}</span></div>`;
         const node = a => {
           const fs = under(a.id);
           if (!fs.length) return '';
           if (fs.length === 1 && fs[0].key === a.id) return leaf(fs[0], 2);
           return `<details open>${rollup('summary', 2, a.name, a.id, fs)}${fs.map(f => leaf(f, 3)).join('')}</details>`;
         };
+        const rated = mine.filter(f => f.trend !== null && f.ids.length >= 4);
+        const board = (title, fs) => fs.length ? `<div><h3>${title}</h3><table>${fs.map(f => `<tr><td>${fbtn(f)}</td><td>${curve([f], 's-' + f.state)}</td><td class="n">${trend(f)}</td><td class="n">${f.ids.length}</td></tr>`).join('')}</table></div>` : '';
+        const boards = `<div class="heat">${board('Heating up', rated.filter(f => f.trend >= 1.25).sort((a, b) => b.trend - a.trend).slice(0, 6))}${board('Fading fastest', rated.filter(f => f.trend <= 0.8).sort((a, b) => a.trend - b.trend || b.ids.length - a.ids.length).slice(0, 6))}</div>`;
         return `<div class="filter">${[['', 'Everyone'], ...Object.entries(USERS)].map(([k, v]) => `<button data-go="tree${k ? '/' + k : ''}" aria-current="${k === (sel || '')}">${v}</button>`).join('')}</div>
-    <p class="sub">Every feature the notes name, filed on the tree all products share, each in one state as of ${D.asof}. "Lately" means ${D.lately}. Dormant can mean finished, not abandoned. Press a name for its history and links.</p>
+    <p class="sub">Every feature the notes name, filed on the tree all products share, each in one state as of ${D.asof}. "Lately" means ${D.lately}. Intensity counts a change in full on its day and half as much every 90 days, so curves fall when work stops. Dormant can mean finished, not abandoned. Press a name for its history and links.</p>
     <p>${rank.map(k => `${badge(k)} <b>${mine.filter(f => f.state === k).length}</b>`).join(' &nbsp; ')}</p>
-    <div class="scroll"><div class="tree" style="--bars:${D.periods.length}"><div class="tr head-row"><span>Branch, area, feature</span><span>State</span><span>By ${D.long ? 'quarter' : 'half-year'}, ${D.periods[0].label} → ${D.periods.at(-1).label}</span><span>Lately / all</span><span>Users / size</span><span>Last change</span></div>
+    ${boards}<div class="scroll"><div class="tree" style="--bars:${D.periods.length}"><div class="tr head-row"><span>Branch, area, feature</span><span>State</span><span>Intensity over time</span><span title="Changes, each worth half as much every 90 days">Now</span><span title="Share of recent-weighted changes against its share since it first appeared">Trend</span><span title="Time since its last change">Silent</span><span>Lately / all</span><span>Users / size</span><span>Last change</span></div>
     ${D.branches.map(b => {const fs = under(b.id); return fs.length ? `<details open>${rollup('summary', 1, b.name, b.id, fs)}${b.areas.map(node).join('')}</details>` : '';}).join('')}</div></div>`;
       }],
 
@@ -800,6 +843,7 @@
     <h2>Labels</h2><p>${D.agreement}</p>
     <h2>The tree</h2><p>Every product's lines are filed on one shared tree: branch, area, and where needed a feature under an area (the dotted ids). The judges choose among the areas; a line goes under Cross-cutting qualities only when it names no capability.</p>
     <h2>States</h2><p>Decided from the dates of a feature's changes (routine lines aside), in this order; the first rule that fits is the state. "The last six months" means ${D.lately}.</p><ol>${rank.map(k => `<li>${badge(k)} ${D.states[k][1]}.</li>`).join('')}</ol>
+    <h2>Intensity, trend and silence</h2><p>Intensity is the number of changes with each one halved for every 90 days of age. Trend divides a feature's share of that weighted total by its share of all changes since it first appeared: above 1 it is taking more of the work than it used to. Dormant is told from Occasional on the log's own clock: with a usual share s of lines and m lines written since its last, the chance of that silence is (1 − s)<sup>m</sup>, and below 5% it is Dormant.</p>
     <h2>Changes</h2><p>Every bullet is one of:</p><ul>${Object.values(D.moves).map(([n, what]) => `<li><b>${n}</b>: ${what}.</li>`).join('')}</ul>
     <p>Users per feature, links between features, and the matches to our jobs and backlog are our reading. The whole graph is in <code>graph.json</code> beside this page.</p>
     <h2>Read with care</h2><ul><li>A count is bullets, not effort; one launch can be one bullet.</li><li>Release notes rarely say something was removed, so a removed feature would look quiet.</li>${D.source.caveats.map(c => `<li>${c}</li>`).join('')}<li>Feature names, milestones and period names are our reading of the log.</li></ul></div>`],
