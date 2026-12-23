@@ -3,7 +3,8 @@
 # Names follow the e-assessment lifecycle (author, deliver, score, report; 1EdTech QTI), 1EdTech OneRoster and LTI for
 # rostering and integrations, and ISO/IEC 25010 for the cross-cutting qualities.
 # MECE rule: a line goes under quality.* only when it names no capability. A translation, phone layout or speed-up of a
-# named capability stays under that capability.
+# named capability stays under that capability. Quality work announced across several screens (an accessibility pass,
+# a translation sweep) is the quality's, with no capability as an extra; touching one feature, it stays with the feature.
 
 [author]
 name = "Authoring"

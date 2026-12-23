@@ -682,7 +682,7 @@
     // every string from the data files is escaped once here; bullet text is escaped where it is quoted
     const deep = v => typeof v === 'string' ? esc(v) : Array.isArray(v) ? v.map(deep) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) : v;
     const D = deep({...RAW, bullets: []});
-    const B = RAW.bullets.map(([id, date, precision, cap, persona, type, feature, move, text]) => ({id, date, precision, cap, persona, type, feature, move, text}));
+    const B = RAW.bullets.map(([id, date, precision, cap, persona, type, feature, move, text, also]) => ({id, date, precision, cap, persona, type, feature, move, text, also}));
     const byId = Object.fromEntries(B.map(b => [b.id, b]));
     const F = Object.fromEntries(D.features.map(f => [f.key, f]));
     const USERS = D.users;
@@ -710,12 +710,13 @@
     const trend = f => f.trend === null ? '–' : `${f.trend >= 1.25 ? '▲' : f.trend <= 0.8 ? '▼' : '■'} ${f.trend.toFixed(1)}×`;
     const silent = d => d < 60 ? `${d} d` : `${Math.round(d / 30.4)} mo`;
     const CHANGES = ['extended', 'improved', 'fixed', 'removed'];
-    const moves = f => CHANGES.map(k => [k, f.ids.filter(i => byId[i].move === k).length]).filter(x => x[1]).map(([k, n]) => `${n} ${D.moves[k][0].toLowerCase()}`).join(' · ');
+    const moves = f => CHANGES.map(k => [k, f.moves.filter(m => m === k).length]).filter(x => x[1]).map(([k, n]) => `${n} ${D.moves[k][0].toLowerCase()}`).join(' · ');
     const jobLink = j => `<a href="${D.links.jobs}#det-${j}" target="_blank">${j}</a> ${D.jobs[j][1]} <span class="chip">${D.jobs[j][0]}</span>`;
     const itemLink = i => `<a href="${D.links.backlog}#det-${i}" target="_blank">${i}</a> ${D.items[i]}`;
+    const inCap = (b, t) => b.cap === t || b.also.includes(t);
     const caps = Object.keys(D.caps).map(t => {
-      const all = B.filter(b => b.cap === t && b.move !== 'routine');
-      return {t, all: B.filter(b => b.cap === t), ms: D.miles.filter(m => m.cap === t), first: (all[0] || {date: '9999'}).date};
+      const all = B.filter(b => inCap(b, t) && b.move !== 'routine');
+      return {t, all: B.filter(b => inCap(b, t)), ms: D.miles.filter(m => m.cap === t), first: (all[0] || {date: '9999'}).date};
     }).filter(x => x.all.length && x.first !== '9999').sort((a, b) => a.first.localeCompare(b.first));
     const card = (m, i) => `<button class="m" data-mile="${i}"><small><span>${day(m)}</span><span>${name(m.cap)}</span></small><span class="t">${m.title}</span></button>`;
     const quote = (b, label) => `<article><time>${day(b)}</time> <span class="chip">${label}</span><q>${esc(b.text)}</q></article>`;
@@ -725,14 +726,15 @@
 
     function feature(k) {
       const f = F[k], rel = D.edges.filter(e => e.from === k || e.to === k), h = halves(f);
-      const bs = f.ids.map(i => byId[i]), wide = bs.filter(b => b.move === 'extended');
+      const bs = f.ids.map(i => byId[i]), said = (b, i) => quote(b, D.moves[f.moves[i]][0]);
+      const wide = bs.map((b, i) => f.moves[i] === 'extended' ? said(b, i) : '').join('');
       open_(`<h2>${f.name}${mid(f.key)}</h2><p class="sub">${D.branches.find(x => f.key.startsWith(x.id + '.')).name} › ${D.caps[f.cap]}</p><p>${badge(f.state)} <span class="sub">${D.states[f.state][1]}</span></p><p class="sub">${f.what}.</p><p>${users(f)}</p>${spark(f)}
     <p class="sub">${D.periods.map((x, i) => `${x.label}: ${h[i]}`).join(' · ')}<br>First ${day(bs[0])}, last ${day(bs.at(-1))}${moves(f) ? '. ' + moves(f) : ''}</p>
     <h3>Connected to</h3>${rel.length ? `<ul>${rel.map(e => e.from === k ? `<li>${e.rel} ${fbtn(F[e.to])}</li>` : `<li>${fbtn(F[e.from])} ${e.rel} this</li>`).join('')}</ul>` : '<p class="sub">Nothing else in the product, as far as the notes show.</p>'}
     ${f.jobs.length ? `<h3>${D.reader} jobs it serves</h3><ul>${f.jobs.map(j => `<li>${jobLink(j)}</li>`).join('')}</ul>` : ''}
     ${f.backlog.length ? `<h3>${D.reader} backlog items near it</h3><ul>${f.backlog.map(i => `<li>${itemLink(i)}</li>`).join('')}</ul>` : ''}
-    ${wide.length ? `<h3>How it was extended</h3>${wide.map(b => quote(b, D.moves[b.move][0])).join('')}` : ''}
-    <h3>Whole history</h3>${bs.map(b => quote(b, D.moves[b.move][0])).join('')}`);
+    ${wide ? `<h3>How it was extended</h3>${wide}` : ''}
+    <h3>Whole history</h3>${bs.map(said).join('')}`);
     }
 
     function drawMap() {
@@ -760,7 +762,7 @@
         const mine = D.features.filter(f => !sel || f.users.includes(sel));
         const under = id => mine.filter(f => f.key === id || f.key.startsWith(id + '.')).sort((a, b) => a.key.localeCompare(b.key));
         const bars = (fs, cls) => {const h = D.periods.map(p => fs.reduce((n, f) => n + f.ids.filter(i => within(byId[i], p)).length, 0)), top = Math.max(1, ...h); return `<div class="half ${cls}" title="${D.periods.map((x, i) => x.label + ': ' + h[i]).join(', ')}">${h.map(n => `<b style="height:${n / top * 100}%"></b>`).join('')}</div>`;};
-        const total = fs => `${fs.reduce((n, f) => n + lately(f), 0)} / ${fs.reduce((n, f) => n + f.ids.length, 0)}`;
+        const total = fs => {const ids = [...new Set(fs.flatMap(f => f.ids))]; return `${ids.filter(i => byId[i].date >= D.since).length} / ${ids.length}`;};
         const last = fs => day(fs.map(f => byId[f.ids.at(-1)]).sort((a, b) => b.date.localeCompare(a.date))[0]);
         const mix = fs => rank.map(k => [k, fs.filter(f => f.state === k).length]).filter(x => x[1]).map(([k, n]) => `<span class="state s-${k}" title="${D.states[k][0]}">${n} ${D.states[k][0].toLowerCase()}</span>`).join('');
         const rollup = (tag, depth, name, id, fs) => `<${tag} class="tr d${depth}"><span>${name}${mid(id)}</span><span class="mix">${mix(fs)}</span><span>${curve(fs, 's-maintaining')}</span><span class="n">${heat(fs)}</span><span></span><span class="n">${silent(Math.min(...fs.map(f => f.silent)))}</span><span class="n">${total(fs)}</span><span class="sub">${fs.length} feature${fs.length === 1 ? '' : 's'}</span><span class="n">${last(fs)}</span></${tag}>`;
@@ -775,7 +777,7 @@
         const board = (title, fs) => fs.length ? `<div><h3>${title}</h3><table>${fs.map(f => `<tr><td>${fbtn(f)}</td><td>${curve([f], 's-' + f.state)}</td><td class="n">${trend(f)}</td><td class="n">${f.ids.length}</td></tr>`).join('')}</table></div>` : '';
         const boards = `<div class="heat">${board('Heating up', rated.filter(f => f.trend >= 1.25).sort((a, b) => b.trend - a.trend).slice(0, 6))}${board('Fading fastest', rated.filter(f => f.trend <= 0.8).sort((a, b) => a.trend - b.trend || b.ids.length - a.ids.length).slice(0, 6))}</div>`;
         return `<div class="filter">${[['', 'Everyone'], ...Object.entries(USERS)].map(([k, v]) => `<button data-go="tree${k ? '/' + k : ''}" aria-current="${k === (sel || '')}">${v}</button>`).join('')}</div>
-    <p class="sub">Every feature the notes name, filed on the tree all products share, each in one state as of ${D.asof}. "Lately" means ${D.lately}. Intensity counts a change in full on its day and half as much every 90 days, so curves fall when work stops. Dormant can mean finished, not abandoned. Press a name for its history and links.</p>
+    <p class="sub">Every feature the notes name, filed on the tree all products share, each in one state as of ${D.asof}. A line that names several features counts for each. "Lately" means ${D.lately}. Intensity counts a change in full on its day and half as much every 90 days, so curves fall when work stops. Dormant can mean finished, not abandoned. Press a name for its history and links.</p>
     <p>${rank.map(k => `${badge(k)} <b>${mine.filter(f => f.state === k).length}</b>`).join(' &nbsp; ')}</p>
     ${boards}<div class="scroll"><div class="tree" style="--bars:${D.periods.length}"><div class="tr head-row"><span>Branch, area, feature</span><span>State</span><span>Intensity over time</span><span title="Changes, each worth half as much every 90 days">Now</span><span title="Share of recent-weighted changes against its share since it first appeared">Trend</span><span title="Time since its last change">Silent</span><span>Lately / all</span><span>Users / size</span><span>Last change</span></div>
     ${D.branches.map(b => {const fs = under(b.id); return fs.length ? `<details open>${rollup('summary', 1, b.name, b.id, fs)}${b.areas.map(node).join('')}</details>` : '';}).join('')}</div></div>`;
@@ -786,7 +788,7 @@
         return `<p class="sub">For each kind of user, every feature they use, sorted into one state. A feature two kinds of user share appears under both. The bottom row counts what was done to their features.</p>
     <div class="scroll"><div class="mx" style="--users:${cols.length}"><div class="h0"></div>${cols.map(([u, n]) => `<div class="h0">${n} <span class="sub">${mine(u).length} features</span></div>`).join('')}
     ${rank.map(k => `<div class="h0">${badge(k)}</div>` + cols.map(([u]) => `<div>${mine(u).filter(f => f.state === k).sort(byState).map(f => fbtn(f, 'i')).join('')}</div>`).join('')).join('')}
-    <div class="h0">What was done</div>${cols.map(([u]) => {const ids = mine(u).flatMap(f => f.ids); return `<div class="n">${['added', ...CHANGES].map(m => `${D.moves[m][0]} <b>${ids.filter(i => byId[i].move === m).length}</b>`).join('<br>')}</div>`;}).join('')}
+    <div class="h0">What was done</div>${cols.map(([u]) => {const done = mine(u).flatMap(f => f.moves); return `<div class="n">${['added', ...CHANGES].map(m => `${D.moves[m][0]} <b>${done.filter(x => x === m).length}</b>`).join('<br>')}</div>`;}).join('')}
     </div></div>`;
       }],
 
@@ -868,7 +870,7 @@
       if (d.feature) {pick(d.feature); feature(d.feature);}
       else if (d.go) location.hash = d.go;
       else if (d.mile) {const m = D.miles[d.mile]; panel(m.title, m.ids.map(i => byId[i]));}
-      else if (d.cell) {const [th, i] = d.cell.split('|'); close_(); t.classList.add('on'); panel(`${name(th)}, ${D.cols[i].label}`, B.filter(b => b.cap === th && within(b, D.cols[i])));}
+      else if (d.cell) {const [th, i] = d.cell.split('|'); close_(); t.classList.add('on'); panel(`${name(th)}, ${D.cols[i].label}`, B.filter(b => inCap(b, th) && within(b, D.cols[i])));}
       else if (t.classList.contains('x')) close_();
       else if (t.classList.contains('theme')) {const r = document.documentElement, next = r.dataset.theme === 'dark' ? 'light' : 'dark'; r.dataset.theme = next; try {localStorage.setItem('tk-theme', next);} catch (e) {}}
     });

@@ -58,3 +58,5 @@ i.complaint,h4.complaint{color:var(--complaint)}i.praise,h4.praise{color:var(--p
   table.counts td.n{min-width:40px}
   table.counts th:first-child,table.matrix tr>th:first-child,table.who th:first-child{min-width:96px}
 }
+details.br{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0}details.br>summary{cursor:pointer;font-size:15px}h5{margin:6px 0 2px;font-size:12px;text-transform:uppercase;opacity:.7}h5.complaint{color:var(--complaint)}h5.praise{color:var(--praise)}h5.request{color:var(--request)}
+table.tree tr.tb>th,table.tree tr.tb>td{font-weight:700;background:var(--panel-2)}table.tree tr.ta>th{padding-left:18px}table.tree tr.tt>th{padding-left:34px;font-weight:400}

@@ -9,8 +9,7 @@ from pathlib import Path
 from teardown_kit import registry
 from teardown_kit.cross.portfolio import Portfolio, PortfolioError
 from teardown_kit.cross.shell import nav_for
-from teardown_kit.releases import treepage
-from teardown_kit.releases import cross, label
+from teardown_kit.releases import audit, cross, label, treepage
 from teardown_kit.releases.build import build, portfolio_ids
 from teardown_kit.releases.data import (
     STATES,
@@ -88,6 +87,24 @@ def register(sub) -> None:
         "--cap",
         type=float,
         default=0.30,
+        help="most USD ever spent on this log (cache included)",
+    )
+    x.add_argument("--dry", action="store_true", help="print the plan, spend nothing")
+    x = add(
+        "audit",
+        "file a sample of lines again, blind, with another model (paid, cached)",
+    )
+    x.add_argument(
+        "--round",
+        type=int,
+        required=True,
+        help="1, 2, ...: a round never takes an earlier round's lines",
+    )
+    x.add_argument("--n", type=int, default=30, help="lines to sample (default 30)")
+    x.add_argument(
+        "--cap",
+        type=float,
+        default=1.0,
         help="most USD ever spent on this log (cache included)",
     )
     x.add_argument("--dry", action="store_true", help="print the plan, spend nothing")
@@ -179,6 +196,17 @@ def cmd_label(a) -> int:
             ],
             "second pass",
         )
+    return 0
+
+
+def cmd_audit(a) -> int:
+    p = Product.load(a.subject)
+    rows = audit.sample(p, a.round, a.n)
+    if rows:
+        _ask(p, audit.requests(p, rows, a.round), a.cap, a.dry)
+    if not a.dry:
+        n, differs = audit.write(p, rows, a.round)
+        print(f"{p.slug}: round {a.round}, {n} lines sampled, {differs} differ")
     return 0
 
 

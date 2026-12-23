@@ -112,6 +112,12 @@ def _agreement(p: Product, bs: list[dict]) -> str:
         and "f" in fa.get(x["id"], {})
         and "f" in fb.get(x["id"], {})
     ]
+    more = sum(bool(x["also"]) for x in bs)
+    if more:
+        out += (
+            f" {more} bullets name more than one feature: each counts for every feature it names, so feature counts add "
+            "up to more than the number of bullets. The extra features are a reader's judgement, not the judges'."
+        )
     if both:
         out += (
             f" A second pass put each non-routine bullet into a feature inside its capability (the judges agreed on "
@@ -190,6 +196,7 @@ def page_data(p: Product, g: dict, ids: Ids) -> dict:
                 b["feature"],
                 b["move"],
                 b["text"],
+                sorted({area(f) for f, _ in b["also"]} - {b["cap"]}),
             ]
             for b in bs
         ],
@@ -212,6 +219,7 @@ def page_data(p: Product, g: dict, ids: Ids) -> dict:
                     "first",
                     "last",
                     "ids",
+                    "moves",
                 )
             }
             for f in feats

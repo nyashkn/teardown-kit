@@ -8,8 +8,6 @@ from pathlib import Path
 
 import pytest
 
-from teardown_kit.releases import treepage
-from teardown_kit.releases.data import ReleasesError
 from teardown_kit.cli import main
 from teardown_kit.cross import check as cc
 from teardown_kit.cross.analysis import Analysis
@@ -17,8 +15,9 @@ from teardown_kit.cross.pack import Pack
 from teardown_kit.cross.portfolio import Portfolio
 from teardown_kit.cross.site import Site
 from teardown_kit.providers import decide_releases
-from teardown_kit.releases.data import Product, load_log
-from teardown_kit.releases.graph import JUDGES, settled, state_of
+from teardown_kit.releases import audit, treepage
+from teardown_kit.releases.data import Product, ReleasesError, load_log
+from teardown_kit.releases.graph import JUDGES, graph, settled, state_of
 
 CROSS = Path(__file__).parent / "cross"
 
@@ -301,3 +300,43 @@ def test_build_and_cross_pages(tmp_path, calls):
     Site(an).write()
     assert page.is_file()
     assert cc.Checker(an, js="skip").run() == []
+
+
+def test_a_line_counts_for_every_feature_it_names(tmp_path, calls):
+    product(tmp_path / "alpha")
+    subject = str(tmp_path / "alpha")
+    assert main(["releases", "label", "--subject", subject]) == 0
+    rel = tmp_path / "alpha" / "releases"
+    one = graph(Product.load(tmp_path / "alpha"))
+    main_of = {i: f["key"] for f in one["features"] for i in f["ids"]}
+    line, mine = next((i, k) for i, k in main_of.items() if k == "score.auto.mcq")
+    before = {f["key"]: len(f["ids"]) for f in one["features"]}
+    (rel / "also.tsv").write_text(
+        f"id\tfeature\tmove\n{line}\tquality.usability\tfixed\n{line}\t{mine}\timproved\n"
+    )
+    two = graph(Product.load(tmp_path / "alpha"))
+    by = {f["key"]: f for f in two["features"]}
+    # the second feature gains the line with its own change word; the main one is not counted twice
+    assert len(by["quality.usability"]["ids"]) == before["quality.usability"] + 1
+    assert (
+        by["quality.usability"]["moves"][by["quality.usability"]["ids"].index(line)]
+        == "fixed"
+    )
+    assert len(by[mine]["ids"]) == before[mine]
+    (rel / "also.tsv").write_text(f"id\tfeature\tmove\n{line}\tnot.a.feature\tfixed\n")
+    assert main(["releases", "check", "--subject", subject]) == 1
+
+
+def test_audit_rounds_never_repeat_a_line(tmp_path, calls):
+    product(tmp_path / "alpha")
+    assert main(["releases", "label", "--subject", str(tmp_path / "alpha")]) == 0
+    p = Product.load(tmp_path / "alpha")
+    first = audit.sample(p, 1, 2)
+    (p.folder / "audit").mkdir()
+    (p.folder / "audit" / "round1.jsonl").write_text(
+        "".join(json.dumps({"id": b["id"]}) + "\n" for b in first)
+    )
+    rest = audit.sample(p, 2, 30)
+    assert len(first) == 2 and not {b["id"] for b in first} & {b["id"] for b in rest}
+    qs = audit.requests(p, first, 1)[0].body["questions"]
+    assert len(qs) == 4 and "none" in qs[f"o{first[0]['id']}"]["criteria"]

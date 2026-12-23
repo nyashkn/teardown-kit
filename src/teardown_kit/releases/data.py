@@ -29,7 +29,10 @@ TYPES = {
 }
 # Keep a Changelog words
 MOVES = {
-    "added": ["Added", "The first line about a feature, when it announces something new"],
+    "added": [
+        "Added",
+        "The first line about a feature, when it announces something new",
+    ],
     "extended": [
         "Extended",
         "Both judges say it widens who or where can use something: a new user, device, language, format or market",
@@ -51,8 +54,14 @@ STATES = {
         "Older, 4 or more changes in the last six months and a bigger share of all changes than before",
     ],
     "maintaining": ["Maintaining", "Older, with a change in the last six months"],
-    "dormant": ["Dormant", "No change in the last six months, a silence too long for its usual rhythm to be chance"],
-    "occasional": ["Occasional", "No change in the last six months, but it gets so few lines that this is normal"],
+    "dormant": [
+        "Dormant",
+        "No change in the last six months, a silence too long for its usual rhythm to be chance",
+    ],
+    "occasional": [
+        "Occasional",
+        "No change in the last six months, but it gets so few lines that this is normal",
+    ],
 }
 # intensity: a change counts 1 on its day and half as much every HALF_LIFE days after
 HALF_LIFE = 90
@@ -139,6 +148,9 @@ class Product:
     features: list[dict]
     edges: list[dict]
     overrides: dict[tuple[str, str], str]
+    also: dict[
+        str, list[tuple[str, str]]
+    ]  # bullet id -> (feature, move) beyond the main one
 
     @property
     def name(self) -> str:
@@ -174,6 +186,9 @@ class Product:
         overrides = {
             (r["id"], r["field"]): r["value"] for r in tsv(folder / "overrides.tsv")
         }
+        also: dict[str, list[tuple[str, str]]] = {}
+        for r in tsv(folder / "also.tsv"):
+            also.setdefault(r["id"], []).append((r["feature"], r["move"]))
         return cls(
             subject.name,
             folder,
@@ -182,6 +197,7 @@ class Product:
             features,
             tsv(folder / "edges.tsv"),
             overrides,
+            also,
         )
 
 
@@ -310,6 +326,16 @@ def check_data(p: Product, jobs=None, backlog=None) -> list[str]:
             out.append(f"overrides.tsv: {i} is not a bullet in the log")
         if field not in allowed or value not in allowed[field]:
             out.append(f"overrides.tsv: {i} {field}={value!r} is not allowed")
+    for i, rows in p.also.items():
+        if i not in ids:
+            out.append(f"also.tsv: {i} is not a bullet in the log")
+        if len({f for f, _ in rows}) != len(rows):
+            out.append(f"also.tsv: {i} names a feature twice")
+        for f, m in rows:
+            if f not in keys or m not in MOVES or m == "routine":
+                out.append(
+                    f"also.tsv: {i} {f!r} {m!r} needs a feature key and a change word other than routine"
+                )
     for r in p.rows("hand.tsv"):
         if (
             r.get("id") not in ids

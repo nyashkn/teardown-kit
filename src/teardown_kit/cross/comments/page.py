@@ -20,6 +20,7 @@ from teardown_kit.cross.shell import ASSETS, head, nav_for, page_shell
 from teardown_kit.site import stamp as st
 
 from . import quotes
+from . import tree as ftree
 from .collect import read_jsonl, write_jsonl
 from .corpus import STORES, informative
 from .discover import canonical
@@ -439,6 +440,18 @@ def main(here):
         }
         for a in MAIN
     }
+    ftr = ftree.load(here, tax)
+    # per speaker on the tree: every topic with 2 or more comments of a kind, one quote per source
+    tree_quotes = {
+        a: {
+            (t, k): q.pick(by_actor[a], t, k, 1)
+            for t in order
+            if t != "general"
+            for k in KINDS
+            if ftr and per_actor.get(a, {}).get((t, k), {}).get("a1", 0) >= 2
+        }
+        for a in MAIN
+    }
     theme_quotes = {t: {k: q.pick(counted, t, k, 3) for k in KINDS} for t in order}
     product_quotes = {}
     for p in products:
@@ -519,6 +532,60 @@ def main(here):
                 f'<div class="scroll"><table class="counts actors"><tr><th>Topic</th>{head_}</tr>{body}</table></div>',
             )
         )
+
+    def said(topics, a):
+        """ "12 complaints · 3 praise", following the source and counting switches."""
+        out = []
+        for k in KINDS:
+            c = Counter()
+            for t in topics:
+                c.update(per_actor.get(a, {}).get((t, k), {}))
+            if c["a1"]:
+                word = "praise" if k == "praise" else f"{k}s"
+                out.append(
+                    f'<span data-v="{vals(c)}"><b>{c["a1"]}</b></span> <i class="{k}">{word}</i>'
+                )
+        return " · ".join(out)
+
+    def quotes_on_tree(a):
+        """This speaker's quotes, branch then area and topic, branches with most complaints first."""
+
+        def complaints(areas):
+            return sum(
+                per_actor[a].get((t, "complaint"), {}).get("a1", 0)
+                for _, _, ts in areas
+                for t in ts
+            )
+
+        out = []
+        for branch, areas in sorted(
+            ftr.items(), key=lambda x: (x[0] == ftree.OTHER, -complaints(x[1]))
+        ):
+            inner = ""
+            for _, area_name, ts in areas:
+                for t in ts:
+                    qs = "".join(
+                        f'<h5 class="{k}">{k}</h5>{q.block(tree_quotes[a][t, k])}'
+                        for k in KINDS
+                        if tree_quotes[a].get((t, k))
+                    )
+                    if qs:
+                        name = (
+                            f"{area_name} › {tax[t]['name']}"
+                            if area_name
+                            else tax[t]["name"]
+                        )
+                        inner += (
+                            f"<h4>{escape(name)} <span>{said([t], a)}</span></h4>{qs}"
+                        )
+            if inner:
+                mine = [t for _, _, ts in areas for t in ts]
+                out.append(
+                    f'<details class="br"{" open" if not out else ""}><summary><b>{escape(branch)}</b> '
+                    f"<span>{said(mine, a)}</span></summary>{inner}</details>"
+                )
+        return "".join(out)
+
     actor_views, actor_items = [], []
     for a in MAIN:
         rs = by_actor[a]
@@ -536,6 +603,8 @@ def main(here):
             for t, qs in actor_quotes[a][k]
             if qs
         )
+        if ftr:
+            blocks = quotes_on_tree(a)
         counted_line = (
             f"{len(rs)} comments: {srcs['s']} app store, {srcs['w']} elsewhere"
         )
@@ -848,6 +917,18 @@ Translations are Claude Haiku's. Apple has no link per review, so those links op
             f"<th>2nd judge</th></tr>{table}</table></div>",
         ),
         *theme_views,
+        *(
+            [
+                single(
+                    "tree",
+                    "On the feature tree",
+                    "What users say, beside which vendors ship in that area and what we have in the backlog there.",
+                    ftree.table(portfolio, here, ftr, tax, total, cell),
+                )
+            ]
+            if ftr
+            else []
+        ),
         single(
             "matrix",
             "Complaints by product",
@@ -872,6 +953,7 @@ Translations are Claude Haiku's. Apple has no link per review, so those links op
         *actor_items,
         group("themes", "Themes across products"),
         *theme_items,
+        *([group("tree", "On the feature tree")] if ftr else []),
         group("matrix", "Complaints by product"),
         group("products", "By product", " ".join(names.values())),
         *product_items,

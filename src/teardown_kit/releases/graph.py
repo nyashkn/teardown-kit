@@ -100,7 +100,8 @@ def need_features(p: Product, rows: list[dict]) -> None:
 
 
 def labelled(p: Product) -> list[dict]:
-    """Every bullet with its settled labels, `feature` (None for routine lines) and `move`."""
+    """Every bullet with its settled labels, its main `feature` (None for routine lines) and `move`, and `also`: the
+    (feature, move) pairs of the other features it names."""
     rows, missing = settled(p)
     if missing:
         raise ReleasesError(
@@ -116,7 +117,12 @@ def labelled(p: Product) -> list[dict]:
     unasked = []
     for x in rows:
         i = x["id"]
+        x["also"] = []
         if x["type"] == "routine":
+            if i in p.also:
+                raise ReleasesError(
+                    f"also.tsv: {i} is a routine line, it names no feature"
+                )
             x["feature"], x["move"] = None, "routine"
             continue
         options = by_area[x["cap"]]
@@ -139,6 +145,12 @@ def labelled(p: Product) -> list[dict]:
             else "improved"
         )
         seen.add(feature)
+        for other, move in p.also.get(i, []):
+            if other != feature:  # a feature counts once per line
+                x["also"].append(
+                    (other, "improved" if move == "added" and other in seen else move)
+                )
+                seen.add(other)
     if unasked:
         raise ReleasesError(
             f"{len(unasked)} bullets have no feature answer (e.g. {unasked[0]}): run `teardown-kit releases label`"
@@ -161,7 +173,9 @@ def state_of(changes: list[tuple[str, str]], everything: list[str], start: str) 
     first, last = changes[0][0], changes[-1][0]
     if all(move == "removed" for d, move in changes if d == last):
         return "retired"
-    if first >= start:  # a recent first line that announces nothing new is upkeep of something older than the log
+    if (
+        first >= start
+    ):  # a recent first line that announces nothing new is upkeep of something older than the log
         return "new" if changes[0][1] == "added" else "maintaining"
     lately = sum(d >= start for d, _ in changes)
     if not lately:
@@ -189,7 +203,9 @@ def month_ends(first: str, last: str) -> list[date]:
     return out
 
 
-def measures(dates: list[str], everything: list[str], months: list[date], start: str) -> dict:
+def measures(
+    dates: list[str], everything: list[str], months: list[date], start: str
+) -> dict:
     """How hard a feature is being worked, and how fast that is fading. `trend` compares its share of recent-weighted
     changes now with its share of all changes since it first appeared (above 1 is heating up); not given while new."""
     end = months[-1]
@@ -197,7 +213,9 @@ def measures(dates: list[str], everything: list[str], months: list[date], start:
     share_life = len(dates) / sum(d >= dates[0] for d in everything)
     return {
         "intensity": round(now, 1),
-        "trend": None if dates[0] >= start else round(now / decayed(everything, end) / share_life, 1),
+        "trend": None
+        if dates[0] >= start
+        else round(now / decayed(everything, end) / share_life, 1),
         "silent": (end - date.fromisoformat(dates[-1])).days,
         "curve": [round(decayed(dates, m), 2) for m in months],
     }
@@ -207,24 +225,31 @@ def graph(p: Product) -> dict:
     """Bullets, the features that have changes (with their state), the links between them, and the features with none."""
     bs = labelled(p)
     start = since(p.bullets[-1]["date"])
-    everything = [x["date"] for x in bs if x["move"] != "routine"]
+    # one mention per (line, feature it names): a line naming two features is work on both
+    mentions = [
+        (x, f, m)
+        for x in bs
+        for f, m in [(x["feature"], x["move"]), *x["also"]]
+        if m != "routine"
+    ]
+    everything = [x["date"] for x, _, _ in mentions]
     months = month_ends(p.bullets[0]["date"], p.bullets[-1]["date"])
     feats, empty = [], []
     for f in p.features:
-        mine = [x for x in bs if x["feature"] == f["key"]]
+        mine = [(x, m) for x, key, m in mentions if key == f["key"]]
         if not mine:
             empty.append(f["key"])
             continue
+        dates = [x["date"] for x, _ in mine]
         feats.append(
             f
-            | measures([x["date"] for x in mine], everything, months, start)
+            | measures(dates, everything, months, start)
             | {
-                "state": state_of(
-                    [(x["date"], x["move"]) for x in mine], everything, start
-                ),
-                "first": mine[0]["date"],
-                "last": mine[-1]["date"],
-                "ids": [x["id"] for x in mine],
+                "state": state_of([(x["date"], m) for x, m in mine], everything, start),
+                "first": dates[0],
+                "last": dates[-1],
+                "ids": [x["id"] for x, _ in mine],
+                "moves": [m for _, m in mine],
             }
         )
     keys = {f["key"] for f in feats}

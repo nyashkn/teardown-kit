@@ -12,6 +12,11 @@ place. After adding a product or a backlog item, run `releases cross`: it prints
 
 ## The shared tree
 
+No published standard classifies edtech features as a whole (checked December 2026: HolonIQ's Global Learning Landscape
+is a market taxonomy of companies; 1EdTech Caliper profiles are flat activity types; the Jisc assessment and feedback
+lifecycle covers assessment only). The tree is ours, and `[standards]` in `topics.toml` records which parts of those
+line up with each branch; the Feature tree page shows it.
+
 `src/teardown_kit/releases/tree.toml` holds every product's capabilities as `branch.area` ids, MECE and in standard
 words. Products add only leaves. A feature key is `branch.area.leaf`, or `branch.area` when the area is one feature
 (never both in one area; depth 3 at most). The first-pass judges choose among the areas, the same for every product, and
@@ -58,6 +63,7 @@ All commands run from `product-teardowns/`. `SUBJECT` is a teardown folder such 
 | `features.tsv` | `key users jobs backlog name what`: `key` from the tree, `users` are config keys, `jobs`/`backlog` are portfolio ids, comma separated |
 | `edges.tsv` | `from rel to` between feature keys (map tab; hidden while empty) |
 | `overrides.tsv` | `id field value`; field is `cap` (a tree area), `persona`, `type`, `feature` or `move` (`added`, `extended`, `improved`, `fixed`, `removed`, `routine`; `removed` is only ever set here) |
+| `also.tsv` | `id feature move`: the other features a line names beyond its main one (move as in overrides, not `routine`); read every non-routine line for them |
 | `hand.tsv` | optional `id cap persona type`, labelled before reading the judges |
 | `milestones.tsv` | optional `cap ids title`, `cap` a tree area |
 | `eras.tsv` | optional `from to name about` (the story tab is hidden without eras and milestones) |
@@ -84,6 +90,15 @@ Everything in the table. The models only label lines; states follow from dates. 
   tidies: a feature whose latest changes are all removals shows as Retired.
 - **Findings:** `teardowns/cross-product/data/releases-findings.md` is written by hand and shown at the top of the cross
   page (headings, paragraphs, flat lists, pipe tables, bold, italic, code, links).
+
+## Check the filing is stable
+
+`kit releases audit --subject SUBJECT --round N` takes a seeded sample of 30 non-routine lines no earlier round took,
+has `google/gemini-decision-1` (not one of the first judges) file each blind, and writes `releases/audit/roundN.jsonl`.
+A reader judges every line that differs (show the two filings as A and B) and may add, merge, rename or redefine a
+feature, topic or area. Apply each fix as a rule to all lines (`features.tsv`, `overrides.tsv`, `also.tsv`), rebuild, and
+run the next round. Stable: two rounds in a row with no tree change and at most 5% of sampled lines judged wrong (wrong
+main feature, or a named feature missed). Log every round.
 
 ## Check for a false "Dormant"
 

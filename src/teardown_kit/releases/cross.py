@@ -20,7 +20,14 @@ from teardown_kit.releases.data import (
 from teardown_kit.site.base import esc
 
 MONTHS = list(calendar.month_abbr)[1:]
-ACTIVE = ["new", "investing", "maintaining", "occasional", "dormant", "retired"]  # most active first
+ACTIVE = [
+    "new",
+    "investing",
+    "maintaining",
+    "occasional",
+    "dormant",
+    "retired",
+]  # most active first
 CSS = """
 .rs{display:inline-block;font:700 11px var(--sans);border:1px solid currentColor;border-radius:4px;padding:0 5px;white-space:nowrap}
 .rs-retired{color:#b3262b}.rs-new{color:#1c5bbd}.rs-investing{color:#1b7a46}.rs-maintaining{color:#4c6578}.rs-dormant{color:#94520a}.rs-occasional{color:#77736a}

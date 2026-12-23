@@ -905,7 +905,10 @@ class Site:
     def pages(self) -> dict[str, str]:
         money, _ = moneypages.build(self.p)
         releases = (
-            {"releases": releases_cross.page(self.p, self.nav), "tree": treepage.page(self.p, self.nav)}
+            {
+                "releases": releases_cross.page(self.p, self.nav),
+                "tree": treepage.page(self.p, self.nav),
+            }
             if "releases" in self.nav
             else {}
         )

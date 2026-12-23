@@ -5,12 +5,12 @@ from __future__ import annotations
 
 import json
 import tomllib
-from datetime import date
 from pathlib import Path
 
 from teardown_kit.cross.portfolio import Portfolio
 from teardown_kit.cross.shell import head, page_shell
-from teardown_kit.releases.cross import ACTIVE, CSS as RS_CSS
+from teardown_kit.releases.cross import ACTIVE
+from teardown_kit.releases.cross import CSS as RS_CSS
 from teardown_kit.releases.data import (
     HALF_LIFE,
     STATES,
@@ -21,9 +21,11 @@ from teardown_kit.releases.data import (
     tsv,
 )
 from teardown_kit.releases.graph import decayed, month_ends
+from teardown_kit.site.base import esc
 
 TOPICS = tomllib.loads((Path(__file__).parent / "topics.toml").read_text())
 ALIASES = {k: name for name, keys in TOPICS.pop("persona").items() for k in keys}
+STANDARDS = TOPICS.pop("standards")
 PERSONAS = [*dict.fromkeys(ALIASES.values()), "Other"]
 CSS = (
     RS_CSS
@@ -63,7 +65,9 @@ def filing(p: Portfolio) -> dict[str, tuple[str, str]]:
         for a, topics in areas.items():
             for t, refs in topics.items():
                 if t not in TOPICS.get(b, {}).get(a, {}):
-                    raise ReleasesError(f"{f}: [{b}.{a}] {t} is not a topic of topics.toml")
+                    raise ReleasesError(
+                        f"{f}: [{b}.{a}] {t} is not a topic of topics.toml"
+                    )
                 for ref in refs.split():
                     if ":" in ref:
                         slug, leaf = ref.split(":", 1)
@@ -90,8 +94,12 @@ def items(p: Portfolio, subjects_root: Path | None = None):
         for x in g["nodes"]:
             if x["kind"] == "feature":
                 if "dates" not in x:
-                    raise ReleasesError(f"{path}/releases/graph.json is old (run `releases build`)")
-                who = [u.strip() for u in users.get(x["id"], "").split(",") if u.strip()]
+                    raise ReleasesError(
+                        f"{path}/releases/graph.json is old (run `releases build`)"
+                    )
+                who = [
+                    u.strip() for u in users.get(x["id"], "").split(",") if u.strip()
+                ]
                 out.append(
                     {"ref": f"{path.name}:{x['id']}", "area": area(x["id"]), "p": n,
                      "name": x["name"], "state": x["state"], "who": personas(who),
@@ -149,6 +157,22 @@ def build(p: Portfolio, subjects_root: Path | None = None):
     return products, starts, months, tree, unfiled, stale
 
 
+def standards_table() -> str:
+    rows = "".join(
+        f'<tr><th scope="row">{esc(node["name"])}</th>'
+        + "".join(f"<td>{esc(v) or '–'}</td>" for v in STANDARDS[b])
+        + "</tr>"
+        for b, node in TREE.items()
+    )
+    return (
+        '<section class="card rel"><h2>How the tree lines up with published standards</h2><p class="muted">No standard '
+        "classifies edtech features as a whole, so the tree is ours. These are the parts of published vocabularies that "
+        'cover each branch; a dash means we found none.</p><div class="pane"><table class="t stack"><thead><tr>'
+        "<th>Branch</th><th>Jisc assessment lifecycle</th><th>1EdTech Caliper profile</th><th>1EdTech standard</th>"
+        f"</tr></thead><tbody>{rows}</tbody></table></div></section>"
+    )
+
+
 def page(p: Portfolio, nav: dict[str, str], subjects_root: Path | None = None) -> str:
     products, starts, months, tree, unfiled, stale = build(p, subjects_root)
     for what, refs in (("not filed", unfiled), ("filed but gone", stale)):
@@ -174,5 +198,16 @@ def page(p: Portfolio, nav: dict[str, str], subjects_root: Path | None = None) -
         head("Feature tree", lede)
         + '<section class="card rel"><div class="tbar" id="who"><b>Persona</b></div><div class="tbar" id="depth"><b>Open to</b></div>'
         + '<div class="pane"><table class="t tree"><thead></thead><tbody id="tb"></tbody></table></div></section>'
+        + standards_table()
     )
-    return page_shell(p, nav, "tree", "Feature tree", main, lede, scripts=("tree.js",), data=data, css=CSS)
+    return page_shell(
+        p,
+        nav,
+        "tree",
+        "Feature tree",
+        main,
+        lede,
+        scripts=("tree.js",),
+        data=data,
+        css=CSS,
+    )

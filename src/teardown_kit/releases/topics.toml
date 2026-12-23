@@ -2,6 +2,25 @@
 # portfolio's backlog items are filed under (`data/tree.toml` in the portfolio does the filing; one place per ref).
 # Kept apart from tree.toml because the areas there are the choices the decision models are asked about.
 
+# How each branch lines up with published vocabularies. No standard classifies edtech features as a whole: HolonIQ's
+# Global Learning Landscape classifies companies by market, the others cover one slice. branch -> [Jisc assessment and
+# feedback lifecycle stage, 1EdTech Caliper Analytics 1.1 profile, 1EdTech interoperability standard]; "" = none.
+[standards]
+author = ["Specifying, Setting", "Assessment", "QTI"]
+learn = ["Supporting", "Reading, Media, Annotation, Forum", "Common Cartridge, CASE"]
+deliver = ["Submitting", "Assignable, Assessment", "QTI"]
+integrity = ["", "", ""]
+score = ["Marking and production of feedback", "Grading, Feedback", "LTI Assignment and Grade Services"]
+report = ["Recording grades, Returning marks and feedback, Reflecting", "Grading", "OneRoster gradebook"]
+roster = ["", "Session", "OneRoster"]
+integrate = ["", "Tool Launch, Tool Use", "LTI"]
+engage = ["", "Forum, Survey", ""]
+assist = ["", "Tool Use", ""]
+admin = ["", "", ""]
+quality = ["", "", ""]
+vendor = ["", "", ""]
+other = ["", "", ""]
+
 # user keys of any product and job actors of the portfolio -> the shared personas (anything else is Other)
 [persona]
 "Teacher" = ["teacher", "professor", "instructor", "ta"]
@@ -45,6 +64,7 @@ classroom = "Live classes and rooms"
 publish = "Publishing and assigning"
 rules = "Timing, extensions and access"
 [deliver.session]
+home = "The student's home screen"
 attempt = "The student's attempt"
 submit = "Uploading and handing in"
 offline = "Weak networks and offline"
