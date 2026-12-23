@@ -3,6 +3,7 @@
   ~/.claude/bin/infisical-kn-personal-dev uv run --with httpx teardown-kit cross comments judge run [--model M --set choice|noul]
       [--ids FILE] [--limit N]      # labels corpus.jsonl (or the rows in FILE); --dry prints the count and an estimate
   ... teardown-kit cross comments judge kinds   # second pass: praise/complaint/request for every further topic of a comment
+  ... teardown-kit cross comments judge place   # third pass: the area and feature of the tree each point is about
 Without --model, both passes use the judges and question sets in method.toml (run: the chosen one, then the second).
 
 Every request and its raw probabilities are cached in raw/judgments.jsonl.gz, so a rerun pays only for new rows. The run stops
@@ -17,6 +18,8 @@ import sys
 import time
 import tomllib
 from concurrent.futures import ThreadPoolExecutor
+
+from teardown_kit.cross.portfolio import Portfolio
 
 from .collect import read_jsonl
 from .labels import method, picked
@@ -284,7 +287,14 @@ def kind_jobs(here, rows, model, picks):
 
 
 def main(here, cmd, model=None, qset="choice", ids=None, limit=None, dry=False):
-    """cmd `run` or `kinds`; without `model`, the judges and question sets of method.toml."""
+    """cmd `run`, `kinds` or `place`; without `model`, the judges and question sets of method.toml."""
+    if cmd == "place":
+        from . import page, place
+
+        portfolio = Portfolio.load(here.parent)
+        _, labelled_rows, _ = page.load(here)
+        send(here, place.jobs(portfolio, here, labelled_rows), dry)
+        return
     rows = read_jsonl(here / "corpus.jsonl")
     if ids:
         wanted = {(x["product"], x["id"]) for x in read_jsonl(ids)}

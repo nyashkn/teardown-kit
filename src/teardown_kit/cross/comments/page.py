@@ -17,9 +17,10 @@ from urllib.parse import urlsplit
 
 from teardown_kit.cross.portfolio import Portfolio
 from teardown_kit.cross.shell import ASSETS, head, nav_for, page_shell
+from teardown_kit.releases.data import AREAS
 from teardown_kit.site import stamp as st
 
-from . import quotes
+from . import place, quotes
 from . import tree as ftree
 from .collect import read_jsonl, write_jsonl
 from .corpus import STORES, informative
@@ -364,6 +365,13 @@ def main(here):
     portfolio = Portfolio.load(here.parent)
     product = escape(portfolio.product)
     cfg, rows, unjudged = load(here)
+    unplaced = place.attach(portfolio, here, rows)
+    if unplaced:
+        print(
+            f"{unplaced} comments are not placed on the feature tree: run `comments judge place`",
+            file=sys.stderr,
+        )
+    placed = any(a for r in rows for _, _, a, _ in r["places"])
     frame = {p["key"]: p for p in cfg["product"]}
     names = {k: p["name"] for k, p in frame.items()}
     tax = topics(here)
@@ -384,6 +392,7 @@ def main(here):
                     "actor_basis",
                     "flag",
                     "tags",
+                    "places",
                     "judges_agree",
                     "text",
                 )
@@ -440,17 +449,22 @@ def main(here):
         }
         for a in MAIN
     }
-    ftr = ftree.load(here, tax)
-    # per speaker on the tree: every topic with 2 or more comments of a kind, one quote per source
+    # per speaker on the tree: every area with 2 or more comments of a kind, one quote per source. The quote comes from
+    # comments whose primary point is in that area.
+    q.topic_names |= {a: v[1] for a, v in AREAS.items()}
+    primary = [
+        r | {"tags": [[r["places"][0][2], *r["tags"][0][1:]]]}
+        for r in counted
+        if r["places"]
+    ]
+    places = {a: ftree.tally(by_actor[a], ftree.by_area) for a in MAIN if placed}
     tree_quotes = {
         a: {
-            (t, k): q.pick(by_actor[a], t, k, 1)
-            for t in order
-            if t != "general"
-            for k in KINDS
-            if ftr and per_actor.get(a, {}).get((t, k), {}).get("a1", 0) >= 2
+            (node, k): q.pick([r for r in primary if r["actor"] == a], node, k, 1)
+            for (node, k), c in places[a].items()
+            if node and c["a1"] >= 2
         }
-        for a in MAIN
+        for a in places
     }
     theme_quotes = {t: {k: q.pick(counted, t, k, 3) for k in KINDS} for t in order}
     product_quotes = {}
@@ -533,56 +547,39 @@ def main(here):
             )
         )
 
-    def said(topics, a):
+    def said(c, node):
         """ "12 complaints · 3 praise", following the source and counting switches."""
         out = []
         for k in KINDS:
-            c = Counter()
-            for t in topics:
-                c.update(per_actor.get(a, {}).get((t, k), {}))
-            if c["a1"]:
+            n = c.get((node, k), {})
+            if n.get("a1"):
                 word = "praise" if k == "praise" else f"{k}s"
                 out.append(
-                    f'<span data-v="{vals(c)}"><b>{c["a1"]}</b></span> <i class="{k}">{word}</i>'
+                    f'<span data-v="{vals(n)}"><b>{n["a1"]}</b></span> <i class="{k}">{word}</i>'
                 )
         return " · ".join(out)
 
     def quotes_on_tree(a):
-        """This speaker's quotes, branch then area and topic, branches with most complaints first."""
-
-        def complaints(areas):
-            return sum(
-                per_actor[a].get((t, "complaint"), {}).get("a1", 0)
-                for _, _, ts in areas
-                for t in ts
-            )
-
+        """This speaker's quotes, branch then area, branches with most complaints first."""
+        whole = ftree.tally(by_actor[a], ftree.by_branch)
         out = []
         for branch, areas in sorted(
-            ftr.items(), key=lambda x: (x[0] == ftree.OTHER, -complaints(x[1]))
+            ftree.branches().items(),
+            key=lambda x: -whole.get((x[0], "complaint"), {}).get("a1", 0),
         ):
             inner = ""
-            for _, area_name, ts in areas:
-                for t in ts:
-                    qs = "".join(
-                        f'<h5 class="{k}">{k}</h5>{q.block(tree_quotes[a][t, k])}'
-                        for k in KINDS
-                        if tree_quotes[a].get((t, k))
-                    )
-                    if qs:
-                        name = (
-                            f"{area_name} › {tax[t]['name']}"
-                            if area_name
-                            else tax[t]["name"]
-                        )
-                        inner += (
-                            f"<h4>{escape(name)} <span>{said([t], a)}</span></h4>{qs}"
-                        )
+            for node, title in areas:
+                qs = "".join(
+                    f'<h5 class="{k}">{k}</h5>{q.block(tree_quotes[a][node, k])}'
+                    for k in KINDS
+                    if tree_quotes[a].get((node, k))
+                )
+                if qs:
+                    inner += f"<h4>{escape(title)} <span>{said(places[a], node)}</span></h4>{qs}"
             if inner:
-                mine = [t for _, _, ts in areas for t in ts]
                 out.append(
                     f'<details class="br"{" open" if not out else ""}><summary><b>{escape(branch)}</b> '
-                    f"<span>{said(mine, a)}</span></summary>{inner}</details>"
+                    f"<span>{said(whole, branch)}</span></summary>{inner}</details>"
                 )
         return "".join(out)
 
@@ -603,7 +600,7 @@ def main(here):
             for t, qs in actor_quotes[a][k]
             if qs
         )
-        if ftr:
+        if placed:
             blocks = quotes_on_tree(a)
         counted_line = (
             f"{len(rs)} comments: {srcs['s']} app store, {srcs['w']} elsewhere"
@@ -923,10 +920,10 @@ Translations are Claude Haiku's. Apple has no link per review, so those links op
                     "tree",
                     "On the feature tree",
                     "What users say, beside which vendors ship in that area and what we have in the backlog there.",
-                    ftree.table(portfolio, here, ftr, tax, total, cell),
+                    ftree.table(portfolio, here, counted, cell),
                 )
             ]
-            if ftr
+            if placed
             else []
         ),
         single(
@@ -953,7 +950,7 @@ Translations are Claude Haiku's. Apple has no link per review, so those links op
         *actor_items,
         group("themes", "Themes across products"),
         *theme_items,
-        *([group("tree", "On the feature tree")] if ftr else []),
+        *([group("tree", "On the feature tree")] if placed else []),
         group("matrix", "Complaints by product"),
         group("products", "By product", " ".join(names.values())),
         *product_items,

@@ -121,9 +121,10 @@ Extra packages for the network steps come from `uv run --with`: `google-play-scr
 `bgutil-ytdlp-pot-provider` (collect video, with node and the PO-token server), `httpx` (judge, `check judge`).
 `collect search|pages` need the `parallel-cli` and `firecrawl` CLIs; quotes and page extraction use the `claude` CLI.
 
-`feedback/tree.toml` (optional) files each comment topic under one area of the shared feature tree (`[topics]`
-`topic = "branch.area"`; leave out topics that are not about one feature). The page then groups each speaker's quotes by
-branch and adds an "On the feature tree" view beside what the vendors ship and the backlog.
+`comments judge place` (after `run` and `kinds`) puts each point of each comment on the shared feature tree: the area it
+is about and, for a product with a release tree, the feature. The page then groups each speaker's quotes by branch and
+adds an "On the feature tree" view beside what the vendors ship and the backlog; `rows.jsonl` carries `places`
+(`[topic, kind, area, feature]`, primary point first). Without it those views are left off.
 
 `feedback/` holds `sources.toml` (`storefronts`, `actions`, `hand_reader`, `[actor_by_app]`, `[actor_by_community]`,
 `[vendor_forums]`, and `[[product]]`: `key`, `name`, `about`, `term`, `langs`, `match`, `search`, `youtube`, `trustpilot`, `vendor`,

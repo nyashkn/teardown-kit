@@ -1,7 +1,7 @@
 """`teardown-kit cross comments` and `teardown-kit cross learning`: two pages built from data the portfolio holds.
 
 comments collect apps|search|pages|video [product ...]   network: gather comments into <portfolio>/feedback/raw
-comments judge run|kinds [--dry ...]                     label them with decision models (costs money, cached)
+comments judge run|kinds|place [--dry ...]               label and place them with decision models (costs money, cached)
 comments build                                           offline: corpus, hand-check figures, rows.jsonl, feedback.html
 comments check [draw|judge]                              score the hand-labelled rows and pick the judge (method.toml)
 comments selftest                                        the guards of the pipeline
@@ -28,7 +28,9 @@ def register(sp, folder) -> None:
     g.add_argument("step", choices=["apps", "search", "pages", "video"])
     g.add_argument("products", nargs="*", help="only these product keys")
     j = add("judge", "label comments with OpenRouter decision models")
-    j.add_argument("pass_", metavar="run|kinds", choices=["run", "kinds"])
+    j.add_argument(
+        "pass_", metavar="run|kinds|place", choices=["run", "kinds", "place"]
+    )
     j.add_argument("--model")
     j.add_argument("--set", default="choice", choices=["choice", "noul"])
     j.add_argument(

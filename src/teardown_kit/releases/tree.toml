@@ -5,6 +5,8 @@
 # MECE rule: a line goes under quality.* only when it names no capability. A translation, phone layout or speed-up of a
 # named capability stays under that capability. Quality work announced across several screens (an accessibility pass,
 # a translation sweep) is the quality's, with no capability as an extra; touching one feature, it stays with the feature.
+# A line naming specific faults fixed in several features counts for each; a general "more reliable X and Y" pass is
+# the quality's only.
 
 [author]
 name = "Authoring"

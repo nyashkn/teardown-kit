@@ -141,6 +141,7 @@ disclosure = "AI disclosure"
 language = "Languages and reading"
 [quality.usability]
 design = "Design, navigation and words"
+home = "The home screen"
 a11y = "Accessibility"
 phone = "Phone and app"
 [quality.reliability]

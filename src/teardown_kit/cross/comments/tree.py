@@ -1,11 +1,9 @@
-"""The comment topics on the shared feature tree: `feedback/tree.toml` files each topic under one `branch.area`, so
-what users say sits beside what vendors ship and what is in the backlog. A topic left out is not about one feature."""
+"""What users say on the shared feature tree. Each point of a comment is placed by the judge (place.py), so a row counts
+the comments about that branch, area or feature, beside what vendors ship there and what is in the backlog."""
 
 from __future__ import annotations
 
-import json
 import os
-import tomllib
 from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
@@ -13,30 +11,44 @@ from pathlib import Path
 from teardown_kit.releases import treepage
 from teardown_kit.releases.data import AREAS, TREE, area, graphs
 
-OTHER = "Not about one feature"
+from . import place
+
+OTHER = "Not about one part"
 KINDS = ("complaint", "praise", "request")
+MIN_COMMENTS = 5  # a feature gets its own row from this many comments
 
 
-def load(here: Path, tax: dict) -> dict[str, list[tuple[str, str, list[str]]]]:
-    """branch name -> [(area key, area label, topics)] in tree order, topics without an area last. Empty without tree.toml."""
-    f = here / "tree.toml"
-    if not f.is_file():
-        return {}
-    where = tomllib.loads(f.read_text()).get("topics", {})
-    bad = sorted(set(where) - set(tax)) + sorted(set(where.values()) - set(AREAS))
-    if bad:
-        raise SystemExit(f"{f}: unknown topics or areas: {', '.join(bad)}")
-    by_area = defaultdict(list)
-    for t in tax:
-        by_area[where.get(t, "")].append(t)
+def tally(rows, node) -> dict[tuple[str, str], Counter]:
+    """{(node, kind): {key: n}}; `node(area, feature)` names the row a point goes to, or None. A comment counts once per
+    node and kind; mode 1 is where its primary point went, mode 3 any point."""
+    c: dict = defaultdict(Counter)
+    for r in rows:
+        seen = set()
+        for i, (_, k, a, f) in enumerate(r["places"]):
+            n = node(a, f)
+            if n is None or (n, k) in seen:
+                continue
+            seen.add((n, k))
+            for s in ("a", r["src"]):
+                c[n, k][s + "3"] += 1
+                if i == 0:
+                    c[n, k][s + "1"] += 1
+    return c
+
+
+def by_area(a, _):
+    return a
+
+
+def by_branch(a, _):
+    return TREE[a.split(".")[0]]["name"] if a else OTHER
+
+
+def branches() -> dict[str, list[tuple[str, str]]]:
+    """branch name -> [(area key, label)] in tree order."""
     out: dict[str, list] = {}
     for key, v in AREAS.items():
-        if by_area[key]:
-            out.setdefault(TREE[key.split(".")[0]]["name"], []).append(
-                (key, v[1], by_area[key])
-            )
-    if by_area[""]:
-        out[OTHER] = [("", "", by_area[""])]
+        out.setdefault(v[0], []).append((key, v[1]))
     return out
 
 
@@ -52,19 +64,48 @@ def shipped(portfolio) -> tuple[dict[str, list[str]], Counter]:
     return products, backlog
 
 
-def table(portfolio, here: Path, tree: dict, tax: dict, total: dict, cell) -> str:
-    """One row per branch, area and topic: comment counts, who ships there, backlog items there."""
+def features(portfolio, rows) -> dict[str, dict[str, list[tuple]]]:
+    """area -> topic (as on the Feature tree page) -> [(label, state, {kind: counter})] for features with enough
+    comments, most complaints first."""
+    filed = treepage.filing(portfolio)
+    out: dict = defaultdict(lambda: defaultdict(list))
+    by_product = defaultdict(list)
+    for r in rows:
+        by_product[r["product"]].append(r)
+    rel = place.releases(portfolio)
+    for product, rs in by_product.items():
+        have = place.of_product(rel, product)
+        if not have:
+            continue
+        p, states = have
+        names = {f["key"]: f["name"] for f in p.features}
+        c = tally(rs, lambda _, f: f or None)
+        for f in {f for f, _ in c}:
+            counts = {k: c.get((f, k), Counter()) for k in KINDS}
+            if sum(v["a3"] for v in counts.values()) >= MIN_COMMENTS:
+                b, a = area(f).split(".")
+                _, t = filed.get(f"{p.slug}:{f}", ("", ""))
+                out[area(f)][treepage.TOPICS[b][a][t] if t else "Not filed"].append(
+                    (f"{p.name} · {names[f]}", states[f], counts)
+                )
+    for topics in out.values():
+        for rowset in topics.values():
+            rowset.sort(key=lambda x: (-x[2]["complaint"]["a1"], x[0]))
+    return out
+
+
+def table(portfolio, here: Path, rows, cell) -> str:
+    """One row per branch, area and feature: comment counts, who ships there, backlog items there."""
     products, backlog = shipped(portfolio)
     link = Path(os.path.relpath(portfolio.site / "tree.html", here)).as_posix()
+    areas, whole = tally(rows, by_area), tally(rows, by_branch)
+    feats = features(portfolio, rows)
 
-    def counts(topics) -> str:
-        out = ""
-        for k in KINDS:
-            c: Counter = Counter()
-            for t in topics:
-                c.update(total.get((t, k), {}))
-            out += cell(c, bar=k)
-        return out
+    def counts(c) -> str:
+        return "".join(cell(c.get(k, {}), bar=k) for k in KINDS)
+
+    def at(c, node):
+        return {k: c.get((node, k), Counter()) for k in KINDS}
 
     def beside(keys) -> str:
         who = sorted({p for a in keys for p in products.get(a, [])})
@@ -74,29 +115,30 @@ def table(portfolio, here: Path, tree: dict, tax: dict, total: dict, cell) -> st
             f'<td class="m">{n or "–"}</td>'
         )
 
-    rows = []
-    for branch, areas in tree.items():
-        keys = [a for a, _, _ in areas if a]
-        rows.append(
-            f'<tr class="tb"><th>{escape(branch)}</th>{counts([t for _, _, ts in areas for t in ts])}{beside(keys)}</tr>'
+    out = []
+    for branch, items in branches().items():
+        out.append(
+            f'<tr class="tb"><th>{escape(branch)}</th>{counts(at(whole, branch))}{beside([a for a, _ in items])}</tr>'
         )
-        for a, label, topics in areas:
-            if a:
-                rows.append(
-                    f'<tr class="ta"><th>{escape(label)}</th>{counts(topics)}{beside([a])}</tr>'
+        for a, label in items:
+            out.append(
+                f'<tr class="ta"><th>{escape(label)}</th>{counts(at(areas, a))}{beside([a])}</tr>'
+            )
+            for topic, rowset in sorted(feats.get(a, {}).items()):
+                out.append(
+                    f'<tr class="tp"><th>{escape(topic)}</th><td colspan="5"></td></tr>'
                 )
-            rows += [
-                f'<tr class="tt"><th><a href="#t-{t}">{escape(tax[t]["name"])}</a></th>{counts([t])}<td></td><td></td></tr>'
-                for t in topics
-            ]
-    return (
-        '<div class="scroll"><table class="counts themes tree"><tr><th>Branch, area, topic</th><th>Complaints</th>'
-        "<th>Praise</th><th>Requests</th><th>Products shipping</th><th>Our backlog</th></tr>"
-        f'{"".join(rows)}</table></div><p class="note">Each topic sits under one area, by hand, so a topic that spans '
-        f'two (marking covers capture and review) counts in one. <a href="{escape(link)}">The feature tree</a> has the '
-        "features and backlog items.</p>"
+                out += [
+                    f'<tr class="tt"><th>{escape(name)}</th>{counts(c)}<td class="m">{escape(state)}</td><td></td></tr>'
+                    for name, state, c in rowset
+                ]
+    out.append(
+        f'<tr class="tb"><th>{OTHER}</th>{counts(at(whole, OTHER))}<td></td><td></td></tr>'
     )
-
-
-def filing_json(tree: dict) -> str:  # for the method section
-    return json.dumps({a or OTHER: ts for areas in tree.values() for a, _, ts in areas})
+    return (
+        '<div class="scroll"><table class="counts themes tree"><tr><th>Branch, area, topic, feature</th><th>Complaints</th>'
+        "<th>Praise</th><th>Requests</th><th>Products shipping</th><th>Our backlog</th></tr>"
+        f'{"".join(out)}</table></div><p class="note">Each point of each comment was placed by a decision model, on an '
+        f"area and, for the products whose releases we read, on a feature (its row shows from {MIN_COMMENTS} comments, "
+        f'with its release state). <a href="{escape(link)}">The feature tree</a> has the features and backlog items.</p>'
+    )
