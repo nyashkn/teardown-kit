@@ -60,6 +60,9 @@ i.complaint,h4.complaint{color:var(--complaint)}i.praise,h4.praise{color:var(--p
 }
 details.br{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0}details.br>summary{cursor:pointer;font-size:15px}h5{margin:6px 0 2px;font-size:12px;text-transform:uppercase;opacity:.7}h5.complaint{color:var(--complaint)}h5.praise{color:var(--praise)}h5.request{color:var(--request)}
 table.tree tr.tb>th,table.tree tr.tb>td{font-weight:700;background:var(--panel-2)}table.tree tr.ta>th{padding-left:18px}table.tree tr.tt>th{padding-left:34px;font-weight:400}table.tree tr.tp>th{padding-left:34px;font-weight:600}table.tree tr.tt>th{padding-left:52px}table.tree td.m{white-space:nowrap}
-table.tree td.n{width:9%}table.tree td.trend{width:30%;min-width:128px;padding-block:2px}table.tree th.yr{min-width:128px}.trend svg{display:block;width:100%;height:34px}
-.trend rect.complaint{fill:var(--complaint)}.trend rect.praise{fill:var(--praise);opacity:.55}.trend rect.request{fill:var(--request)}.trend rect.none{fill:var(--line)}
+table.tree td.trend{width:19%;min-width:96px;vertical-align:bottom}table.tree th.yr{min-width:96px}
+td.trend.complaint{color:var(--complaint)}td.trend.praise{color:var(--praise)}td.trend.request{color:var(--request)}td.trend b{color:var(--ink)}
+.trend svg{display:block;width:100%;height:30px;margin-bottom:2px;overflow:visible}
+.trend path{fill:currentColor;fill-opacity:.2;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.trend line{stroke:currentColor;stroke-opacity:.25;vector-effect:non-scaling-stroke}.trend line.yr{stroke-opacity:.18}
 th.yr span{display:flex;justify-content:space-between;font-weight:400;font-size:11px;color:var(--muted)}th.yr i{font-style:normal}

@@ -30,10 +30,10 @@ def test_a_comment_counts_once_per_row_in_up_to_three_places():
     assert got["quality.reliability", "complaint"] == {"a3": 1, "s3": 1}
 
 
-def test_a_year_holds_its_dated_comments_over_the_last_eight_years():
+def test_months_cover_the_last_eight_years_up_to_the_newest_dated_comment():
     rows = [
         {"date": d} for d in ("2026-03-01", "2019-12", "2018-01-01", "9mo ago", None)
     ]
-    got = tree.years(rows)
-    assert list(got) == [str(y) for y in range(2019, 2027)]
-    assert {y: len(v) for y, v in got.items() if v} == {"2019": 1, "2026": 1}
+    got = tree.months(rows)
+    assert (next(iter(got)), list(got)[-1], len(got)) == ("2019-01", "2026-03", 87)
+    assert {m: len(v) for m, v in got.items() if v} == {"2019-12": 1, "2026-03": 1}

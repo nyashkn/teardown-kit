@@ -922,7 +922,7 @@ Translations are Claude Haiku's. Apple has no link per review, so those links op
                     "tree",
                     "On the feature tree",
                     "What users say, beside which vendors ship in that area and what we have in the backlog there.",
-                    ftree.table(portfolio, here, counted, cell, vals),
+                    ftree.table(portfolio, here, counted, vals),
                 )
             ]
             if placed
