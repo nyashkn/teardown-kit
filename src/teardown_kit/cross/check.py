@@ -29,6 +29,7 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter
+from html import unescape
 from pathlib import Path
 
 from teardown_kit.cross import moneypages, rw
@@ -100,6 +101,17 @@ class Checker:
                 "site",
                 f"pages are {sorted(self.raw)}, expected {sorted(self.nav)}",
             )
+        # pages built by others (`[[link]]` with a `tab`) carry their own copy of the tab bar; a new tab makes it stale
+        labels = [t for _, _, t in tabs(self.p, self.nav)]
+        for x in self.p.cfg.get("link", []):
+            f = self.p.site / x["href"]
+            if x.get("tab") and f.is_file():
+                bar = re.search(r'<nav class="tabs".*?</nav>', f.read_text(), re.DOTALL)
+                got = re.findall(r">([^<]+)</a>", bar[0]) if bar else []
+                if [unescape(g) for g in got] != labels:
+                    self.bad(
+                        "structure", x["tab"], f"tab bar is {got}: rebuild that page"
+                    )
         ids_by_page = {}
         for name, tree in self.T.items():
             if len(list(tree.find("h1"))) != 1:

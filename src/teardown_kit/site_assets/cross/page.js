@@ -17,6 +17,10 @@
     paintTheme();
   }
 
+  /* the tab bar wraps when it does not fit: everything stuck under it follows its height */
+  var top_ = $(".top"), high_ = 40; // written only on a change: WebKit leaves the panes too tall after a no-op write
+  if (top_ && window.ResizeObserver) new ResizeObserver(function () { var h = top_.offsetHeight; if (h !== high_) document.documentElement.style.setProperty("--top", (high_ = h) + "px"); }).observe(top_);
+
   /* a phone shows few tabs at once: keep the current one in view */
   var cur_ = $(".tabs a[aria-current]"); if (cur_ && cur_.scrollIntoView) { try { cur_.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) { /* old browser */ } }
 
