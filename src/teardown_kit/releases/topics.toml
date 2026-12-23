@@ -1,0 +1,138 @@
+# The third level of the shared feature tree: inside each area of tree.toml, the topics products' features and the
+# portfolio's backlog items are filed under (`data/tree.toml` in the portfolio does the filing; one place per ref).
+# Kept apart from tree.toml because the areas there are the choices the decision models are asked about.
+
+# user keys of any product and job actors of the portfolio -> the shared personas (anything else is Other)
+[persona]
+"Teacher" = ["teacher", "professor", "instructor", "ta"]
+"Learner" = ["learner", "student"]
+"Family" = ["parent", "family"]
+"School leader" = ["head", "officer", "admin", "leader"]
+
+[author.item]
+write = "Writing and editing"
+generate = "AI generation"
+types = "Question types"
+[author.test]
+build = "Building and editing"
+generate = "AI building"
+preview = "Preview and reuse"
+[author.rubric]
+build = "Rubrics and schemes"
+check = "Testing the scheme"
+
+[learn.plan]
+planning = "Course and lesson planning"
+standards = "Curriculum standards"
+[learn.content]
+lessons = "Lessons, slides and worksheets"
+media = "Images, audio and video"
+library = "Libraries and sharing"
+files = "Files, editors and export"
+[learn.create]
+canvas = "Canvas and tools"
+media = "Recording and camera"
+portfolio = "Journals and portfolios"
+writing = "Writing space"
+[learn.practice]
+practice = "Practice and revision"
+tutor = "Tutors and study helpers"
+motivate = "Motivation and mastery"
+[learn.live]
+classroom = "Live classes and rooms"
+
+[deliver.assign]
+publish = "Publishing and assigning"
+rules = "Timing, extensions and access"
+[deliver.session]
+attempt = "The student's attempt"
+submit = "Uploading and handing in"
+offline = "Weak networks and offline"
+[deliver.paper]
+print = "Printing and page codes"
+capture = "Camera and scanning"
+batch = "Stacks, matching and who is missing"
+
+[integrity.proctor]
+controls = "Proctoring and exam controls"
+[integrity.similarity]
+matching = "Plagiarism and authorship"
+ai = "AI-writing detection"
+
+[score.auto]
+quality = "Accuracy, models and confidence"
+run = "Running and grouping the marking"
+answers = "Objective, fluency and bubble marking"
+[score.human]
+review = "Review, accept and regrade"
+moderate = "Moderation, anonymity and marker work"
+[score.feedback]
+comments = "Comments and reusable banks"
+explain = "Explanations and corrections"
+media = "Audio and video feedback"
+[report.results]
+release = "Release control"
+learner = "Learner and family results"
+classview = "Gradebook and class views"
+export = "Exports and sending on"
+[report.analytics]
+learning = "Items, learners and classes"
+leader = "School and system views"
+usage = "Use and cost"
+
+[roster.class]
+rosters = "Rosters and enrolment"
+classes = "Classes and co-teachers"
+sync = "Rostering sync"
+[roster.account]
+signin = "Sign-in and security"
+onboard = "Sign-up and first run"
+
+[integrate.lms]
+lms = "LMS, SIS and partner tools"
+
+[engage.family]
+reach = "Invites and reach"
+messages = "Messages and reports home"
+[engage.message]
+messages = "Messaging and announcements"
+notify = "Notifications and alerts"
+[engage.support]
+help = "Help and support"
+training = "Training and community"
+
+[assist.agent]
+assistant = "Assistants"
+[assist.tools]
+tools = "Teacher AI tools"
+
+[admin.org]
+console = "Admin console and roles"
+policy = "Settings and AI controls"
+data = "Data, audit and records"
+[admin.billing]
+plans = "Plans, trials and pricing"
+pay = "Payments, credits and refunds"
+[admin.safety]
+alerts = "Alerts and moderation"
+disclosure = "AI disclosure"
+
+[quality.localisation]
+language = "Languages and reading"
+[quality.usability]
+design = "Design, navigation and words"
+a11y = "Accessibility"
+phone = "Phone and app"
+[quality.reliability]
+speed = "Speed, stability and errors"
+[quality.security]
+trust = "Privacy, consent and trust"
+
+[vendor.internal]
+own = "The vendor's own tools"
+[vendor.public]
+site = "Website and public demo"
+growth = "Sales, referrals, pilots and roll-out"
+
+[other.adjacent]
+products = "Separate products"

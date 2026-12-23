@@ -9,6 +9,7 @@ from pathlib import Path
 from teardown_kit import registry
 from teardown_kit.cross.portfolio import Portfolio, PortfolioError
 from teardown_kit.cross.shell import nav_for
+from teardown_kit.releases import treepage
 from teardown_kit.releases import cross, label
 from teardown_kit.releases.build import build, portfolio_ids
 from teardown_kit.releases.data import (
@@ -274,11 +275,13 @@ def cmd_check(a) -> int:
 def cmd_cross(a) -> int:
     pf = Portfolio.load(a.portfolio)
     nav = nav_for(pf)
-    nav["releases"] = "Releases"
+    nav["releases"], nav["tree"] = "Releases", "Feature tree"
     nav["method"] = nav.pop("method")
     html = cross.page(pf, nav, a.subjects_root and a.subjects_root.resolve())
     pf.site.mkdir(parents=True, exist_ok=True)
     (pf.site / "releases.html").write_text(html)
+    root = a.subjects_root and a.subjects_root.resolve()
+    (pf.site / "tree.html").write_text(treepage.page(pf, nav, root))
     print(
         f"{pf.site / 'releases.html'} written; run `teardown-kit cross site` to put the tab on the other pages"
     )

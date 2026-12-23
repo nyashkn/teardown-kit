@@ -3,6 +3,13 @@
 What a vendor shipped, from its own change log: one state per feature (retired, new, investing, maintaining, dormant),
 a page per product and one page across products. A new product needs data files only.
 
+## The Feature tree page (features and backlog together)
+
+`releases cross` and `cross site` also write `tree.html`: branch > area > topic > single features and backlog items, a
+column per product with an intensity curve per cell, persona filters. Topics and the persona aliases are in `src/teardown_kit/releases/topics.toml`; the
+portfolio files every ref in `data/tree.toml` (`product:leaf` under its area's topic, backlog ids anywhere), each in one
+place. After adding a product or a backlog item, run `releases cross`: it prints what is not filed or no longer exists.
+
 ## The shared tree
 
 `src/teardown_kit/releases/tree.toml` holds every product's capabilities as `branch.area` ids, MECE and in standard

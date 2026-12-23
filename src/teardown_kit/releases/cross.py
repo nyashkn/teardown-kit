@@ -1,6 +1,6 @@
 """The Releases page of a portfolio: hand-written findings (`data/releases-findings.md`, when there), every product with a
-`releases/graph.json` and its state counts, then the shared tree and the portfolio's jobs against each product's most
-active state. Built by `releases cross`, and by `cross site` so the two never disagree."""
+`releases/graph.json` and its state counts, then the portfolio's jobs against each product's most active
+state (the shared tree is its own page, `treepage`). Built by `releases cross`, and by `cross site` so the two never disagree."""
 
 from __future__ import annotations
 
@@ -14,9 +14,7 @@ from teardown_kit.cross.portfolio import Portfolio
 from teardown_kit.cross.shell import head, page_shell
 from teardown_kit.releases.data import (
     STATES,
-    TREE,
     ReleasesError,
-    area,
     graphs,
 )
 from teardown_kit.site.base import esc
@@ -28,7 +26,6 @@ CSS = """
 .rs-retired{color:#b3262b}.rs-new{color:#1c5bbd}.rs-investing{color:#1b7a46}.rs-maintaining{color:#4c6578}.rs-dormant{color:#94520a}.rs-occasional{color:#77736a}
 :root[data-theme="dark"] .rs-retired{color:#ff7a72}:root[data-theme="dark"] .rs-new{color:#8fb4ff}:root[data-theme="dark"] .rs-investing{color:#6fd093}
 :root[data-theme="dark"] .rs-maintaining{color:#9ab4c6}:root[data-theme="dark"] .rs-dormant{color:#f0b45a}:root[data-theme="dark"] .rs-occasional{color:#a8a292}
-.t tbody th.branch{font-weight:700;background:var(--panel-2)}
 .findings{max-width:110ch}.findings h2{margin:10px 0 4px}.findings ul,.findings ol{margin-bottom:6px}
 .rel summary{cursor:pointer}.rel ul{margin:4px 0;padding-left:16px}.rel{margin-bottom:12px}
 """
@@ -171,21 +168,6 @@ def page(p: Portfolio, nav: dict[str, str], subjects_root: Path | None = None) -
             + f"</tr></thead><tbody>{''.join(rows)}</tbody></table></div>"
         )
 
-    tree = []
-    for b, node in TREE.items():
-        tree.append(
-            f'<tr><th class="branch" colspan="{len(prods) + 1}" scope="colgroup">{esc(node["name"])} <span class="id">{b}</span></th></tr>'
-        )
-        for a, v in node.items():
-            if a == "name":
-                continue
-            cells = [
-                [f for f in x["features"] if area(f["id"]) == f"{b}.{a}"] for x in prods
-            ]
-            tree.append(
-                matrix_row(f'{esc(v[0])} <span class="id">{b}.{a}</span>', cells)
-            )
-
     matrix, pushed, nothing = [], [], []
     for j in jobs:
         cells = [[f for f in x["features"] if j["id"] in f["jobs"]] for x in prods]
@@ -225,11 +207,7 @@ def page(p: Portfolio, nav: dict[str, str], subjects_root: Path | None = None) -
             for v in STATES.values()
         )
         + f"<th>Log covers</th></tr></thead><tbody>{''.join(counts)}</tbody></table></div></section>"
-        + '<section class="card rel"><h2>The feature tree by product</h2><p class="muted">Every product\'s features are '
-        "filed on one tree. Each cell is the most active state among the product's features in that area; open it for the "
-        "features. A dash means no line of the log reached the area, not that the product lacks it.</p>"
-        + matrix_table("Branch and area", tree)
-        + "</section>"
+        + '<p><a href="tree.html">Feature tree: every product\'s features and our backlog, by area and persona</a></p>'
         + '<div class="two"><section class="card rel"><h2>Jobs two or more products are investing in or have just launched for</h2>'
         + listing(pushed, "No job has two such products yet.")
         + '</section><section class="card rel"><h2>Jobs no product has anything for</h2>'

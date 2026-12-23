@@ -237,10 +237,12 @@ def page_data(p: Product, g: dict, ids: Ids) -> dict:
 
 
 def graph_json(p: Product, g: dict, ids: Ids) -> dict:
+    day = {x["id"]: x["date"] for x in g["bullets"]}
     nodes = [
-        {"id": f["key"], "kind": "feature", "name": f["name"], "state": f["state"]}
+        {"id": f["key"], "kind": "feature", "name": f["name"], "state": f["state"],
+         "dates": [day[i] for i in f["ids"]]}  # the cross tree draws intensity on its own months
         for f in g["features"]
-    ]
+    ]  # fmt: skip
     nodes += [{"id": k, "kind": "job", "name": v[1]} for k, v in ids.jobs.items()]
     nodes += [{"id": k, "kind": "backlog", "name": v} for k, v in ids.items.items()]
     nodes += [

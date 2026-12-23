@@ -55,6 +55,7 @@ def nav_for(p: Portfolio) -> dict[str, str]:
             nav["playbooks"] = "Playbooks"
     if graphs(p.root.parent, [s.path for s in p.subjects]):
         nav["releases"] = "Releases"
+        nav["tree"] = "Feature tree"
     nav["method"] = method
     return nav
 

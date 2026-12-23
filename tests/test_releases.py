@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from teardown_kit.releases import treepage
+from teardown_kit.releases.data import ReleasesError
 from teardown_kit.cli import main
 from teardown_kit.cross import check as cc
 from teardown_kit.cross.analysis import Analysis
@@ -247,7 +249,21 @@ def test_build_and_cross_pages(tmp_path, calls):
     assert main(["releases", "cross", "--portfolio", str(root)]) == 0
     html = page.read_text()
     assert '<li><b>Marking</b> moves <a href="jobs.html">fastest</a></li>' in html
-    assert "Mark tools" in html and "score.auto" in html and "Gamma" not in html
+    assert "Gamma" not in html
+    tree = (an.p.site / "tree.html").read_text()
+    assert "Mark tools" in tree and "Not filed" in tree and "Automated scoring" in tree
+    assert '"c": [' in tree and '"starts": [0]' in tree
+
+    # data/tree.toml files a ref under a topic; the same ref twice is an error
+    filed = root / "data" / "tree.toml"
+    filed.write_text('[score.auto]\nanswers = "alpha:mcq"\n')
+    *_, nodes, unfiled, stale = treepage.build(an.p)
+    assert "Objective, fluency and bubble marking" in str(nodes)
+    assert unfiled == ["alpha:quality.usability"] and not stale
+    filed.write_text('[score.auto]\nanswers = "alpha:mcq alpha:mcq"\n')
+    with pytest.raises(ReleasesError, match="filed twice"):
+        treepage.build(an.p)
+    filed.unlink()
 
     # a product outside the portfolio is picked up once it is built
     product(tmp_path / "gamma", "Gamma")
